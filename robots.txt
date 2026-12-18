@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://minamichanchan.github.io/sushi-loop/sitemap.xml
+Sitemap: https://retro-arcade-club.github.io/sushi-loop/sitemap.xml
