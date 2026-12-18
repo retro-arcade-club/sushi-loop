@@ -1252,10 +1252,11 @@
       <p class="stamp-sub" id="stampSub">毎日あそんでご褒美をゲットしよう！</p>
       <div class="stamp-grid" id="stampGrid"></div>
       <div class="pr-card" id="stampDay7Bonus" style="margin-bottom:10px;">
-        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">7日目特典・おすすめグルメ</span></div>
-        <div class="pr-title" id="stampPrTitle">北海道 礼文島創業 海鮮8点セット NAGOMI（5,590円〜・送料無料）</div>
+        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">7日目特典・夜ふかしのお供</span></div>
+        <div class="pr-title" id="stampPrTitle">モンスター 飲み比べセット（355ml×12本入・2,940円）</div>
+        <div class="pr-desc" id="stampPrDesc">人気のモンスターエナジーを飲み比べできる12本セット。夜ふかしのプレイのお供に</div>
         <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
-        <a class="pr-cta" id="stampPrBtn" href="https://a.r10.to/hPfq9L" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+        <a class="pr-cta" id="stampPrBtn" href="https://a.r10.to/hPRL0T" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
       </div>
       <div class="stamp-actions">
         <button class="stamp-close" id="stampCloseBtn" type="button">とじる</button>
@@ -1282,10 +1283,10 @@
           <span class="pr-badge">PR</span>
           <button class="pr-close-btn" id="resultPrCloseBtn" type="button">閉じる ✕</button>
         </div>
-        <div class="pr-title" id="resultPrTitle">手巻き寿司セット 選べる7種のネタ（5,360円〜・送料無料）</div>
-        <div class="pr-desc" id="resultPrDesc">サーモン・いくら・えび・ネギトロ・うに等から選べる本格おうち寿司セット</div>
+        <div class="pr-title" id="resultPrTitle">マカロンポケット 携帯ゲーム機 500ゲーム内蔵（3,344円・送料無料）</div>
+        <div class="pr-desc" id="resultPrDesc">500種類のレトロゲームを内蔵した持ち運びやすいレトロハンドヘルド</div>
         <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
-        <a class="pr-cta" id="resultPrBtn" href="https://a.r10.to/hgCZyS" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+        <a class="pr-cta" id="resultPrBtn" href="https://a.r10.to/hYbCwz" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
       </div>
     </div>
   </div>
@@ -1340,10 +1341,11 @@
       <div class="zukan-grid" id="zukanGrid"></div>
       <div class="gacha-info-box" id="zukanDetailBox" style="display:none;"></div>
       <div class="pr-card" id="zukanPrCard" style="display:none;margin-bottom:10px;">
-        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">お取り寄せおすすめ</span></div>
+        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">ゲームのお供におすすめ</span></div>
         <div class="pr-title" id="zukanPrTitle"></div>
+        <div class="pr-desc" id="zukanPrDesc"></div>
         <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
-        <a class="pr-cta" id="zukanPrBtn" href="https://a.r10.to/hglh5w" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+        <a class="pr-cta" id="zukanPrBtn" href="https://a.r10.to/hg3f9s" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
       </div>
       <button class="stamp-close" id="zukanCloseBtn" type="button" style="width:100%;">とじる</button>
     </div>
@@ -1428,20 +1430,22 @@
       // Rakuten Affiliate / PR Slot Configuration
       const AFFILIATE_SLOTS = {
         result_daily: {
-          title: "手巻き寿司セット 選べる7種のネタ（5,360円〜・送料無料）",
-          desc: "サーモン・いくら・えび・ネギトロ・うに等から選べる本格おうち寿司セット",
+          title: "マカロンポケット 携帯ゲーム機 500ゲーム内蔵（3,344円・送料無料）",
+          desc: "500種類のレトロゲームを内蔵した持ち運びやすいレトロハンドヘルド",
           cta: "楽天市場で見る",
-          url: "https://a.r10.to/hgCZyS"
+          url: "https://a.r10.to/hYbCwz"
         },
         zukan_item: {
-          title: (sushiName) => `「${sushiName}」が好きな方に！白身のトロ 炙りのどぐろ寿司 10貫（2,980円・送料無料）`,
+          title: (sushiName) => `「${sushiName}」が好きな方に！8BitDo zero2 レトロ風ワイヤレスコントローラー（2,690円・送料無料）`,
+          desc: "スマホ・タブレット・Switch・PCに対応した小型Bluetoothゲームパッド",
           cta: "楽天市場で見る",
-          url: "https://a.r10.to/hglh5w"
+          url: "https://a.r10.to/hg3f9s"
         },
         stamp_day7: {
-          title: "北海道 礼文島創業 海鮮8点セット NAGOMI（5,590円〜・送料無料）",
+          title: "モンスター 飲み比べセット（355ml×12本入・2,940円）",
+          desc: "人気のモンスターエナジーを飲み比べできる12本セット。夜ふかしのプレイのお供に",
           cta: "楽天市場で見る",
-          url: "https://a.r10.to/hPfq9L"
+          url: "https://a.r10.to/hPRL0T"
         }
       };
       const AFF_CLICKS_KEY = "sushi_loop_aff_clicks";
@@ -3033,6 +3037,7 @@
             detail.innerHTML = `<strong>🍣 ${su.name}</strong><br>産地：${su.origin} ／ 旬：${su.season}<br>食べ方：${su.eat}`;
             pr.style.display = "block";
             document.getElementById("zukanPrTitle").textContent = AFFILIATE_SLOTS.zukan_item.title(su.name);
+            document.getElementById("zukanPrDesc").textContent = AFFILIATE_SLOTS.zukan_item.desc;
             document.getElementById("zukanPrBtn").textContent = AFFILIATE_SLOTS.zukan_item.cta;
           });
           grid.appendChild(btn);
