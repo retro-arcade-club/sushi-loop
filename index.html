@@ -1,0 +1,4676 @@
+<!DOCTYPE html>
+<html lang="ja" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>寿司ループ｜登録不要・無料で遊べる昭和レトロ回転寿司ゲーム</title>
+  <meta name="description" content="登録なし・スマホですぐ遊べる昭和レトロ×ネオ東京の回転寿司仕分けゲーム「寿司ループ」。まぐろ・サーモン・大トロなど14種のお寿司を5列レーンでさばこう！日本語・韓国語・英語の3言語対応。" />
+  <meta name="keywords" content="寿司ループ,回転寿司ゲーム,寿司ゲーム,無料ブラウザゲーム,スマホゲーム,登録不要,昭和レトロ,ネオ東京,sushi loop" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://minamichanchan.github.io/sushi-loop/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="寿司ループ (SUSHI LOOP)" />
+  <meta property="og:title" content="寿司ループ｜登録不要・無料で遊べる昭和レトロ回転寿司ゲーム" />
+  <meta property="og:description" content="5列レーンから流れてくるお寿司をタップでお客さんに届けよう！14種のネタ・図鑑・ガチャ・3言語対応。" />
+  <meta property="og:url" content="https://minamichanchan.github.io/sushi-loop/" />
+  <meta property="og:image" content="https://minamichanchan.github.io/sushi-loop/ogp.png" />
+  <meta property="og:image:width" content="1344" />
+  <meta property="og:image:height" content="756" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="寿司ループ｜昭和レトロ×ネオ東京 回転寿司ゲーム" />
+  <meta name="twitter:description" content="登録不要ですぐ遊べる無料ブラウザゲーム！5列レーンで14種のお寿司をさばこう🍣" />
+  <meta name="twitter:image" content="https://minamichanchan.github.io/sushi-loop/ogp.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "寿司ループ (SUSHI LOOP)",
+    "url": "https://minamichanchan.github.io/sushi-loop/",
+    "description": "登録不要でスマホやPCからすぐ遊べる昭和レトロ×ネオ東京の無料回転寿司仕分けブラウザゲーム。",
+    "genre": ["Puzzle", "Casual", "Arcade"],
+    "inLanguage": ["ja", "ko", "en"],
+    "operatingSystem": "Web Browser",
+    "applicationCategory": "Game",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    }
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: "JikiTourai";
+      src: url("JikiTourai.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #130824;
+      --surface: #1d1036;
+      --neon-pink: #ff47a3;
+      --neon-purple: #b84dff;
+      --neon-cyan: #47e8ff;
+      --text: #fff0fb;
+      --text-muted: #d1b3e6;
+      --win: #00e676;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body, button {
+      font-family: "JikiTourai", "Galmuri11", "Pretendard", -apple-system, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: max(4px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, #2d114d 0%, #16092b 60%, #0d051a 100%);
+    }
+
+    .arena-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1.25 1 0;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas#stageCanvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .top-controls {
+      width: 100%;
+      max-width: 430px;
+      padding: 6px 10px 4px;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .top-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn {
+      background: rgba(29, 16, 54, 0.92);
+      border: 1.5px solid var(--neon-pink);
+      color: #ffd6ef;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 71, 163, 0.38);
+    }
+    .mini-btn.btn-gold {
+      border-color: var(--neon-gold);
+      color: #ffe89e;
+      background: rgba(48, 30, 12, 0.92);
+      box-shadow: 0 0 8px rgba(255, 224, 102, 0.35);
+    }
+    .mini-btn.btn-cyan {
+      border-color: var(--neon-cyan);
+      color: #b8f7ff;
+      background: rgba(12, 32, 54, 0.92);
+      box-shadow: 0 0 8px rgba(71, 232, 255, 0.35);
+    }
+    .mini-btn.btn-purple {
+      border-color: var(--neon-purple);
+      color: #e8ccff;
+      background: rgba(34, 14, 62, 0.92);
+      box-shadow: 0 0 8px rgba(184, 77, 255, 0.35);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .menu-grid .mini-btn {
+      padding: 10px 8px;
+      font-size: 12px;
+      width: 100%;
+    }
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .level-tile {
+      font-family: 'Pretendard', sans-serif;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.1s;
+    }
+    .level-tile:active { transform: scale(0.95); }
+    .level-tile.unlocked {
+      background: linear-gradient(135deg, rgba(0,229,255,0.22), rgba(255,71,163,0.22));
+      border-color: rgba(0,229,255,0.55);
+    }
+    .level-tile.current {
+      background: linear-gradient(135deg, #ff47a3, #a855f7);
+      border-color: #ffe066;
+      box-shadow: 0 0 12px rgba(255,71,163,0.5);
+    }
+    .level-tile.locked {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .level-tile small {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .gacha-machine {
+      position: relative;
+      width: 170px;
+      margin: 8px auto 10px;
+      padding: 10px 12px 12px;
+      border-radius: 22px 22px 16px 16px;
+      background: linear-gradient(180deg, #ff47a3 0%, #c026d3 100%);
+      border: 2px solid #ffe066;
+      box-shadow: 0 6px 20px rgba(255, 71, 163, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .gacha-machine.is-shaking {
+      animation: gachaShake 0.45s ease-in-out;
+    }
+    @keyframes gachaShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-5px) rotate(-3deg); }
+      40% { transform: translateX(5px) rotate(3deg); }
+      60% { transform: translateX(-4px) rotate(-2deg); }
+      80% { transform: translateX(4px) rotate(2deg); }
+    }
+    .gacha-dome {
+      width: 124px;
+      height: 76px;
+      border-radius: 62px 62px 18px 18px;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.55), rgba(20,8,38,0.45));
+      border: 2px solid rgba(255,255,255,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    .gacha-ball {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.35);
+      box-shadow: inset -3px -3px 0 rgba(0,0,0,0.18), inset 3px 3px 0 rgba(255,255,255,0.45);
+    }
+    .gacha-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 10px;
+    }
+    .gacha-dial {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #ffe066 65%, #f59e0b 100%);
+      border: 2px solid #2b0938;
+      position: relative;
+      box-shadow: 0 3px 0 #78350f;
+    }
+    .gacha-dial::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      width: 6px;
+      height: 30px;
+      background: #2b0938;
+      border-radius: 3px;
+      transform: translateX(-50%);
+    }
+    .gacha-dial.is-spinning {
+      animation: dialSpin 0.55s cubic-bezier(0.3, 0.9, 0.4, 1);
+    }
+    @keyframes dialSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .gacha-chute {
+      width: 46px;
+      height: 34px;
+      border-radius: 8px;
+      background: #140826;
+      border: 2px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .gacha-capsule-pop {
+      display: inline-block;
+      animation: capsulePop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    @keyframes capsulePop {
+      0% { transform: scale(0.2) translateY(-14px); opacity: 0; }
+      70% { transform: scale(1.18) translateY(2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .sushi-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+    .sushi-pick-btn {
+      font-family: 'Pretendard', sans-serif;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(0,229,255,0.45);
+      border-radius: 12px;
+      padding: 6px 4px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .sushi-pick-btn:active { transform: scale(0.95); }
+    .capsule-illus {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #2b0938;
+      background: linear-gradient(180deg, var(--cap-col, #ff47a3) 48%, #2b0938 48%, #2b0938 54%, #ffffff 54%);
+      box-shadow: inset 3px 3px 0 rgba(255,255,255,0.48), inset -3px -3px 0 rgba(0,0,0,0.14);
+      display: inline-block;
+      animation: capsulePop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    .gacha-pop-card {
+      text-align: center;
+      border: 2.5px solid #ffe066 !important;
+      box-shadow: 0 0 32px rgba(255, 224, 102, 0.45), 0 0 18px rgba(255, 71, 163, 0.4) !important;
+      animation: capsulePop 0.38s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    .gacha-pop-capsule-lg {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      border: 3px solid #2b0938;
+      background: linear-gradient(180deg, var(--cap-col, #ff47a3) 47%, #2b0938 47%, #2b0938 55%, #ffffff 55%);
+      box-shadow: inset 6px 6px 0 rgba(255,255,255,0.5), 0 6px 18px rgba(255, 71, 163, 0.45);
+    }
+    .gacha-pop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 16px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .gacha-pop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,71,163,0.22), rgba(0,229,255,0.18));
+      border: 1.5px solid rgba(255,224,102,0.55);
+      text-align: left;
+    }
+    .gacha-pop-item-icon { font-size: 26px; line-height: 1; }
+    .gacha-pop-item-name { font-size: 15px; font-weight: 900; color: #ffe066; }
+    .gacha-pop-item-desc { font-size: 11px; color: rgba(255,255,255,0.86); margin-top: 2px; }
+    .mini-btn:active { transform: scale(0.93); }
+    .mini-btn:disabled { opacity: 0.35; cursor: default; box-shadow: none; }
+
+    /* Pink & Purple Neon Belt Capacity Bar */
+    .capacity-bar-wrap {
+      width: 92%;
+      max-width: 400px;
+      height: 22px;
+      background: #140826;
+      border: 2px solid var(--neon-pink);
+      border-radius: 6px;
+      padding: 2px;
+      position: relative;
+      flex-shrink: 0;
+      margin: 2px 0 5px;
+      box-shadow: 0 0 12px rgba(255, 71, 163, 0.4), inset 0 0 8px rgba(184, 77, 255, 0.25);
+    }
+
+    .capacity-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b84dff 0%, #ff47a3 55%, #ff85c8 100%);
+      border-radius: 3px;
+      transition: width 0.18s ease, background 0.2s ease;
+      box-shadow: 0 0 10px rgba(255, 71, 163, 0.7);
+    }
+
+    .capacity-fill.warn {
+      background: linear-gradient(90deg, #ff3355 0%, #ff0044 100%);
+      box-shadow: 0 0 12px rgba(255, 0, 68, 0.85);
+    }
+
+    .capacity-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 1.5px 3px rgba(0,0,0,0.95);
+      letter-spacing: 0.06em;
+    }
+
+    /* Bottom Half: 5 Longer Neon Pink/Purple Lanes */
+    .lanes-wrap {
+      flex: 1.05 1 0;
+      width: 95%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      padding: 0 3px 4px;
+    }
+
+    .lane-col {
+      height: 100%;
+      background: linear-gradient(180deg, rgba(45, 18, 78, 0.92) 0%, rgba(18, 8, 36, 0.98) 100%);
+      border: 1.5px solid rgba(255, 71, 163, 0.55);
+      border-radius: 8px;
+      padding: 4px 2px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      overflow: hidden;
+      box-shadow: inset 0 0 12px rgba(184, 77, 255, 0.2), 0 0 8px rgba(255, 71, 163, 0.2);
+      position: relative;
+    }
+
+    .lane-count-tag {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      font-size: 9px;
+      font-weight: 900;
+      color: #ff99d6;
+      background: rgba(15, 6, 30, 0.82);
+      padding: 1px 4px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .sushi-item {
+      width: 100%;
+      max-width: 44px;
+      aspect-ratio: 1;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      transition: transform 0.1s ease;
+    }
+
+    .sushi-item.front {
+      max-width: 48px;
+      cursor: pointer;
+      filter: drop-shadow(0 0 7px rgba(255, 71, 163, 0.8));
+      margin-bottom: 2px;
+    }
+
+    .sushi-item.front::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-pink);
+      box-shadow: 0 0 7px var(--neon-pink);
+      pointer-events: none;
+    }
+
+    .sushi-item.front:active { transform: scale(0.86); }
+
+    .sushi-item.back {
+      max-width: 34px;
+      opacity: 0.9;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+    }
+
+    .sushi-item canvas {
+      width: 94%;
+      height: 94%;
+      display: block;
+    }
+
+    .mystery-badge {
+      width: 82%;
+      height: 82%;
+      border-radius: 6px;
+      background: #28104a;
+      border: 2px solid var(--neon-purple);
+      box-shadow: 0 0 8px rgba(184, 77, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ff99dd;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 5, 28, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 30;
+    }
+
+    .overlay.show {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .overlay-card {
+      background: linear-gradient(180deg, #2b104e 0%, #140728 100%);
+      border: 2.5px solid var(--neon-pink);
+      border-radius: 20px;
+      padding: 22px 20px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      box-shadow: 0 0 34px rgba(255, 71, 163, 0.55), inset 0 0 18px rgba(71, 232, 255, 0.16);
+    }
+
+    .overlay-card.win-card {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 36px rgba(71, 232, 255, 0.55), inset 0 0 18px rgba(0, 230, 118, 0.16);
+    }
+
+    .res-stats {
+      background: rgba(15, 6, 30, 0.72);
+      border: 1.5px solid rgba(184, 77, 255, 0.45);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 0 0 16px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #47e8ff;
+    }
+
+    .overlay-emoji { font-size: 42px; margin-bottom: 6px; }
+    .overlay-card h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; color: #fff; }
+    .overlay-card p { margin: 0 0 18px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: var(--neon-pink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 12px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 71, 163, 0.55);
+    }
+
+    .primary-btn.win {
+      background: var(--win);
+      color: #06180c;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.5);
+    }
+
+    .primary-btn:active { transform: scale(0.97); }
+
+    /* Neon Stamp Card Modal */
+    .stamp-card {
+      background: linear-gradient(180deg, #240f47 0%, #140826 100%);
+      border: 2.5px solid var(--neon-cyan);
+      border-radius: 18px;
+      padding: 18px 16px;
+      width: 100%;
+      max-width: 330px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(71, 232, 255, 0.4), inset 0 0 18px rgba(255, 71, 163, 0.18);
+    }
+
+    .stamp-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 0 4px;
+      text-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    .stamp-sub {
+      font-size: 11px;
+      color: #ffb8dc;
+      margin: 0 0 12px;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .stamp-cell {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 6px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 58px;
+    }
+
+    .stamp-cell.day7 {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(255, 71, 163, 0.22), rgba(71, 232, 255, 0.22));
+      border-color: var(--neon-gold);
+    }
+
+    .stamp-cell.done {
+      border-color: var(--win);
+      background: rgba(0, 230, 118, 0.14);
+    }
+
+    .stamp-cell.today {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 12px rgba(255, 71, 163, 0.7);
+      background: rgba(255, 71, 163, 0.2);
+    }
+
+    .stamp-day { font-size: 9px; font-weight: 800; color: #c9b3ff; }
+    .stamp-icon { font-size: 18px; margin: 2px 0; }
+    .stamp-reward { font-size: 9px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .stamp-mark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: rgba(12, 4, 24, 0.45);
+      border-radius: 9px;
+    }
+
+    .stamp-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stamp-close {
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #e4d4ff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .coin-pill {
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      background: rgba(20, 10, 38, 0.88);
+      border: 1.5px solid var(--neon-gold);
+      color: var(--neon-gold);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 0 8px rgba(255, 212, 71, 0.35);
+    }
+
+    /* Title / Start Screen */
+    .start-card {
+      background: linear-gradient(180deg, #2b104e 0%, #140728 100%);
+      border: 2.5px solid var(--neon-pink);
+      border-radius: 22px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 330px;
+      text-align: center;
+      box-shadow: 0 0 36px rgba(255, 71, 163, 0.5), inset 0 0 22px rgba(71, 232, 255, 0.16);
+    }
+
+    .start-chef {
+      width: 116px;
+      height: 116px;
+      object-fit: contain;
+      margin: 0 auto 6px;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(255, 71, 163, 0.6));
+    }
+
+    .start-logo {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 4px;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px var(--neon-pink), 0 0 24px var(--neon-cyan);
+    }
+
+    .start-sub {
+      font-size: 12px;
+      color: #ffd6ef;
+      margin: 0 0 14px;
+    }
+
+    .bgm-picker-label {
+      font-size: 11px;
+      color: var(--neon-cyan);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .bgm-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .bgm-opt {
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6d5ff;
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bgm-opt.active {
+      border-color: var(--neon-cyan);
+      background: rgba(71, 232, 255, 0.22);
+      color: #fff;
+      box-shadow: 0 0 10px rgba(71, 232, 255, 0.55);
+    }
+
+    .lang-picker {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .lang-opt {
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6d5ff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-opt.active {
+      border-color: var(--neon-pink);
+      background: rgba(255, 71, 163, 0.26);
+      color: #fff;
+    }
+
+    .howto-box,
+    .overlay-card p,
+    .stamp-sub,
+    .stamp-reward,
+    .mini-btn,
+    .boost-btn,
+    .primary-btn,
+    .continue-btn,
+    .stamp-close,
+    .bgm-opt,
+    .lang-opt,
+    .skin-item {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+
+    .howto-box {
+      background: rgba(15, 6, 30, 0.78);
+      border: 1.5px solid rgba(184, 77, 255, 0.55);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #f6ebff;
+    }
+
+    .howto-box div { margin-bottom: 3px; }
+    .howto-box div:last-child { margin-bottom: 0; }
+
+    .booster-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 10px 8px;
+      z-index: 5;
+    }
+
+    .boost-btn {
+      flex: 1;
+      height: 30px;
+      padding: 0 6px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(71, 232, 255, 0.55);
+      background: linear-gradient(180deg, rgba(46, 18, 82, 0.92), rgba(20, 8, 40, 0.95));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(71, 232, 255, 0.25);
+    }
+
+    .boost-btn:active { transform: scale(0.95); }
+
+    .gacha-result-box {
+      background: rgba(15, 6, 30, 0.85);
+      border: 2px solid var(--neon-gold);
+      border-radius: 14px;
+      padding: 10px;
+      margin: 8px 0 12px;
+      min-height: 54px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffe89e;
+    }
+
+    .skin-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .skin-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 10.5px;
+      color: #f3e5ff;
+      cursor: pointer;
+    }
+
+    .skin-item.owned { border-color: var(--neon-cyan); }
+    .skin-item.equipped {
+      border-color: var(--neon-pink);
+      background: rgba(255, 71, 163, 0.22);
+      box-shadow: 0 0 10px rgba(255, 71, 163, 0.45);
+    }
+
+    .continue-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #160824;
+      background: linear-gradient(135deg, #ffe066, #ff9933);
+      box-shadow: 0 0 16px rgba(255, 224, 102, 0.6);
+      cursor: pointer;
+    }
+
+    .tut-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .tut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .tut-dot.active {
+      width: 22px;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    .tut-icon {
+      font-size: 42px;
+      margin-bottom: 6px;
+    }
+
+    .tut-body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      background: rgba(15, 6, 30, 0.78);
+      border: 1.5px solid rgba(71, 232, 255, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #f6ebff;
+      text-align: left;
+      min-height: 84px;
+    }
+
+    .coin-pill, .capacity-text, .queue-count, .res-stats, .level-tile, .stamp-reward, .boost-btn, .primary-btn, .continue-btn, .pr-badge {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .start-chef {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: rgba(255, 71, 163, 0.12);
+      border-radius: 18px;
+    }
+    .start-chef.loaded { opacity: 1; }
+
+    .svg-ico {
+      width: 14px;
+      height: 14px;
+      vertical-align: -2px;
+      margin-right: 3px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 9999;
+      background: rgba(20, 8, 38, 0.96);
+      border: 2px solid #00e5ff;
+      box-shadow: 0 6px 24px rgba(0, 229, 255, 0.45);
+      color: #ffffff;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(14, 5, 28, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .countdown-overlay.show { display: flex; }
+    .countdown-num {
+      font-family: "Pretendard", sans-serif;
+      font-size: 86px;
+      font-weight: 900;
+      color: #ffe066;
+      text-shadow: 0 0 28px #ff47a3, 0 0 10px #000;
+      animation: capsulePop 0.35s ease;
+    }
+
+    .queue-done {
+      font-family: "Pretendard", sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      color: #3bff9c;
+      background: rgba(0, 230, 118, 0.14);
+      border: 1px solid rgba(59, 255, 156, 0.45);
+      border-radius: 8px;
+      padding: 4px 6px;
+      margin-top: 8px;
+    }
+
+    .gacha-info-box {
+      font-family: "Pretendard", sans-serif;
+      background: rgba(15, 6, 30, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #e6d5ff;
+      text-align: left;
+    }
+
+    .pr-card {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(20, 8, 38, 0.9);
+      border: 1.5px solid rgba(255, 224, 102, 0.55);
+      text-align: left;
+      font-family: "Pretendard", sans-serif;
+    }
+    .pr-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .pr-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      color: #140826;
+      background: #ffe066;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+    .pr-close-btn {
+      min-width: 68px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pr-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+    .pr-desc { font-size: 11.5px; color: #d8c8f0; margin-bottom: 6px; line-height: 1.45; }
+    .pr-note { font-size: 11px; color: #b8a8d8; margin-bottom: 6px; }
+    .pr-cta {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #00e5ff, #3bff9c);
+      color: #120624;
+      font-size: 12px;
+      font-weight: 900;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .zukan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+    .zukan-cell {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(0, 229, 255, 0.4);
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #fff;
+      font-family: "Pretendard", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .zukan-cell.locked { opacity: 0.4; border-color: rgba(255,255,255,0.18); }
+
+    .legal-links-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .legal-link-btn {
+      background: none;
+      border: 0;
+      color: #bfa8e0;
+      font-family: "Pretendard", sans-serif;
+      font-size: 11px;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-banner" id="toastBanner"></div>
+  <div class="countdown-overlay" id="countdownOverlay"><div class="countdown-num" id="countdownNum">3</div></div>
+  <div class="app">
+    <div class="top-controls">
+      <div class="coin-pill" id="coinPill">💎 0</div>
+      <div class="top-group">
+        <button class="mini-btn btn-gold" id="gachaBtn" type="button"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 12h18" stroke="currentColor" stroke-width="2.4"/></svg><span>ガチャ</span></button>
+        <button class="mini-btn" id="stampBtn" type="button"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2.2"/></svg><span>スタンプ</span></button>
+        <button class="mini-btn btn-cyan" id="expandBtn" type="button">+2枠</button>
+        <button class="mini-btn btn-purple" id="menuBtn" type="button"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2.2"/></svg><span>設定</span></button>
+      </div>
+    </div>
+    <div class="arena-wrap">
+      <canvas id="stageCanvas" width="750" height="740"></canvas>
+    </div>
+
+    <div class="capacity-bar-wrap">
+      <div class="capacity-fill" id="capFill"></div>
+      <div class="capacity-text" id="capText">レーン 0 / 30</div>
+    </div>
+
+    <div class="booster-bar">
+      <button class="boost-btn" id="boostCleanBtn" type="button">お掃除 💎x60</button>
+      <button class="boost-btn" id="boostShuffleBtn" type="button">入替 💎x50</button>
+      <button class="boost-btn" id="boostTimeBtn" type="button">+20秒 💎x70</button>
+      <button class="boost-btn" id="boostCustomBtn" type="button">🍣 召喚 💎x80</button>
+    </div>
+
+    <div class="lanes-wrap" id="lanesGrid"></div>
+  </div>
+
+  <audio id="bgmAudio" src="bgm.mp3" loop preload="auto"></audio>
+  <div class="overlay show" id="startOverlay">
+    <div class="start-card">
+      <img class="start-chef" src="chef.png" alt="大将" />
+      <h1 class="start-logo" id="startLogo">すしループ</h1>
+      <p class="start-sub">NEO TOKYO KAITEN-ZUSHI</p>
+      <div class="lang-picker" id="langPicker">
+        <button class="lang-opt active" data-lang="ja" type="button">日本語</button>
+        <button class="lang-opt" data-lang="ko" type="button">한국어</button>
+        <button class="lang-opt" data-lang="en" type="button">English</button>
+      </div>
+      <div class="howto-box" id="howtoBox"></div>
+      <div class="bgm-picker-label" id="bgmLabel">🎵 BGMセレクト</div>
+      <div class="bgm-picker" id="bgmPicker">
+        <button class="bgm-opt active" data-track="0" type="button">1. CityPop</button>
+        <button class="bgm-opt" data-track="1" type="button">2. 深夜ジャズ</button>
+        <button class="bgm-opt" data-track="2" type="button">3. アーケード</button>
+      </div>
+      <button class="primary-btn" id="startGameBtn" type="button" style="margin-bottom:8px;">はじめる！</button>
+      <div style="display:flex;gap:8px;width:100%;margin-bottom:8px;">
+        <button class="stamp-close" id="openLevelFromStartBtn" type="button" style="flex:1;padding:8px 6px;font-size:12px;white-space:nowrap;">🎯 レベル選択</button>
+        <button class="stamp-close" id="openTutFromStartBtn" type="button" style="flex:1;padding:8px 6px;font-size:12px;white-space:nowrap;">📖 遊び方</button>
+      </div>
+      <div style="display:flex;gap:8px;width:100%;">
+        <button class="stamp-close" id="openZukanFromStartBtn" type="button" style="flex:1;padding:7px 6px;font-size:11.5px;white-space:nowrap;">📘 寿司図鑑</button>
+        <button class="stamp-close" id="openMissionFromStartBtn" type="button" style="flex:1;padding:7px 6px;font-size:11.5px;white-space:nowrap;">🎯 日替わり任務</button>
+      </div>
+      <div class="legal-links-row">
+        <button class="legal-link-btn" id="openLegalFromStartBtn" type="button">運営者情報・お問い合わせ・プライバシー</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="menuOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title" id="menuTitle">⚙️ メニュー・設定</h2>
+      <div class="menu-grid">
+        <button class="mini-btn btn-gold" id="levelSelectBtn" type="button">レベル選択</button>
+        <button class="mini-btn btn-cyan" id="helpBtn" type="button">遊び方</button>
+        <button class="mini-btn btn-cyan" id="zukanMenuBtn" type="button">寿司図鑑</button>
+        <button class="mini-btn btn-gold" id="missionMenuBtn" type="button">日替わり任務</button>
+        <button class="mini-btn btn-cyan" id="restartBtn" type="button">やり直す</button>
+        <button class="mini-btn" id="toTitleBtn" type="button">タイトルへ</button>
+        <button class="mini-btn btn-purple" id="langBtn" type="button">言語: JP</button>
+        <button class="mini-btn btn-purple" id="bgmTrackBtn" type="button">BGM: 曲1</button>
+        <button class="mini-btn btn-purple" id="soundBtn" type="button">音: ON</button>
+        <button class="mini-btn btn-cyan" id="shareMenuBtn" type="button">🔗 共有</button>
+      </div>
+      <div class="legal-links-row" style="margin-bottom:8px;">
+        <button class="legal-link-btn" id="openLegalFromMenuBtn" type="button">運営者情報・お問い合わせ・プライバシー</button>
+      </div>
+      <button class="stamp-close" id="menuCloseBtn" type="button" style="width:100%;">とじる</button>
+    </div>
+  </div>
+  <div class="overlay" id="levelSelectOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title" id="levelSelectTitle">🎯 レベル選択</h2>
+      <div class="level-grid" id="levelGrid"></div>
+      <button class="stamp-close" id="levelSelectCloseBtn" type="button" style="width:100%;">とじる</button>
+    </div>
+  </div>
+  <div class="overlay" id="helpOverlay">
+    <div class="start-card">
+      <div class="tut-icon" id="tutIcon">🍣</div>
+      <h2 class="stamp-title" id="helpTitle">📖 チュートリアル</h2>
+      <div class="tut-dots" id="tutDots"></div>
+      <div class="tut-body" id="helpBoxModal"></div>
+      <div class="stamp-actions">
+        <button class="stamp-close" id="tutPrevBtn" type="button" style="padding:10px 12px;">◀</button>
+        <button class="primary-btn" id="tutNextBtn" type="button" style="flex:1;padding:10px;font-size:13px;">つぎへ ▶</button>
+        <button class="stamp-close" id="helpCloseBtn" type="button" style="padding:10px 12px;">とじる</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="stampOverlay">
+    <div class="stamp-card">
+      <h2 class="stamp-title">🗓️ 大将のスタンプカード</h2>
+      <p class="stamp-sub" id="stampSub">毎日あそんでご褒美をゲットしよう！</p>
+      <div class="stamp-grid" id="stampGrid"></div>
+      <div class="pr-card" id="stampDay7Bonus" style="margin-bottom:10px;">
+        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">7日目特典・おすすめグルメ</span></div>
+        <div class="pr-title" id="stampPrTitle">北海道 礼文島創業 海鮮8点セット NAGOMI（5,590円〜・送料無料）</div>
+        <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
+        <a class="pr-cta" id="stampPrBtn" href="https://a.r10.to/hPfq9L" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+      </div>
+      <div class="stamp-actions">
+        <button class="stamp-close" id="stampCloseBtn" type="button">とじる</button>
+        <button class="primary-btn" id="stampClaimBtn" type="button">スタンプを押す！</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="resultOverlay">
+    <div class="overlay-card" id="resultCard" style="max-height:92vh;overflow-y:auto;">
+      <img class="start-chef" src="chef.png" alt="大将" style="width:80px;height:80px;margin-bottom:4px;" />
+      <div class="overlay-emoji" id="resEmoji" style="font-size:30px;margin-bottom:2px;">🎉</div>
+      <h2 id="resTitle">ステージクリア！</h2>
+      <p id="resDesc">お客さん全員に届けました！</p>
+      <div class="res-stats" id="resStats"></div>
+      <button class="continue-btn" id="continueBtn" type="button" style="display:none;">💫 コンティニュー (100💎)</button>
+      <button class="primary-btn win" id="resBtn" type="button" style="margin-bottom:8px;">次のステージへ</button>
+      <div style="display:flex;gap:8px;width:100%;margin-bottom:8px;">
+        <button class="stamp-close" id="resLevelBtn" type="button" style="flex:1;padding:8px;font-size:12px;">🎯 レベル選択</button>
+        <button class="stamp-close" id="resTitleBtn" type="button" style="flex:1;padding:8px;font-size:12px;">🏠 タイトルへ</button>
+      </div>
+      <button class="stamp-close" id="resShareBtn" type="button" style="width:100%;padding:8px;font-size:12px;border-color:#00e5ff;color:#b8f7ff;">📤 結果をシェア</button>
+      <div class="pr-card" id="resultPrCard" style="display:none;">
+        <div class="pr-header">
+          <span class="pr-badge">PR</span>
+          <button class="pr-close-btn" id="resultPrCloseBtn" type="button">閉じる ✕</button>
+        </div>
+        <div class="pr-title" id="resultPrTitle">手巻き寿司セット 選べる7種のネタ（5,360円〜・送料無料）</div>
+        <div class="pr-desc" id="resultPrDesc">サーモン・いくら・えび・ネギトロ・うに等から選べる本格おうち寿司セット</div>
+        <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
+        <a class="pr-cta" id="resultPrBtn" href="https://a.r10.to/hgCZyS" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="gachaOverlay">
+    <div class="start-card" style="max-height:92vh;overflow-y:auto;">
+      <h2 class="stamp-title" id="gachaTitle">🎰 ガチャガチャ</h2>
+      <p class="stamp-sub" id="gachaSub">お助けチケットや好きな寿司召喚券を当てよう！</p>
+      <div class="gacha-machine" id="gachaMachine">
+        <div class="gacha-dome">
+          <div class="gacha-ball" style="left:16px;top:38px;background:linear-gradient(#ff47a3 50%,#fff 50%);"></div>
+          <div class="gacha-ball" style="left:42px;top:44px;background:linear-gradient(#00e5ff 50%,#fff 50%);"></div>
+          <div class="gacha-ball" style="left:68px;top:36px;background:linear-gradient(#ffe066 50%,#fff 50%);"></div>
+          <div class="gacha-ball" style="left:88px;top:46px;background:linear-gradient(#3bff9c 50%,#fff 50%);"></div>
+          <div class="gacha-ball" style="left:30px;top:22px;background:linear-gradient(#a855f7 50%,#fff 50%);"></div>
+          <div class="gacha-ball" style="left:58px;top:18px;background:linear-gradient(#ff7700 50%,#fff 50%);"></div>
+        </div>
+        <div class="gacha-controls-row">
+          <div class="gacha-dial" id="gachaDial"></div>
+          <div class="gacha-chute" id="gachaChute"></div>
+        </div>
+      </div>
+      <div class="gacha-result-box" id="gachaResultBox">✨ ハンドルを回して景品をゲット！</div>
+      <div class="stamp-actions" style="margin-bottom:10px;">
+        <button class="primary-btn" id="pull1Btn" type="button" style="padding:9px;font-size:12px;">1回 (100ジェム)</button>
+        <button class="primary-btn win" id="pull5Btn" type="button" style="padding:9px;font-size:12px;">5連 (450ジェム)</button>
+      </div>
+      <div class="skin-list" id="skinList"></div>
+      <div class="gacha-info-box" id="gachaRatesBox">
+        <strong>【排出率】</strong> 🍣好きな寿司召喚券 25% / 🧹お掃除券 18% / 🔀入替券 18% / ⏱️+20秒券 15% / ➕+2枠券 12% / 💎150ジェム大当たり 12%
+      </div>
+      <div class="gacha-info-box" id="gachaGemInfoBox">
+        <strong>【ジェム(💎)の集め方】</strong> ステージクリア報酬・お客さん満足(+5)・スタンプ・日替わり任務<br>
+        <strong>【課金について】</strong> アプリ内課金はありません（完全無料）
+      </div>
+      <button class="stamp-close" id="gachaCloseBtn" type="button" style="width:100%;">とじる</button>
+    </div>
+  </div>
+  <div class="overlay" id="confirmOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title" id="confirmTitle">💎 ジェム使用の確認</h2>
+      <p class="stamp-sub" id="confirmMsg" style="font-size:14px;color:#fff;margin:12px 0 18px;"></p>
+      <div class="stamp-actions">
+        <button class="stamp-close" id="confirmCancelBtn" type="button" style="flex:1;">キャンセル</button>
+        <button class="primary-btn win" id="confirmOkBtn" type="button" style="flex:1;">使う</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="zukanOverlay">
+    <div class="start-card" style="max-height:92vh;overflow-y:auto;">
+      <h2 class="stamp-title" id="zukanTitle">📘 寿司図鑑</h2>
+      <p class="stamp-sub" id="zukanSub">提供したネタが図鑑に登録されます</p>
+      <div class="zukan-grid" id="zukanGrid"></div>
+      <div class="gacha-info-box" id="zukanDetailBox" style="display:none;"></div>
+      <div class="pr-card" id="zukanPrCard" style="display:none;margin-bottom:10px;">
+        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">お取り寄せおすすめ</span></div>
+        <div class="pr-title" id="zukanPrTitle"></div>
+        <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
+        <a class="pr-cta" id="zukanPrBtn" href="https://a.r10.to/hglh5w" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+      </div>
+      <button class="stamp-close" id="zukanCloseBtn" type="button" style="width:100%;">とじる</button>
+    </div>
+  </div>
+  <div class="overlay" id="missionOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title" id="missionTitle">🎯 日替わりミッション</h2>
+      <p class="stamp-sub" id="missionDesc"></p>
+      <div class="gacha-info-box" id="missionProgressBox" style="text-align:center;font-size:14px;font-weight:800;"></div>
+      <div class="stamp-actions">
+        <button class="stamp-close" id="missionCloseBtn" type="button">とじる</button>
+        <button class="primary-btn win" id="missionClaimBtn" type="button">報酬を受け取る</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="shareResultOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title">📤 プレイ結果カード</h2>
+      <div class="gacha-info-box" id="shareCardPreview" style="font-size:13px;line-height:1.7;user-select:text;-webkit-user-select:text;"></div>
+      <div class="stamp-actions">
+        <button class="stamp-close" id="shareCloseBtn" type="button">とじる</button>
+        <button class="primary-btn win" id="shareCopyBtn" type="button">📋 コピーしてシェア</button>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" id="legalOverlay">
+    <div class="start-card" style="max-height:90vh;overflow-y:auto;">
+      <h2 class="stamp-title">ℹ️ 運営者情報・規約・お問い合わせ</h2>
+      <div class="gacha-info-box">
+        <strong>【運営者情報】</strong><br>運営者名：（公開前にご記入ください）<br>サイト名：寿司ループ（SUSHI LOOP）<br><br>
+        <strong>【お問い合わせ】</strong><br>連絡先：（メールアドレスまたはフォームURLを記入）<br><br>
+        <strong>【プライバシーポリシー】</strong><br>本ゲームは登録不要でプレイでき、進行状況は端末のブラウザ（localStorage）にのみ保存されます。個人情報は収集しません。<br><br>
+        <strong>【広告・アフィリエイト（PR）について】</strong><br>本ページ内の一部おすすめ枠にはアフィリエイトリンクを含む場合があります。
+      </div>
+      <button class="stamp-close" id="legalCloseBtn" type="button" style="width:100%;">とじる</button>
+    </div>
+  </div>
+  <div class="overlay" id="customSushiOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title" id="customSushiTitle">🍣 好きな寿司を出す</h2>
+      <p class="stamp-sub" id="customSushiSub">選んだお寿司がすぐレーンに出るよ！</p>
+      <div class="sushi-pick-grid" id="customSushiGrid"></div>
+      <button class="stamp-close" id="customSushiCloseBtn" type="button" style="width:100%;">とじる</button>
+    </div>
+  </div>
+  <div class="overlay" id="gachaPopOverlay">
+    <div class="start-card gacha-pop-card">
+      <div class="gacha-pop-capsule-lg" id="gachaPopCapsule"></div>
+      <h2 class="stamp-title" id="gachaPopTitle">🎉 あたり！</h2>
+      <div class="gacha-pop-list" id="gachaPopList"></div>
+      <button class="primary-btn win" id="gachaPopCloseBtn" type="button" style="width:100%;">やったー！</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const LEVEL_KEY = "sushi_loop_order_level";
+      const MAX_LEVEL_KEY = "sushi_loop_max_level";
+      const SOUND_KEY = "sushi_loop_sound";
+
+      const SUSHIS = [
+        { id: "maguro",    name: "まぐろ",       rim: "#FFD700", top: "#FF4769", bot: "#A80024", origin: "青森・大間", season: "秋〜冬", eat: "わさび少なめで赤身の旨みをストレートに" },
+        { id: "salmon",    name: "サーモン",     rim: "#47E8FF", top: "#FF9924", bot: "#CC4400", origin: "ノルウェー・北海道", season: "通年", eat: "脂がのっているので軽く醤油を垂らして" },
+        { id: "tamago",    name: "玉子",         rim: "#FFE53B", top: "#FFE53B", bot: "#C49100", origin: "東京・築地風", season: "通年", eat: "甘めの出汁巻きを海苔の香りと一緒に" },
+        { id: "ebi",       name: "えび",         rim: "#FF6647", top: "#FF6647", bot: "#B81D00", origin: "九州・天草", season: "夏〜秋", eat: "ぷりっとした食感と甘みをそのまま" },
+        { id: "shiromi",   name: "白身（鯛）",   rim: "#3BFF9C", top: "#FFF5EB", bot: "#E8C3BA", origin: "愛媛・瀬戸内", season: "春（桜鯛）", eat: "塩や柑橘を少し絞ると上品な甘みが引き立つ" },
+        { id: "kappa",     name: "かっぱ巻",     rim: "#00E676", top: "#3BFF9C", bot: "#008A42", origin: "東京発祥", season: "夏", eat: "お口直しにパリッと海苔の食感を楽しむ" },
+        { id: "ikura",     name: "いくら",       rim: "#FF7B29", top: "#FF7B29", bot: "#B82400", origin: "北海道", season: "秋", eat: "プチプチ食感と濃厚な醤油漬けを軍艦で" },
+        { id: "shimesaba", name: "しめ鯖",       rim: "#00B8FF", top: "#B8DCFF", bot: "#2A5C99", origin: "宮城・金華山", season: "秋〜冬", eat: "生姜を少し乗せてさっぱりと" },
+        { id: "uni",       name: "うに",         rim: "#FFAA00", top: "#FFD24D", bot: "#B86B00", origin: "北海道・礼文", season: "夏", eat: "海苔の香りと濃厚とろける甘みを堪能" },
+        { id: "unagi",     name: "うなぎ",       rim: "#D97706", top: "#F59E0B", bot: "#78350F", origin: "静岡・浜名湖", season: "夏（土用）", eat: "香ばしいタレと山椒でスタミナ満点" },
+        { id: "negitoro",  name: "ネギトロ",     rim: "#FF47A3", top: "#FF9BB0", bot: "#D6335C", origin: "静岡・焼津", season: "通年", eat: "ねぎの爽やかさとトロのとろける旨み" },
+        { id: "hotate",    name: "ほたて",       rim: "#FFF0D4", top: "#FFFFFF", bot: "#D9B075", origin: "北海道・オホーツク", season: "冬〜春", eat: "厚みのある甘い貝柱をシンプルに" },
+        { id: "amaebi",    name: "甘えび",       rim: "#FF85A1", top: "#FFB3BC", bot: "#E0485C", origin: "石川・金沢", season: "冬", eat: "#1人気！ねっとり濃厚な甘み" },
+        { id: "otoro",     name: "大トロ",       rim: "#B84DFF", top: "#FFC2D1", bot: "#E05275", origin: "長崎・対馬", season: "冬", eat: "口の中でとろける極上の脂" },
+        { id: "pudding",   name: "プリン",       rim: "#FFB300", top: "#FFE066", bot: "#D97706", origin: "昭和純喫茶", season: "通年", eat: "ほろ苦カラメルと固め食感のレトロ味" },
+        { id: "melonsoda", name: "メロンソーダ", rim: "#00E5FF", top: "#3BFFB8", bot: "#009973", origin: "昭和純喫茶", season: "通年", eat: "バニラアイスとチェリーを混ぜて" },
+        { id: "matcha",    name: "抹茶パフェ",   rim: "#66BB6A", top: "#9CCC65", bot: "#2E7D32", origin: "京都・宇治", season: "通年", eat: "ほろ苦抹茶と白玉の和スイーツ" },
+        { id: "cake",      name: "ショート",     rim: "#FF4081", top: "#FFF5F8", bot: "#E91E63", origin: "東京・銀座", season: "冬", eat: "ふわふわスポンジと甘酸っぱい苺" }
+      ];
+
+      // Rakuten Affiliate / PR Slot Configuration
+      const AFFILIATE_SLOTS = {
+        result_daily: {
+          title: "手巻き寿司セット 選べる7種のネタ（5,360円〜・送料無料）",
+          desc: "サーモン・いくら・えび・ネギトロ・うに等から選べる本格おうち寿司セット",
+          cta: "楽天市場で見る",
+          url: "https://a.r10.to/hgCZyS"
+        },
+        zukan_item: {
+          title: (sushiName) => `「${sushiName}」が好きな方に！白身のトロ 炙りのどぐろ寿司 10貫（2,980円・送料無料）`,
+          cta: "楽天市場で見る",
+          url: "https://a.r10.to/hglh5w"
+        },
+        stamp_day7: {
+          title: "北海道 礼文島創業 海鮮8点セット NAGOMI（5,590円〜・送料無料）",
+          cta: "楽天市場で見る",
+          url: "https://a.r10.to/hPfq9L"
+        }
+      };
+      const AFF_CLICKS_KEY = "sushi_loop_aff_clicks";
+      let affClicks = JSON.parse(localStorage.getItem(AFF_CLICKS_KEY) || "{}");
+      function trackAffiliateClick(slotId) {
+        affClicks[slotId] = (affClicks[slotId] || 0) + 1;
+        localStorage.setItem(AFF_CLICKS_KEY, JSON.stringify(affClicks));
+      }
+
+      // Load Authentic Pixel Art Character Sprites (Transparent PNGs, Uniformly Sized!)
+      const CHAR_IMGS = {};
+      ["girl1", "girl2", "girl3", "girl4", "girl5", "girl6", "boy1", "boy2", "chef"].forEach(name => {
+        const img = new Image();
+        img.src = `${name}.png`;
+        CHAR_IMGS[name] = img;
+      });
+
+      const YANDERE_GIRLS = [
+        { id: "girl1" },
+        { id: "girl2" },
+        { id: "girl3" },
+        { id: "girl4" },
+        { id: "girl5" },
+        { id: "girl6" },
+        { id: "boy1" },
+        { id: "boy2" }
+      ];
+
+      const canvas = document.getElementById("stageCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = 750;
+      const H = 740;
+
+      const capFill = document.getElementById("capFill");
+      const capText = document.getElementById("capText");
+      const lanesGrid = document.getElementById("lanesGrid");
+      const expandBtn = document.getElementById("expandBtn");
+      const soundBtn = document.getElementById("soundBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const overlay = document.getElementById("resultOverlay");
+      const resEmoji = document.getElementById("resEmoji");
+      const resTitle = document.getElementById("resTitle");
+      const resDesc = document.getElementById("resDesc");
+      const resBtn = document.getElementById("resBtn");
+
+      let currentLevel = parseInt(localStorage.getItem(LEVEL_KEY) || "1", 10) || 1;
+      let maxUnlockedLevel = Math.max(currentLevel, parseInt(localStorage.getItem(MAX_LEVEL_KEY) || "1", 10) || 1);
+      let soundOn = localStorage.getItem(SOUND_KEY) !== "off";
+      let audioCtx = null;
+
+      const LANG_KEY = "sushi_loop_lang";
+      let lang = localStorage.getItem(LANG_KEY) || "ja";
+      if (!["ja", "ko", "en"].includes(lang)) lang = "ja";
+
+      const I18N = {
+        ja: {
+          title: "すしループ",
+          langCode: "JP",
+          bgmLabel: "🎵 BGMセレクト",
+          bgm1: "1. CityPop", bgm2: "2. 深夜ジャズ", bgm3: "3. アーケード",
+          startBtn: "はじめる！",
+          helpTitle: "📖 あそびかた",
+          close: "とじる",
+          howto: [
+            "① 下の列の先頭（ピンク枠）をタップして、お寿司をレーンに流そう！",
+            "② お客さんの吹き出しと同じお寿司が目の前を通ると自動で食べてくれるよ！",
+            "③ レーンがいっぱいになる前＆制限時間（Lv.3〜）内に全員に届けよう！"
+          ],
+          belt: (a, c) => `レーン ${a} / ${c}`,
+          left: (n) => `あと ${n}個`,
+          expand: (tk) => tk > 0 ? `+2枠(🎫${tk})` : "+2枠",
+          welcome: "いらっしゃーい！",
+          thanks: "まいどありー！",
+          clearTitle: (lv) => `Lv.${lv} クリア！`,
+          clearDesc: "すべてのお客さんに完璧に届けました！",
+          nextStage: "次のステージへ",
+          jamTitle: "レーンがいっぱい！",
+          jamDesc: "注文と違うお寿司でレーンが詰まってしまいました。",
+          retry: "やり直す",
+          timeTitle: "時間切れ！",
+          timeDesc: "お客さんが待ちきれずに帰ってしまいました…！",
+          retryTime: "もう一回挑戦",
+          stampTitle: "🗓️ 大将のスタンプカード",
+          stampClaim: "スタンプを押す！",
+          stampDone: "本日は受取済み♪",
+          stampSubCan: (d) => `今日は ${d} 日目！タップしてご褒美をもらおう`,
+          stampSubDone: (d) => `今日のスタンプは受取済みです（通算 ${d} 日目）`,
+          dayLabel: (d) => `${d}日目`,
+          rewardCoins: (c) => `+${c}ジェム`,
+          rewardTickets: (tk) => `+2枠券×${tk}`,
+          rewardJackpot: "大当たり！+500＆券×3",
+          statsServed: (s, tot) => `提供したお皿: ${s} / ${tot} 皿`,
+          sign1: ["寿", "司", "処"], sign2: ["か", "わ", "い"], sign3: ["ネ", "オ", "東", "京"], sign4: ["営", "業", "中"],
+          boostClean: "お掃除 💎x60",
+          boostShuffle: "入替 💎x50",
+          boostTime: "+20秒 💎x70",
+          continueBtn: "💫 コンティニュー (💎x100)",
+          gachaTitle: "🎰 ガチャガチャ",
+          gachaSub: "お助けチケットや好きな寿司召喚券を当てよう！",
+          pull1: "1回 回す (100💎)",
+          pull5: "5連 回す (450💎)",
+          topup: "💎 +500 (テスト補充)",
+          gachaPrompt: "✨ ハンドルを回して景品をゲット！",
+          customSushiTitle: "🍣 好きな寿司を出す",
+          customSushiSub: "タップしたお寿司がすぐレーンに出るよ！",
+          boostCustom: "🍣 召喚 💎x80",
+          needCoins: "ジェムが足りません！ステージクリアやスタンプで貯めてね",
+          equipped: "着せ替え中",
+          owned: "所持",
+          locked: "ガチャで解放",
+          openTutBtn: "📖 チュートリアルを見る",
+          tutNext: "つぎへ ▶",
+          tutDone: "あそぶ！",
+          btnMenu: "設定",
+          menuTitle: "⚙️ メニュー・設定",
+          levelSelectTitle: "🎯 レベル選択",
+          levelSelectBtn: "レベル選択",
+          levelCleared: "★ クリア済",
+          levelPlaying: "▶ プレイ中",
+          levelOpen: "あそべる",
+          btnGacha: "ガチャ",
+          btnHelp: "遊び方",
+          btnStamp: "スタンプ",
+          btnBgm: (n) => `曲${n}`,
+          btnSoundOn: "音ON",
+          btnSoundOff: "音OFF",
+          btnRestart: "やり直し",
+          weatherLabels: { auto: "天気: 実天気", clear: "天気: 晴れ", cloudy: "天気: 曇り", rain: "天気: 雨", snow: "天気: 雪" },
+          noMissBonus: "✨ノーミス +50💎",
+          milestoneBonus: (lv) => `🏆 Lv.${lv} マイルストーン達成！(+200💎＆+2枠券×1)`,
+          tutSteps: [
+            { icon: "🍣", title: "1/4 基本ルール", body: "下の列の先頭（ピンク枠）をタップしてレーンにお寿司を流そう！お客さんの吹き出しと同じお寿司が目の前を通ると自動で食べてくれるよ。" },
+            { icon: "⚡", title: "2/4 ブースター＆復活", body: "レーンが詰まりそうな時は「🧹お掃除（3皿消す）」「🔀入替」「⏰+20秒」！万が一失敗しても「💫コンティニュー（100💎）」でその場から復活できるよ。" },
+            { icon: "🎀", title: "3/4 女の子の着せ替えガチャ", body: "クリア報酬やスタンプで💎を貯めて、右上の🎰からガチャを回そう！ネオン猫耳やレトロ喫茶メイドなど、女の子たちを着せ替えられるよ。" },
+            { icon: "🎁", title: "4/4 大将のスタンプ", body: "毎日ログインすると大将がスタンプを押してくれるよ！ジェムや「+2枠券」をもらって、高難度ステージも攻略しよう！" }
+          ],
+          skins: {
+            default: "私服（そのまま）",
+            nekomimi: "🐱 ネオン猫耳 [R]",
+            maid: "🎀 純喫茶メイド [SR]",
+            cyber_visor: "🕶️ サイバーバイザー [SR]",
+            angel_halo: "👼 天使の輪＆羽 [SSR]"
+          }
+        },
+        ko: {
+          title: "스시 루프",
+          langCode: "KR",
+          bgmLabel: "🎵 BGM 선택",
+          bgm1: "1. 시티팝", bgm2: "2. 심야재즈", bgm3: "3. 아케이드",
+          startBtn: "시작하기!",
+          helpTitle: "📖 게임 방법",
+          close: "닫기",
+          howto: [
+            "① 아래 줄 맨 앞(핑크 테두리)을 탭해서 레인 위로 초밥을 보내세요!",
+            "② 손님의 말풍선과 같은 초밥이 앞을 지나가면 자동으로 맛있게 먹어요!",
+            "③ 레인이 꽉 차거나 제한 시간(Lv.3~)이 끝나기 전에 모두 서빙하세요!"
+          ],
+          belt: (a, c) => `레인 ${a} / ${c}`,
+          left: (n) => `남은 ${n}개`,
+          expand: (tk) => tk > 0 ? `+2칸(🎫${tk})` : "+2칸",
+          welcome: "어서오세요!",
+          thanks: "감사합니다!",
+          clearTitle: (lv) => `Lv.${lv} 클리어!`,
+          clearDesc: "모든 손님에게 완벽하게 서빙했어요!",
+          nextStage: "다음 스테이지",
+          jamTitle: "레인이 꽉 찼어요!",
+          jamDesc: "주문과 다른 초밥으로 레인이 막혀버렸어요.",
+          retry: "다시 도전",
+          timeTitle: "시간 초과!",
+          timeDesc: "손님들이 기다리다 돌아가버렸어요…!",
+          retryTime: "다시 도전",
+          stampTitle: "🗓️ 주방장 스탬프 카드",
+          stampClaim: "스탬프 찍기!",
+          stampDone: "오늘 보상 수령 완료♪",
+          stampSubCan: (d) => `오늘은 ${d}일차! 탭해서 보상을 받으세요`,
+          stampSubDone: (d) => `오늘 스탬프를 이미 받았어요 (총 ${d}일)`,
+          dayLabel: (d) => `${d}일차`,
+          rewardCoins: (c) => `+${c}코인`,
+          rewardTickets: (tk) => `+2칸 티켓×${tk}`,
+          rewardJackpot: "대박! +500 & 티켓×3",
+          statsServed: (s, tot) => `서빙한 접시: ${s} / ${tot} 접시`,
+          sign1: ["스", "시", "집"], sign2: ["네", "오", "픽"], sign3: ["네", "오", "도", "쿄"], sign4: ["영", "업", "중"],
+          boostClean: "비우기 💎x60",
+          boostShuffle: "섞기 💎x50",
+          boostTime: "+20초 💎x70",
+          continueBtn: "💫 이어하기 (💎x100)",
+          gachaTitle: "🎰 가챠 뽑기",
+          gachaSub: "도움 티켓과 원하는 스시 소환권을 뽑아보세요!",
+          pull1: "1회 돌리기 (100💎)",
+          pull5: "5연속 (450💎)",
+          topup: "💎 +500 (테스트 충전)",
+          gachaPrompt: "✨ 손잡이를 돌려 경품을 뽑아보세요!",
+          customSushiTitle: "🍣 원하는 스시 내보내기",
+          customSushiSub: "선택한 스시가 바로 레인 위로 나와요!",
+          boostCustom: "🍣 소환 💎x80",
+          needCoins: "다이아가 부족해요! 테스트 충전이나 클리어로 모으세요",
+          equipped: "착용중",
+          owned: "보유",
+          locked: "가챠로 해금",
+          openTutBtn: "📖 튜토리얼 보기",
+          tutNext: "다음 ▶",
+          tutDone: "플레이!",
+          btnMenu: "설정",
+          menuTitle: "⚙️ 메뉴 · 설정",
+          levelSelectTitle: "🎯 레벨 선택",
+          levelSelectBtn: "레벨 선택",
+          levelCleared: "★ 클리어",
+          levelPlaying: "▶ 진행 중",
+          levelOpen: "플레이 가능",
+          btnGacha: "가챠",
+          btnHelp: "도움말",
+          btnStamp: "출석",
+          btnBgm: (n) => `곡${n}`,
+          btnSoundOn: "음ON",
+          btnSoundOff: "음OFF",
+          btnRestart: "다시",
+          weatherLabels: { auto: "날씨: 실제", clear: "날씨: 맑음", cloudy: "날씨: 흐림", rain: "날씨: 비", snow: "날씨: 눈" },
+          noMissBonus: "✨노미스 +50💎",
+          milestoneBonus: (lv) => `🏆 Lv.${lv} 마일스톤 달성! (+200💎 & +2칸 티켓×1)`,
+          tutSteps: [
+            { icon: "🍣", title: "1/4 기본 규칙", body: "아래 줄 맨 앞(핑크 테두리)을 탭해 레인에 초밥을 보내세요! 손님 말풍선과 같은 초밥이 앞을 지나가면 자동으로 먹어요." },
+            { icon: "⚡", title: "2/4 부스터 & 이어하기", body: "레인이 꽉 찰 땐 「🧹비우기(3접시)」「🔀섞기」「⏰+20초」! 실패해도 「💫이어하기(100💎)」로 바로 부활할 수 있어요." },
+            { icon: "🎀", title: "3/4 소녀들 옷 입히기 가챠", body: "클리어와 스탬프로 💎를 모아 오른쪽 위 🎰가챠를 돌리세요! 네온 고양이귀, 메이드, 천사 링 등 소녀들을 꾸밀 수 있어요." },
+            { icon: "🎁", title: "4/4 주방장 스탬프", body: "매일 접속하면 주방장이 스탬프를 찍어드려요! 다이아와 「+2칸 티켓」을 받아 고난이도 스테이지도 클리어해 보세요!" }
+          ],
+          skins: {
+            default: "기본 사복",
+            nekomimi: "🐱 네온 고양이귀 [R]",
+            maid: "🎀 레트로 메이드 [SR]",
+            cyber_visor: "🕶️ 사이버 바이저 [SR]",
+            angel_halo: "👼 천사 링 & 날개 [SSR]"
+          }
+        },
+        en: {
+          title: "SUSHI LOOP",
+          langCode: "EN",
+          bgmLabel: "🎵 SELECT BGM",
+          bgm1: "1. CityPop", bgm2: "2. NightJazz", bgm3: "3. Arcade",
+          startBtn: "START!",
+          helpTitle: "📖 HOW TO PLAY",
+          close: "CLOSE",
+          howto: [
+            "1. Tap the front plate (pink frame) in any column to send it onto the belt!",
+            "2. Customers automatically eat matching sushi from their speech bubble!",
+            "3. Serve everyone before the belt fills up or the timer (Lv.3+) runs out!"
+          ],
+          belt: (a, c) => `BELT ${a} / ${c}`,
+          left: (n) => `${n} LEFT`,
+          expand: (tk) => tk > 0 ? `+2(🎫${tk})` : "+2",
+          welcome: "WELCOME!",
+          thanks: "THANK YOU!",
+          clearTitle: (lv) => `Lv.${lv} CLEAR!`,
+          clearDesc: "Every customer was served to perfection!",
+          nextStage: "NEXT STAGE",
+          jamTitle: "BELT FULL!",
+          jamDesc: "Too many unwanted plates jammed the conveyor belt.",
+          retry: "TRY AGAIN",
+          timeTitle: "TIME UP!",
+          timeDesc: "Customers got tired of waiting and left!",
+          retryTime: "RETRY",
+          stampTitle: "🗓️ DAILY STAMP CARD",
+          stampClaim: "CLAIM STAMP!",
+          stampDone: "CLAIMED TODAY♪",
+          stampSubCan: (d) => `Day ${d}! Tap to stamp and earn rewards`,
+          stampSubDone: (d) => `Already claimed today (Total: ${d} days)`,
+          dayLabel: (d) => `Day ${d}`,
+          rewardCoins: (c) => `+${c} Coins`,
+          rewardTickets: (tk) => `+2 Slot ×${tk}`,
+          rewardJackpot: "JACKPOT! +500 & ×3",
+          statsServed: (s, tot) => `Served Plates: ${s} / ${tot}`,
+          sign1: ["S", "U", "S", "H", "I"], sign2: ["C", "U", "T", "E"], sign3: ["N", "E", "O", "T", "K"], sign4: ["O", "P", "E", "N"],
+          boostClean: "Clean 💎x60",
+          boostShuffle: "Shuffle 💎x50",
+          boostTime: "+20s 💎x70",
+          continueBtn: "💫 CONTINUE (💎x100)",
+          gachaTitle: "🎰 GACHAPON",
+          gachaSub: "Win booster tickets & Any-Sushi Summon tickets!",
+          pull1: "SPIN ×1 (100💎)",
+          pull5: "SPIN ×5 (450💎)",
+          topup: "💎 +500 (TEST TOP-UP)",
+          gachaPrompt: "✨ Spin the dial to pop a prize capsule!",
+          customSushiTitle: "🍣 SUMMON ANY SUSHI",
+          customSushiSub: "Tap any sushi to drop it straight onto the belt!",
+          boostCustom: "🍣 Summon 💎x80",
+          needCoins: "Not enough gems! Clear stages or tap Test Top-Up",
+          equipped: "EQUIPPED",
+          owned: "OWNED",
+          locked: "GACHA UNLOCK",
+          openTutBtn: "📖 VIEW TUTORIAL",
+          tutNext: "NEXT ▶",
+          tutDone: "LET'S PLAY!",
+          btnMenu: "Menu",
+          menuTitle: "⚙️ MENU & SETTINGS",
+          levelSelectTitle: "🎯 LEVEL SELECT",
+          levelSelectBtn: "Levels",
+          levelCleared: "★ Cleared",
+          levelPlaying: "▶ Playing",
+          levelOpen: "Unlocked",
+          btnGacha: "Gacha",
+          btnHelp: "Help",
+          btnStamp: "Daily",
+          btnBgm: (n) => `BGM${n}`,
+          btnSoundOn: "SFX",
+          btnSoundOff: "MUTE",
+          btnRestart: "Reset",
+          weatherLabels: { auto: "Sky: Live", clear: "Sky: Clear", cloudy: "Sky: Cloudy", rain: "Sky: Rain", snow: "Sky: Snow" },
+          noMissBonus: "✨No-Miss +50💎",
+          milestoneBonus: (lv) => `🏆 Lv.${lv} Milestone! (+200💎 & +2 Ticket×1)`,
+          tutSteps: [
+            { icon: "🍣", title: "1/4 HOW TO PLAY", body: "Tap the front plate (pink frame) in any column to send sushi onto the belt! Customers automatically eat matching plates passing by." },
+            { icon: "⚡", title: "2/4 BOOSTERS & CONTINUE", body: "Use 🧹Clean (remove 3), 🔀Shuffle, or ⏰+20s anytime! Even if you fail, tap 💫Continue (100💎) to clear half the belt and keep going." },
+            { icon: "🎀", title: "3/4 GIRLS DRESS-UP GACHA", body: "Earn 💎 from clears & stamps, then tap 🎰 to pull Neon Cat Ears, Retro Maid, Cyber Visor, or Angel Halo & Wings for the girls!" },
+            { icon: "🎁", title: "4/4 DAILY STAMPS", body: "Log in daily for the Chef's Stamp Card to earn bonus gems and +2 Slot tickets for tougher stages!" }
+          ],
+          skins: {
+            default: "Casual (Default)",
+            nekomimi: "🐱 Neon Cat Ears [R]",
+            maid: "🎀 Retro Maid [SR]",
+            cyber_visor: "🕶️ Cyber Visor [SR]",
+            angel_halo: "👼 Angel Halo [SSR]"
+          }
+        }
+      };
+      const t = () => I18N[lang];
+
+      const TICKET_CUSTOM_KEY = "sushi_loop_ticket_custom";
+      const TICKET_CLEAN_KEY = "sushi_loop_ticket_clean";
+      const TICKET_SHUFFLE_KEY = "sushi_loop_ticket_shuffle";
+      const TICKET_TIME_KEY = "sushi_loop_ticket_time";
+      let ticketCustom = parseInt(localStorage.getItem(TICKET_CUSTOM_KEY) || "0", 10) || 0;
+      let ticketClean = parseInt(localStorage.getItem(TICKET_CLEAN_KEY) || "0", 10) || 0;
+      let ticketShuffle = parseInt(localStorage.getItem(TICKET_SHUFFLE_KEY) || "0", 10) || 0;
+      let ticketTime = parseInt(localStorage.getItem(TICKET_TIME_KEY) || "0", 10) || 0;
+
+      function playSound(freq, dur = 0.08, type = "sine", vol = 0.12) {
+        if (!soundOn) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        try {
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      const bgmAudio = document.getElementById("bgmAudio");
+      bgmAudio.volume = 0.25;
+      let bgmStarted = false;
+
+      const BGM_TRACKS = [
+        { src: "bgm.mp3",  label: "🎵1" },
+        { src: "bgm2.mp3", label: "🎵2" },
+        { src: "bgm3.mp3", label: "🎵3" }
+      ];
+      const BGM_TRACK_KEY = "sushi_loop_bgm_track";
+      let bgmTrackIdx = parseInt(localStorage.getItem(BGM_TRACK_KEY) || "0", 10) || 0;
+      if (bgmTrackIdx < 0 || bgmTrackIdx >= BGM_TRACKS.length) bgmTrackIdx = 0;
+
+      const bgmTrackBtn = document.getElementById("bgmTrackBtn");
+      const startOverlay = document.getElementById("startOverlay");
+      const startGameBtn = document.getElementById("startGameBtn");
+      const bgmOpts = document.querySelectorAll(".bgm-opt");
+
+      function applyBgmTrack(idx, autoPlay = false) {
+        bgmTrackIdx = idx % BGM_TRACKS.length;
+        localStorage.setItem(BGM_TRACK_KEY, String(bgmTrackIdx));
+        bgmTrackBtn.textContent = BGM_TRACKS[bgmTrackIdx].label;
+        bgmOpts.forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.track) === bgmTrackIdx);
+        });
+        const wasPlaying = !bgmAudio.paused;
+        bgmAudio.src = BGM_TRACKS[bgmTrackIdx].src;
+        if ((autoPlay || wasPlaying) && soundOn) {
+          bgmAudio.play().then(() => { bgmStarted = true; }).catch(() => {});
+        }
+      }
+      applyBgmTrack(bgmTrackIdx, false);
+
+      bgmTrackBtn.addEventListener("click", () => {
+        playSound(660, 0.06);
+        applyBgmTrack((bgmTrackIdx + 1) % BGM_TRACKS.length, true);
+      });
+
+      bgmOpts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          playSound(660, 0.06);
+          applyBgmTrack(Number(btn.dataset.track), true);
+        });
+      });
+
+      // Ceramic sushi plate "kata" clack pool (works on iPhone!)
+      const platePool = Array.from({ length: 4 }, () => {
+        const a = new Audio("plate.mp3");
+        a.volume = 1.0;
+        return a;
+      });
+      let platePoolIdx = 0;
+
+      function playPlateClick() {
+        if (!soundOn) return;
+        try {
+          const a = platePool[platePoolIdx];
+          platePoolIdx = (platePoolIdx + 1) % platePool.length;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (_) {}
+      }
+
+      // Loud Tomodachi-Collection style chewing sound pool (works on iPhone!)
+      const eatPool = Array.from({ length: 4 }, () => {
+        const a = new Audio("eat.mp3");
+        a.volume = 1.0;
+        return a;
+      });
+      let eatPoolIdx = 0;
+
+      function playEatSound() {
+        if (!soundOn) return;
+        try {
+          const a = eatPool[eatPoolIdx];
+          eatPoolIdx = (eatPoolIdx + 1) % eatPool.length;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (_) {}
+      }
+
+      const sadPool = Array.from({ length: 3 }, () => {
+        const a = new Audio("sad.mp3");
+        a.volume = 1.0;
+        return a;
+      });
+      const gachaSpinPool = Array.from({ length: 3 }, () => {
+        const a = new Audio("gacha_spin.mp3");
+        a.volume = 1.0;
+        return a;
+      });
+      let gachaSpinIdx = 0;
+      function playGachaSpinSound() {
+        if (!soundOn) return;
+        try {
+          const a = gachaSpinPool[gachaSpinIdx];
+          gachaSpinIdx = (gachaSpinIdx + 1) % gachaSpinPool.length;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (_) {}
+      }
+      const gachaOpenPool = Array.from({ length: 3 }, () => {
+        const a = new Audio("gacha_open.mp3");
+        a.volume = 1.0;
+        return a;
+      });
+      let gachaOpenIdx = 0;
+      function playGachaOpenSound() {
+        if (!soundOn) return;
+        try {
+          const a = gachaOpenPool[gachaOpenIdx];
+          gachaOpenIdx = (gachaOpenIdx + 1) % gachaOpenPool.length;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (_) {}
+      }
+      let sadPoolIdx = 0;
+      function playSadSound() {
+        if (!soundOn) return;
+        try {
+          const a = sadPool[sadPoolIdx];
+          sadPoolIdx = (sadPoolIdx + 1) % sadPool.length;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (_) {}
+      }
+
+      const angryPool = Array.from({ length: 3 }, () => {
+        const a = new Audio("angry.mp3");
+        a.volume = 1.0;
+        return a;
+      });
+      let angryPoolIdx = 0;
+      function playAngrySound() {
+        if (!soundOn) return;
+        try {
+          const a = angryPool[angryPoolIdx];
+          angryPoolIdx = (angryPoolIdx + 1) % angryPool.length;
+          a.currentTime = 0;
+          a.play().catch(() => {});
+        } catch (_) {}
+      }
+
+      function getPatienceThresholds(lv) {
+        if (lv === 1) return { sadAt: 15, angryAt: 30 };
+        if (lv === 2) return { sadAt: 10, angryAt: 25 };
+        return { sadAt: Math.max(7, 15 - lv * 2), angryAt: Math.max(16, 30 - lv * 3) };
+      }
+
+      function ensureBgm() {
+        if (!soundOn) return;
+        if (bgmAudio.paused) {
+          bgmAudio.play().then(() => { bgmStarted = true; }).catch(() => {});
+        }
+      }
+
+      document.addEventListener("pointerdown", ensureBgm, { passive: true });
+
+      function updateSoundBtn() { soundBtn.textContent = soundOn ? "🔊" : "🔇"; }
+      updateSoundBtn();
+      soundBtn.addEventListener("click", () => {
+        soundOn = !soundOn;
+        localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off");
+        updateSoundBtn();
+        if (soundOn) {
+          playSound(540, 0.06);
+          ensureBgm();
+        } else {
+          bgmAudio.pause();
+        }
+      });
+
+      const BELT_X = 148;
+      const BELT_Y = 232;
+      const BELT_W = 454;
+      const BELT_H = 304;
+      const BELT_R = 76;
+
+      // Dreamy Pink/Violet Rain + Sparkles
+      const raindrops = Array.from({ length: 36 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        len: 10 + Math.random() * 14,
+        spd: 6 + Math.random() * 6
+      }));
+
+      const sakuraPetals = Array.from({ length: 24 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        sz: 4 + Math.random() * 4,
+        vx: -0.6 - Math.random() * 0.7,
+        vy: 0.7 + Math.random() * 0.8,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.06
+      }));
+
+      const pathPoints = [];
+      function buildPath() {
+        const samples = [];
+        const cx1 = BELT_X + BELT_R;
+        const cx2 = BELT_X + BELT_W - BELT_R;
+        const cy1 = BELT_Y + BELT_R;
+        const cy2 = BELT_Y + BELT_H - BELT_R;
+
+        for (let i = 0; i < 40; i++) samples.push([cx1 + (cx2 - cx1) * (i / 40), BELT_Y]);
+        for (let i = 0; i < 20; i++) {
+          const a = -Math.PI / 2 + (Math.PI / 2) * (i / 20);
+          samples.push([cx2 + Math.cos(a) * BELT_R, cy1 + Math.sin(a) * BELT_R]);
+        }
+        for (let i = 0; i < 24; i++) samples.push([BELT_X + BELT_W, cy1 + (cy2 - cy1) * (i / 24)]);
+        for (let i = 0; i < 20; i++) {
+          const a = 0 + (Math.PI / 2) * (i / 20);
+          samples.push([cx2 + Math.cos(a) * BELT_R, cy2 + Math.sin(a) * BELT_R]);
+        }
+        for (let i = 0; i < 40; i++) samples.push([cx2 - (cx2 - cx1) * (i / 40), BELT_Y + BELT_H]);
+        for (let i = 0; i < 20; i++) {
+          const a = Math.PI / 2 + (Math.PI / 2) * (i / 20);
+          samples.push([cx1 + Math.cos(a) * BELT_R, cy2 + Math.sin(a) * BELT_R]);
+        }
+        for (let i = 0; i < 24; i++) samples.push([BELT_X, cy2 - (cy2 - cy1) * (i / 24)]);
+        for (let i = 0; i < 20; i++) {
+          const a = Math.PI + (Math.PI / 2) * (i / 20);
+          samples.push([cx1 + Math.cos(a) * BELT_R, cy1 + Math.sin(a) * BELT_R]);
+        }
+
+        let total = 0;
+        const dists = [0];
+        for (let i = 1; i < samples.length; i++) {
+          total += Math.hypot(samples[i][0] - samples[i - 1][0], samples[i][1] - samples[i - 1][1]);
+          dists.push(total);
+        }
+        total += Math.hypot(samples[0][0] - samples[samples.length - 1][0], samples[0][1] - samples[samples.length - 1][1]);
+
+        for (let i = 0; i < samples.length; i++) {
+          pathPoints.push({ x: samples[i][0], y: samples[i][1], t: dists[i] / total });
+        }
+      }
+      buildPath();
+
+      function getPointAt(t) {
+        t = ((t % 1) + 1) % 1;
+        for (let i = 0; i < pathPoints.length; i++) {
+          const cur = pathPoints[i];
+          const nxt = pathPoints[(i + 1) % pathPoints.length];
+          const nxtT = i === pathPoints.length - 1 ? 1 : nxt.t;
+          if (t >= cur.t && t <= nxtT) {
+            const span = nxtT - cur.t || 0.0001;
+            const frac = (t - cur.t) / span;
+            return {
+              x: cur.x + (nxt.x - cur.x) * frac,
+              y: cur.y + (nxt.y - cur.y) * frac
+            };
+          }
+        }
+        return pathPoints[0];
+      }
+
+      function getBeltAngle(t) {
+        const p1 = getPointAt(t - 0.005);
+        const p2 = getPointAt(t + 0.005);
+        return Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      }
+
+      let serveFlashes = [];
+      function drawKawaiiFace(c, fx, fy, r, darkBg = false) {
+        // Removed face overlay so sushi looks unmistakably like real, appetizing sushi!
+      }
+
+      const INK = "#3a1d14";
+
+      function drawSushiPlate(c, r, rimCol) {
+        // Soft shadow under oval plate
+        c.fillStyle = "rgba(18, 6, 30, 0.36)";
+        c.beginPath();
+        c.ellipse(0, r * 0.48, r * 0.96, r * 0.38, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Oval 3/4 sushi plate
+        c.fillStyle = "#f9f5ee";
+        c.strokeStyle = INK;
+        c.lineWidth = Math.max(1.4, r * 0.065);
+        c.beginPath();
+        c.ellipse(0, r * 0.36, r * 0.94, r * 0.40, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        // Category-distinctive colored rim
+        c.strokeStyle = rimCol;
+        c.lineWidth = Math.max(1.8, r * 0.11);
+        c.beginPath();
+        c.ellipse(0, r * 0.35, r * 0.78, r * 0.30, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+
+      function drawNigiriShari(c, r) {
+        // Rounded shari (~60% plate width, visible rice grain texture)
+        const rg = c.createLinearGradient(0, -r * 0.05, 0, r * 0.46);
+        rg.addColorStop(0, "#FFFFFF");
+        rg.addColorStop(0.7, "#FAF3E4");
+        rg.addColorStop(1, "#DFD2BC");
+        c.fillStyle = rg;
+        c.strokeStyle = INK;
+        c.lineWidth = Math.max(1.2, r * 0.055);
+        c.beginPath();
+        c.ellipse(0, r * 0.22, r * 0.56, r * 0.27, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        // Subtle rice grain texture
+        c.fillStyle = "rgba(165, 140, 115, 0.42)";
+        [[-0.25, 0.26], [0.02, 0.30], [0.26, 0.24], [-0.12, 0.18]].forEach(([gx, gy]) => {
+          c.beginPath();
+          c.ellipse(gx * r, gy * r, r * 0.065, r * 0.03, 0.25, 0, Math.PI * 2);
+          c.fill();
+        });
+      }
+
+      function drawNigiriNeta(c, r, grad) {
+        // Smooth draping neta over shari with slight overhang
+        c.fillStyle = grad;
+        c.strokeStyle = INK;
+        c.lineWidth = Math.max(1.3, r * 0.06);
+        c.beginPath();
+        c.moveTo(-r * 0.74, -r * 0.04);
+        c.quadraticCurveTo(-r * 0.72, -r * 0.52, 0, -r * 0.54);
+        c.quadraticCurveTo(r * 0.72, -r * 0.52, r * 0.74, -r * 0.04);
+        c.quadraticCurveTo(r * 0.70, r * 0.22, r * 0.42, r * 0.14);
+        c.quadraticCurveTo(0, r * 0.08, -r * 0.42, r * 0.14);
+        c.quadraticCurveTo(-r * 0.70, r * 0.22, -r * 0.74, -r * 0.04);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+
+      function drawTopLeftGloss(c, x, y, w, h) {
+        c.save();
+        c.fillStyle = "rgba(255, 255, 255, 0.58)";
+        c.beginPath();
+        c.ellipse(x, y, w, h, -0.25, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+
+      function drawGunkanCup(c, r, drawToppings) {
+        // 3/4 oblique nori cylinder wrapping around shari
+        c.fillStyle = "#182418";
+        c.strokeStyle = INK;
+        c.lineWidth = Math.max(1.3, r * 0.06);
+        c.beginPath();
+        c.moveTo(-r * 0.62, -r * 0.28);
+        c.lineTo(-r * 0.60, r * 0.26);
+        c.quadraticCurveTo(0, r * 0.50, r * 0.60, r * 0.26);
+        c.lineTo(r * 0.62, -r * 0.28);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        // Top opening with visible white shari rim
+        c.fillStyle = "#FAF3E4";
+        c.beginPath();
+        c.ellipse(0, -r * 0.26, r * 0.60, r * 0.26, 0, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        drawToppings();
+      }
+
+      function drawSushiIcon(c, x, y, r, sushiId) {
+        c.save();
+        c.translate(x, y);
+        const s = SUSHIS.find(u => u.id === sushiId) || SUSHIS[0];
+        drawSushiPlate(c, r, s.rim);
+
+        if (sushiId === "maguro") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#FF4D6A");
+          g.addColorStop(0.55, "#D90429");
+          g.addColorStop(1, "#8A0018");
+          drawNigiriNeta(c, r, g);
+          // Fine natural muscle grain (no 111!)
+          c.strokeStyle = "rgba(255, 200, 210, 0.35)";
+          c.lineWidth = Math.max(1, r * 0.04);
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(-r * 0.34, -r * 0.36); c.quadraticCurveTo(-r * 0.18, -r * 0.22, -r * 0.08, -r * 0.04);
+          c.moveTo(r * 0.14, -r * 0.38); c.quadraticCurveTo(r * 0.26, -r * 0.20, r * 0.36, -r * 0.04);
+          c.stroke();
+          drawTopLeftGloss(c, -r * 0.28, -r * 0.36, r * 0.28, r * 0.075);
+
+        } else if (sushiId === "salmon") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#FFA347");
+          g.addColorStop(0.55, "#FF661A");
+          g.addColorStop(1, "#C43B00");
+          drawNigiriNeta(c, r, g);
+          // Thin uneven natural fat marbling
+          c.strokeStyle = "rgba(255, 246, 235, 0.85)";
+          c.lineWidth = Math.max(1.1, r * 0.055);
+          c.lineCap = "round";
+          [[-0.38, -0.34, -0.20, -0.02], [-0.06, -0.40, 0.08, -0.04], [0.24, -0.36, 0.38, -0.06]].forEach(([x0, y0, x1, y1]) => {
+            c.beginPath();
+            c.moveTo(x0 * r, y0 * r);
+            c.quadraticCurveTo((x0 + x1) * 0.5 * r + r * 0.05, (y0 + y1) * 0.5 * r, x1 * r, y1 * r);
+            c.stroke();
+          });
+          drawTopLeftGloss(c, -r * 0.28, -r * 0.36, r * 0.25, r * 0.07);
+
+        } else if (sushiId === "shiromi") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#FFF9F2");
+          g.addColorStop(0.65, "#F7E5D8");
+          g.addColorStop(1, "#E5B4AE");
+          drawNigiriNeta(c, r, g);
+          // Pale pink-peach skin edge to distinguish from shari
+          c.strokeStyle = "#F08A98";
+          c.lineWidth = Math.max(1.6, r * 0.085);
+          c.lineCap = "round";
+          c.beginPath();
+          c.moveTo(-r * 0.58, -r * 0.18);
+          c.quadraticCurveTo(0, -r * 0.44, r * 0.58, -r * 0.18);
+          c.stroke();
+          drawTopLeftGloss(c, -r * 0.26, -r * 0.35, r * 0.24, r * 0.065);
+
+        } else if (sushiId === "tamago") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.52, 0, r * 0.12);
+          g.addColorStop(0, "#C97A16");
+          g.addColorStop(0.22, "#FFE53B");
+          g.addColorStop(0.85, "#FFD000");
+          g.addColorStop(1, "#D49B00");
+          c.fillStyle = g;
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.3, r * 0.058);
+          c.beginPath();
+          c.roundRect(-r * 0.68, -r * 0.50, r * 1.36, r * 0.60, r * 0.14);
+          c.fill();
+          c.stroke();
+          // Tamago horizontal layer lines
+          c.strokeStyle = "rgba(180, 110, 0, 0.45)";
+          c.lineWidth = Math.max(1, r * 0.04);
+          c.beginPath();
+          c.moveTo(-r * 0.56, -r * 0.28); c.lineTo(r * 0.56, -r * 0.28);
+          c.moveTo(-r * 0.56, -r * 0.10); c.lineTo(r * 0.56, -r * 0.10);
+          c.stroke();
+          // Thin nori belt (not battery!)
+          c.fillStyle = "#182418";
+          c.fillRect(-r * 0.11, -r * 0.51, r * 0.22, r * 0.98);
+          drawTopLeftGloss(c, -r * 0.36, -r * 0.38, r * 0.18, r * 0.055);
+
+        } else if (sushiId === "ebi") {
+          drawNigiriShari(c, r);
+          // Fanned red tail
+          c.fillStyle = "#E62200";
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.1, r * 0.05);
+          c.beginPath();
+          c.moveTo(r * 0.54, -r * 0.16);
+          c.lineTo(r * 0.92, -r * 0.40);
+          c.lineTo(r * 0.84, -r * 0.14);
+          c.lineTo(r * 0.92, r * 0.08);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          const g = c.createLinearGradient(0, -r * 0.54, 0, r * 0.14);
+          g.addColorStop(0, "#FF8A65");
+          g.addColorStop(0.55, "#FF3D24");
+          g.addColorStop(1, "#B71C00");
+          drawNigiriNeta(c, r, g);
+          // Boiled shrimp white bands
+          c.strokeStyle = "#FFF7F2";
+          c.lineWidth = Math.max(1.5, r * 0.08);
+          c.lineCap = "round";
+          [-0.32, 0.0, 0.32].forEach(bx => {
+            c.beginPath();
+            c.moveTo(bx * r, -r * 0.42);
+            c.lineTo(bx * r, -r * 0.02);
+            c.stroke();
+          });
+          drawTopLeftGloss(c, -r * 0.25, -r * 0.36, r * 0.24, r * 0.065);
+
+        } else if (sushiId === "amaebi") {
+          drawNigiriShari(c, r);
+          // Two-pronged sweet shrimp tail
+          c.fillStyle = "#FF2E63";
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.1, r * 0.05);
+          c.beginPath();
+          c.moveTo(r * 0.52, -r * 0.16);
+          c.lineTo(r * 0.92, -r * 0.38);
+          c.lineTo(r * 0.78, -r * 0.15);
+          c.lineTo(r * 0.92, r * 0.08);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          const g = c.createLinearGradient(0, -r * 0.52, 0, r * 0.14);
+          g.addColorStop(0, "#FFE2E8");
+          g.addColorStop(0.55, "#FF8FA8");
+          g.addColorStop(1, "#D6385E");
+          drawNigiriNeta(c, r, g);
+          drawTopLeftGloss(c, -r * 0.26, -r * 0.34, r * 0.24, r * 0.065);
+
+        } else if (sushiId === "shimesaba") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#DCEEFF");
+          g.addColorStop(0.45, "#7EB8E8");
+          g.addColorStop(1, "#2A5C99");
+          drawNigiriNeta(c, r, g);
+          // Silvery mackerel chevron pattern (replaces blue polka dots!)
+          c.strokeStyle = "rgba(18, 45, 90, 0.65)";
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.lineCap = "round";
+          [-0.40, -0.14, 0.12, 0.38].forEach(mx => {
+            c.beginPath();
+            c.moveTo(mx * r - r * 0.08, -r * 0.42);
+            c.lineTo(mx * r, -r * 0.24);
+            c.lineTo(mx * r - r * 0.08, -r * 0.06);
+            c.stroke();
+          });
+          drawTopLeftGloss(c, -r * 0.24, -r * 0.36, r * 0.30, r * 0.065);
+
+        } else if (sushiId === "unagi") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#F5A623");
+          g.addColorStop(0.55, "#B45309");
+          g.addColorStop(1, "#6B2D05");
+          drawNigiriNeta(c, r, g);
+          // Soft subtle grill char + glossy tare shine (no harsh black lines)
+          c.strokeStyle = "rgba(62, 22, 0, 0.55)";
+          c.lineWidth = Math.max(1.3, r * 0.06);
+          c.lineCap = "round";
+          [-0.36, 0.0, 0.36].forEach(gx => {
+            c.beginPath();
+            c.moveTo(gx * r - r * 0.10, -r * 0.40);
+            c.lineTo(gx * r + r * 0.10, -r * 0.06);
+            c.stroke();
+          });
+          c.fillStyle = "#FFFBEB";
+          [[-0.22, -0.32], [0.20, -0.26], [-0.04, -0.16]].forEach(([sx, sy]) => {
+            c.beginPath();
+            c.ellipse(sx * r, sy * r, r * 0.045, r * 0.025, 0.4, 0, Math.PI * 2);
+            c.fill();
+          });
+          drawTopLeftGloss(c, -r * 0.28, -r * 0.36, r * 0.30, r * 0.07);
+
+        } else if (sushiId === "hotate") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#FFFFFF");
+          g.addColorStop(0.65, "#FFF0D4");
+          g.addColorStop(1, "#D9B075");
+          drawNigiriNeta(c, r, g);
+          c.strokeStyle = "#C97A2B";
+          c.lineWidth = Math.max(1.3, r * 0.06);
+          c.lineCap = "round";
+          [-0.26, 0, 0.26].forEach(sx => {
+            c.beginPath();
+            c.moveTo(sx * r - r * 0.06, -r * 0.40);
+            c.lineTo(sx * r + r * 0.06, -r * 0.06);
+            c.stroke();
+          });
+          drawTopLeftGloss(c, -r * 0.24, -r * 0.36, r * 0.26, r * 0.07);
+
+        } else if (sushiId === "otoro") {
+          drawNigiriShari(c, r);
+          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
+          g.addColorStop(0, "#FFD6E0");
+          g.addColorStop(0.55, "#FF85A1");
+          g.addColorStop(1, "#C93B62");
+          drawNigiriNeta(c, r, g);
+          c.strokeStyle = "rgba(255, 248, 250, 0.9)";
+          c.lineWidth = Math.max(1.3, r * 0.065);
+          c.lineCap = "round";
+          [-0.36, -0.04, 0.28].forEach(mx => {
+            c.beginPath();
+            c.moveTo(mx * r - r * 0.10, -r * 0.42);
+            c.lineTo(mx * r + r * 0.08, -r * 0.04);
+            c.stroke();
+          });
+          drawTopLeftGloss(c, -r * 0.26, -r * 0.36, r * 0.28, r * 0.07);
+
+        } else if (sushiId === "ikura") {
+          drawGunkanCup(c, r, () => {
+            // 12 semi-transparent pearls with crisp white dot highlights
+            const pearls = [
+              [-0.36,-0.28],[-0.14,-0.34],[0.12,-0.34],[0.36,-0.28],
+              [-0.40,-0.14],[-0.18,-0.18],[0.04,-0.18],[0.26,-0.16],[0.42,-0.14],
+              [-0.24,-0.04],[0.0,-0.04],[0.24,-0.04]
+            ];
+            pearls.forEach(([px, py]) => {
+              const pg = c.createRadialGradient(px * r - r * 0.04, py * r - r * 0.04, r * 0.02, px * r, py * r, r * 0.14);
+              pg.addColorStop(0, "rgba(255, 165, 90, 0.95)");
+              pg.addColorStop(0.55, "rgba(255, 65, 0, 0.92)");
+              pg.addColorStop(1, "rgba(170, 25, 0, 0.95)");
+              c.fillStyle = pg;
+              c.beginPath();
+              c.arc(px * r, py * r, r * 0.13, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = "#FFFFFF";
+              c.beginPath();
+              c.arc(px * r - r * 0.045, py * r - r * 0.045, r * 0.038, 0, Math.PI * 2);
+              c.fill();
+            });
+          });
+
+        } else if (sushiId === "uni") {
+          drawGunkanCup(c, r, () => {
+            // Clustered golden-orange lobe/tongue segments (not karaage/flower!)
+            const ug = c.createLinearGradient(0, -r * 0.50, 0, -r * 0.04);
+            ug.addColorStop(0, "#FFE066");
+            ug.addColorStop(0.55, "#FFA800");
+            ug.addColorStop(1, "#C96A00");
+            c.fillStyle = ug;
+            c.strokeStyle = INK;
+            c.lineWidth = Math.max(1, r * 0.04);
+            [[-0.24, -0.26, -0.18], [0.02, -0.32, 0.04], [0.26, -0.24, 0.22]].forEach(([ux, uy, rot]) => {
+              c.beginPath();
+              c.ellipse(ux * r, uy * r, r * 0.20, r * 0.26, rot, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+            });
+            drawTopLeftGloss(c, -r * 0.16, -r * 0.36, r * 0.14, r * 0.05);
+          });
+
+        } else if (sushiId === "negitoro") {
+          drawGunkanCup(c, r, () => {
+            const tg = c.createRadialGradient(-r * 0.1, -r * 0.3, r * 0.06, 0, -r * 0.22, r * 0.52);
+            tg.addColorStop(0, "#FFC2CE");
+            tg.addColorStop(0.6, "#FF6B8B");
+            tg.addColorStop(1, "#C4254D");
+            c.fillStyle = tg;
+            c.beginPath();
+            c.ellipse(0, -r * 0.24, r * 0.52, r * 0.24, 0, 0, Math.PI * 2);
+            c.fill();
+            [[-0.20, -0.26], [0.06, -0.30], [0.24, -0.20], [-0.08, -0.16]].forEach(([gx, gy]) => {
+              c.fillStyle = "#16A34A";
+              c.beginPath();
+              c.arc(gx * r, gy * r, r * 0.085, 0, Math.PI * 2);
+              c.fill();
+              c.fillStyle = "#DCFCE7";
+              c.beginPath();
+              c.arc(gx * r, gy * r, r * 0.038, 0, Math.PI * 2);
+              c.fill();
+            });
+          });
+
+        } else if (sushiId === "kappa") {
+          // 3/4 oblique maki cylinder: outer nori -> white shari ring -> green cucumber core
+          c.fillStyle = "#182418";
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.3, r * 0.06);
+          c.beginPath();
+          c.moveTo(-r * 0.54, -r * 0.24);
+          c.lineTo(-r * 0.54, r * 0.24);
+          c.quadraticCurveTo(0, r * 0.46, r * 0.54, r * 0.24);
+          c.lineTo(r * 0.54, -r * 0.24);
+          c.closePath();
+          c.fill();
+          c.stroke();
+
+          c.fillStyle = "#FFFFFF";
+          c.beginPath();
+          c.ellipse(0, -r * 0.24, r * 0.54, r * 0.24, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+          c.fillStyle = "#00C853";
+          c.beginPath();
+          c.ellipse(0, -r * 0.24, r * 0.26, r * 0.12, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#B9F6CA";
+          c.beginPath();
+          c.ellipse(0, -r * 0.24, r * 0.09, r * 0.04, 0, 0, Math.PI * 2);
+          c.fill();
+
+        } else if (sushiId === "pudding") {
+          const pg = c.createLinearGradient(0, -r * 0.48, 0, r * 0.36);
+          pg.addColorStop(0, "#FFF078");
+          pg.addColorStop(1, "#F59E0B");
+          c.fillStyle = pg;
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.beginPath();
+          c.moveTo(-r * 0.38, -r * 0.38);
+          c.lineTo(r * 0.38, -r * 0.38);
+          c.lineTo(r * 0.54, r * 0.32);
+          c.quadraticCurveTo(0, r * 0.46, -r * 0.54, r * 0.32);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#7C2D12";
+          c.beginPath();
+          c.ellipse(0, -r * 0.38, r * 0.38, r * 0.12, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "#FF2A55";
+          c.beginPath();
+          c.arc(0, -r * 0.52, r * 0.13, 0, Math.PI * 2);
+          c.fill();
+
+        } else if (sushiId === "melonsoda") {
+          const mg = c.createLinearGradient(0, -r * 0.3, 0, r * 0.40);
+          mg.addColorStop(0, "#3BFFB8");
+          mg.addColorStop(1, "#008A5E");
+          c.fillStyle = mg;
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.beginPath();
+          c.roundRect(-r * 0.36, -r * 0.26, r * 0.72, r * 0.66, r * 0.14);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#FFFDF5";
+          c.beginPath();
+          c.arc(0, -r * 0.34, r * 0.28, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.strokeStyle = "#FF47A3";
+          c.lineWidth = Math.max(2, r * 0.08);
+          c.beginPath();
+          c.moveTo(r * 0.14, -r * 0.28);
+          c.lineTo(r * 0.38, -r * 0.68);
+          c.stroke();
+
+        } else if (sushiId === "matcha") {
+          c.fillStyle = "#2E7D32";
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.beginPath();
+          c.moveTo(-r * 0.42, -r * 0.24);
+          c.lineTo(r * 0.42, -r * 0.24);
+          c.lineTo(r * 0.28, r * 0.38);
+          c.lineTo(-r * 0.28, r * 0.38);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#FFFFFF";
+          c.beginPath();
+          c.arc(0, -r * 0.30, r * 0.30, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#9CCC65";
+          c.beginPath();
+          c.arc(0, -r * 0.44, r * 0.20, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+
+        } else if (sushiId === "cake") {
+          c.fillStyle = "#FFE4C4";
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.beginPath();
+          c.roundRect(-r * 0.50, -r * 0.24, r * 1.00, r * 0.60, r * 0.12);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#FFFFFF";
+          c.beginPath();
+          c.roundRect(-r * 0.54, -r * 0.32, r * 1.08, r * 0.26, r * 0.10);
+          c.fill();
+          c.stroke();
+          c.fillStyle = "#FF1744";
+          c.beginPath();
+          c.arc(0, -r * 0.44, r * 0.18, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+        }
+
+        c.restore();
+      }
+
+      function drawPixelYandereCustomer(c, x, y, ch, eatingAnim, waitTimer = 0) {
+        const img = CHAR_IMGS[ch.id];
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+        c.save();
+        const { sadAt, angryAt } = getPatienceThresholds(currentLevel);
+        const isEating = eatingAnim > 0;
+        const isAngry = !isEating && waitTimer >= angryAt;
+        const isSad = !isEating && !isAngry && waitTimer >= sadAt;
+        const shakeX = isAngry ? Math.sin(performance.now() * 0.045) * 4.5 : 0;
+        const bobY = isEating ? -Math.abs(Math.sin(eatingAnim * Math.PI * 4)) * 10 : (isSad ? Math.sin(performance.now() * 0.006) * 3 : 0);
+        const sx = isEating ? 1 + Math.sin(eatingAnim * Math.PI * 4) * 0.06 : 1;
+        const sy = isEating ? 1 - Math.sin(eatingAnim * Math.PI * 4) * 0.06 : 1;
+        c.translate(Math.round(x + shakeX), Math.round(y + bobY));
+        if (isSad) c.rotate(-0.045);
+        c.scale(sx, sy);
+
+        if (isAngry) {
+          c.shadowColor = "#ff2a55";
+          c.shadowBlur = 22;
+        } else if (isSad) {
+          c.shadowColor = "#47b8ff";
+          c.shadowBlur = 16;
+        }
+        const size = 216;
+        c.drawImage(img, -size / 2, -size / 2, size, size);
+        c.shadowBlur = 0;
+
+        if (false) {
+          c.save();
+          if (equippedSkin === "nekomimi") {
+            // Neon Cat Ears Headband
+            c.strokeStyle = "#ff47a3";
+            c.lineWidth = 4;
+            c.beginPath();
+            c.arc(0, -18, 52, Math.PI * 1.18, Math.PI * 1.82);
+            c.stroke();
+            [[-1, -34], [1, 34]].forEach(([dir, ex]) => {
+              c.fillStyle = "#220c3b";
+              c.strokeStyle = "#ff47a3";
+              c.lineWidth = 3;
+              c.beginPath();
+              c.moveTo(ex - 14 * dir, -56);
+              c.lineTo(ex + 4 * dir, -88);
+              c.lineTo(ex + 16 * dir, -50);
+              c.closePath();
+              c.fill();
+              c.stroke();
+              c.fillStyle = "#47e8ff";
+              c.beginPath();
+              c.moveTo(ex - 8 * dir, -58);
+              c.lineTo(ex + 3 * dir, -78);
+              c.lineTo(ex + 10 * dir, -54);
+              c.closePath();
+              c.fill();
+            });
+          } else if (equippedSkin === "maid") {
+            // Retro Cafe Frill Maid Headdress
+            c.fillStyle = "#fff5fb";
+            c.strokeStyle = "#ff47a3";
+            c.lineWidth = 2.5;
+            for (let i = -3; i <= 3; i++) {
+              c.beginPath();
+              c.arc(i * 12, -64 + Math.abs(i) * 2.5, 9, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+            }
+            c.fillStyle = "#ff47a3";
+            c.beginPath();
+            c.arc(-42, -56, 6, 0, Math.PI * 2);
+            c.arc(42, -56, 6, 0, Math.PI * 2);
+            c.fill();
+          } else if (equippedSkin === "cyber_visor") {
+            // Cyber Neon Visor Goggles
+            c.fillStyle = "rgba(71, 232, 255, 0.36)";
+            c.strokeStyle = "#47e8ff";
+            c.lineWidth = 3;
+            c.beginPath();
+            c.roundRect(-36, -26, 72, 20, 8);
+            c.fill();
+            c.stroke();
+            c.strokeStyle = "#ff47a3";
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo(-26, -16);
+            c.lineTo(26, -16);
+            c.stroke();
+          } else if (equippedSkin === "angel_halo") {
+            // Angel Wings + Glowing Neon Halo
+            c.fillStyle = "rgba(255, 248, 255, 0.92)";
+            c.strokeStyle = "#ff9ce3";
+            c.lineWidth = 2.5;
+            [[-1, -64], [1, 64]].forEach(([dir, wx]) => {
+              c.beginPath();
+              c.ellipse(wx, 6, 18, 10, dir * -0.45, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+            });
+            c.strokeStyle = "#ffe066";
+            c.shadowColor = "#ffe066";
+            c.shadowBlur = 12;
+            c.lineWidth = 4;
+            c.beginPath();
+            c.ellipse(0, -82, 26, 8, 0, 0, Math.PI * 2);
+            c.stroke();
+          }
+          c.restore();
+        }
+
+        if (isAngry) {
+          // Fiery red face tint + 💢 mark (no lines over eyes!)
+          c.fillStyle = "rgba(255, 30, 70, 0.22)";
+          c.beginPath();
+          c.arc(0, -10, 44, 0, Math.PI * 2);
+          c.fill();
+
+          c.font = "900 32px 'Pretendard', sans-serif";
+          c.textAlign = "center";
+          c.fillText("💢", 54, -56);
+        } else if (isSad) {
+          // Melancholy blue tint + teardrop near eye
+          c.fillStyle = "rgba(40, 120, 255, 0.18)";
+          c.beginPath();
+          c.arc(0, -10, 44, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = "#47d4ff";
+          c.beginPath();
+          c.arc(-18, -6, 5, 0, Math.PI * 2);
+          c.fill();
+
+          c.font = "900 28px 'Pretendard', sans-serif";
+          c.textAlign = "center";
+          c.fillText("😢", 54, -56);
+        }
+        c.restore();
+      }
+
+      function drawPixelChef(c, x, y) {
+        const img = CHAR_IMGS["chef"];
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+        c.save();
+        const size = 200;
+        c.drawImage(img, Math.round(x - size / 2), Math.round(y - size / 2), size, size);
+        c.restore();
+      }
+
+      const SEAT_CONFIGS = [
+        { x: 242, y: 142, dockT: 0.04, bubbleX: 82,  bubbleY: 132 },
+        { x: 508, y: 142, dockT: 0.21, bubbleX: 668, bubbleY: 132 },
+        { x: 508, y: 626, dockT: 0.50, bubbleX: 668, bubbleY: 618 },
+        { x: 242, y: 626, dockT: 0.71, bubbleX: 82,  bubbleY: 618 }
+      ];
+
+      let seats = [];
+      let queues = [];
+      let beltPlates = [];
+      let flyingPlates = [];
+      let popups = [];
+      let beltCap = 30;
+      let expandUsed = false;
+      let status = "playing";
+      let jamTimer = 0;
+      let beltOffset = 0;
+      let plateSeq = 1;
+      let totalPlatesInStage = 0;
+      let servedPlatesInStage = 0;
+      let stageTimeLeft = 0;
+      let stageHasTimer = false;
+      let lastTickTs = performance.now();
+
+      function getPatienceThresholds(lv) {
+        if (lv === 1) return { sadAt: 22, angryAt: 40 };
+        if (lv === 2) return { sadAt: 18, angryAt: 35 };
+        if (lv === 3) return { sadAt: 14, angryAt: 28 };
+        return { sadAt: 10, angryAt: 22 };
+      }
+
+      // Difficulty-scaled level generation: easy start, belt capacity shrinks, desserts unlock, and Lv.3+ adds a timer!
+      let hadAngryCustomer = false;
+      let stageElapsedSec = 0;
+      function generateLevel(lv) {
+        hadAngryCustomer = false;
+        stageElapsedSec = 0;
+        const maxPool = lv === 1 ? 4 : lv === 2 ? 6 : lv === 3 ? 8 : lv === 4 ? 10 : lv === 5 ? 12 : Math.min(SUSHIS.length, 8 + lv);
+        const activeTypes = SUSHIS.slice(0, maxPool);
+        const totalCustomers = lv === 1 ? 8 : lv === 2 ? 10 : Math.min(28, 10 + lv * 2);
+        const caps = [30, 28, 25, 22, 18];
+        beltCap = caps[Math.min(caps.length - 1, lv - 1)];
+        stageHasTimer = lv >= 3;
+        stageTimeLeft = stageHasTimer ? Math.max(75, 165 - lv * 10) : 0;
+        lastTickTs = performance.now();
+        expandUsed = false;
+        expandBtn.disabled = false;
+        serveFlashes = [];
+
+        const unlockedCharCount = Math.min(YANDERE_GIRLS.length, 3 + lv);
+        const activeChars = YANDERE_GIRLS.slice(0, unlockedCharCount);
+
+        const allCustomers = [];
+        const allPlatesPool = [];
+
+        for (let i = 0; i < totalCustomers; i++) {
+          const sushi = activeTypes[Math.floor(Math.random() * activeTypes.length)];
+          const count = lv === 1 ? 3 : (Math.random() < 0.45 ? 4 : 3);
+          const charIdx = i % activeChars.length;
+          allCustomers.push({
+            char: activeChars[charIdx],
+            sushiId: sushi.id,
+            need: count,
+            total: count,
+            waitTimer: 0,
+            moodState: "ok"
+          });
+          for (let k = 0; k < count; k++) {
+            allPlatesPool.push(sushi.id);
+          }
+        }
+
+        totalPlatesInStage = allPlatesPool.length;
+        servedPlatesInStage = 0;
+
+        seats = SEAT_CONFIGS.map(cfg => ({
+          ...cfg,
+          queue: [],
+          current: null,
+          leavingAnim: 0,
+          eatingAnim: 0
+        }));
+
+        allCustomers.forEach((cust, idx) => {
+          seats[idx % 4].queue.push(cust);
+        });
+
+        seats.forEach(s => {
+          s.current = s.queue.shift() || null;
+        });
+
+        for (let i = allPlatesPool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [allPlatesPool[i], allPlatesPool[j]] = [allPlatesPool[j], allPlatesPool[i]];
+        }
+
+        queues = Array.from({ length: 5 }, () => []);
+        allPlatesPool.forEach((id, idx) => {
+          const isMystery = currentLevel >= 8 && Math.random() < 0.16;
+          queues[idx % 5].push({ sushiId: id, mystery: isMystery });
+        });
+        queues.forEach(q => {
+          if (q.length > 0) q[0].mystery = false;
+        });
+
+        beltPlates = [];
+        flyingPlates = [];
+        popups = [];
+        status = "playing";
+        jamTimer = 0;
+        overlay.classList.remove("show");
+        renderQueues();
+        updateHud();
+      }
+
+      function updateHud() {
+        const activeCount = beltPlates.length;
+        const pct = Math.min(100, (activeCount / beltCap) * 100);
+        capFill.style.width = `${pct}%`;
+        capFill.classList.toggle("warn", activeCount >= beltCap - 4);
+        capText.textContent = t().belt(activeCount, beltCap);
+      }
+
+      function renderQueues() {
+        lanesGrid.innerHTML = "";
+
+        queues.forEach((q, qIdx) => {
+          const col = document.createElement("div");
+          col.className = "lane-col";
+
+          // Show up to 10 stacked plates per column for a longer, richer queue!
+          const visible = q.slice(0, 10);
+          visible.forEach((item, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `sushi-item ${idx === 0 ? "front" : "back"}`;
+
+            if (item.mystery) {
+              const span = document.createElement("span");
+              span.className = "mystery-badge";
+              span.textContent = "?";
+              btn.appendChild(span);
+            } else {
+              const c = document.createElement("canvas");
+              c.width = 96;
+              c.height = 96;
+              drawSushiIcon(c.getContext("2d"), 48, 48, 36, item.sushiId);
+              btn.appendChild(c);
+            }
+
+            if (idx === 0) {
+              btn.addEventListener("click", () => launchFromQueue(qIdx));
+            }
+            col.appendChild(btn);
+          });
+
+          if (q.length > 0) {
+            const tag = document.createElement("span");
+            tag.className = "lane-count-tag";
+            tag.textContent = `${q.length}`;
+            col.appendChild(tag);
+          } else {
+            const emp = document.createElement("div");
+            emp.className = "queue-done";
+            emp.textContent = lang === "en" ? "Done" : lang === "ko" ? "완료" : "完了";
+            col.appendChild(emp);
+          }
+
+          lanesGrid.appendChild(col);
+        });
+      }
+
+      function launchFromQueue(qIdx) {
+        if (status !== "playing") return;
+        const q = queues[qIdx];
+        if (!q || q.length === 0) return;
+        if (beltPlates.length + flyingPlates.filter(f => f.toBelt).length >= beltCap) {
+          playSound(180, 0.08, "sawtooth", 0.08);
+          return;
+        }
+
+        const plate = q.shift();
+        if (q.length > 0) q[0].mystery = false;
+        renderQueues();
+        playPlateClick();
+
+        const entryT = 0.62;
+        const entryPt = getPointAt(entryT);
+        const startX = (W / 6) * (qIdx + 1);
+        const startY = H - 10;
+
+        flyingPlates.push({
+          toBelt: true,
+          sushiId: plate.sushiId,
+          x: startX,
+          y: startY,
+          tx: entryPt.x,
+          ty: entryPt.y,
+          progress: 0,
+          onArrive: () => {
+            let spawnT = entryT;
+            const MIN_GAP = 0.032;
+            for (let tries = 0; tries < 10; tries++) {
+              const clash = beltPlates.some(bp => {
+                const d = Math.abs(bp.t - spawnT);
+                return Math.min(d, 1 - d) < MIN_GAP;
+              });
+              if (!clash) break;
+              spawnT = (spawnT + MIN_GAP) % 1;
+            }
+            beltPlates.push({
+              id: plateSeq++,
+              sushiId: plate.sushiId,
+              t: spawnT,
+              prevT: spawnT
+            });
+            updateHud();
+          }
+        });
+        updateHud();
+      }
+
+
+
+      restartBtn.addEventListener("click", () => {
+        const m = document.getElementById("menuOverlay");
+        if (m) m.classList.remove("show");
+  
+      document.getElementById("confirmCancelBtn").addEventListener("click", () => {
+        document.getElementById("confirmOverlay").classList.remove("show");
+        pendingConfirmAction = null;
+      });
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        document.getElementById("confirmOverlay").classList.remove("show");
+        const fn = pendingConfirmAction;
+        pendingConfirmAction = null;
+        if (fn) fn();
+      });
+
+      function updateStartBtnLabel() {
+        const btn = document.getElementById("startGameBtn");
+        if (!btn) return;
+        const hasProgress = maxUnlockedLevel > 1 || currentLevel > 1;
+        if (lang === "en") btn.textContent = hasProgress ? `CONTINUE Lv.${currentLevel}` : "START Lv.1";
+        else if (lang === "ko") btn.textContent = hasProgress ? `이어하기 Lv.${currentLevel}` : "시작하기 Lv.1";
+        else btn.textContent = hasProgress ? `つづきから Lv.${currentLevel}` : "はじめる！ Lv.1";
+      }
+      updateStartBtnLabel();
+
+      document.getElementById("menuCloseBtn").addEventListener("click", () => {
+        menuOverlay.classList.remove("show");
+        if (!startOverlay.classList.contains("show") && status === "playing") resumeWithCountdown();
+      });
+
+      function goToTitle() {
+        ["menuOverlay","resultOverlay","levelSelectOverlay","gachaOverlay","zukanOverlay","missionOverlay","legalOverlay","shareResultOverlay"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove("show");
+        });
+        updateStartBtnLabel();
+        startOverlay.classList.add("show");
+      }
+      document.getElementById("toTitleBtn").addEventListener("click", goToTitle);
+      document.getElementById("resTitleBtn").addEventListener("click", goToTitle);
+      document.getElementById("resLevelBtn").addEventListener("click", () => {
+        document.getElementById("resultOverlay").classList.remove("show");
+        openLevelSelect();
+      });
+
+      function buildShareText() {
+        const sec = Math.max(1, Math.round(stageElapsedSec));
+        return `🍣 寿司ループ Lv.${currentLevel} ${status === "win" ? "クリア！" : "挑戦中！"}（提供 ${servedPlatesInStage}/${totalPlatesInStage}皿・${sec}秒）\nあなたも遊んでみて👇\n${location.href}`;
+      }
+      document.getElementById("shareMenuBtn").addEventListener("click", () => copyShareText(buildShareText()));
+      document.getElementById("resShareBtn").addEventListener("click", () => {
+        const sec = Math.max(1, Math.round(stageElapsedSec));
+        document.getElementById("shareCardPreview").innerHTML =
+          `<strong>🍣 寿司ループ 結果</strong><br>レベル：<strong>Lv.${currentLevel}</strong><br>提供数：<strong>${servedPlatesInStage} / ${totalPlatesInStage} 皿</strong><br>タイム：<strong>${sec}秒</strong><br>ステータス：<strong>${status === "win" ? "🎉 クリア！" : "😢 もう一回！"}</strong>`;
+        document.getElementById("shareResultOverlay").classList.add("show");
+      });
+      document.getElementById("shareCloseBtn").addEventListener("click", () => document.getElementById("shareResultOverlay").classList.remove("show"));
+      document.getElementById("shareCopyBtn").addEventListener("click", () => {
+        copyShareText(buildShareText());
+        document.getElementById("shareResultOverlay").classList.remove("show");
+      });
+
+      document.getElementById("openLegalFromStartBtn").addEventListener("click", () => document.getElementById("legalOverlay").classList.add("show"));
+      document.getElementById("openLegalFromMenuBtn").addEventListener("click", () => {
+        menuOverlay.classList.remove("show");
+        document.getElementById("legalOverlay").classList.add("show");
+      });
+      document.getElementById("legalCloseBtn").addEventListener("click", () => document.getElementById("legalOverlay").classList.remove("show"));
+
+      function openZukan() {
+        const grid = document.getElementById("zukanGrid");
+        const detail = document.getElementById("zukanDetailBox");
+        const pr = document.getElementById("zukanPrCard");
+        detail.style.display = "none";
+        pr.style.display = "none";
+        grid.innerHTML = "";
+        SUSHIS.filter(s => !["pudding","melonsoda","matcha","cake"].includes(s.id)).forEach(su => {
+          const unlocked = discoveredSushis.includes(su.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "zukan-cell" + (unlocked ? "" : " locked");
+          const cv = document.createElement("canvas");
+          cv.width = 72; cv.height = 72; cv.style.width = "42px"; cv.style.height = "42px";
+          drawSushiIcon(cv.getContext("2d"), 36, 36, 26, su.id);
+          const lbl = document.createElement("span");
+          lbl.textContent = unlocked ? su.name : "？？？";
+          btn.appendChild(cv);
+          btn.appendChild(lbl);
+          btn.addEventListener("click", () => {
+            if (!unlocked) { showToast("まだ提供していないネタです！"); return; }
+            detail.style.display = "block";
+            detail.innerHTML = `<strong>🍣 ${su.name}</strong><br>産地：${su.origin} ／ 旬：${su.season}<br>食べ方：${su.eat}`;
+            pr.style.display = "block";
+            document.getElementById("zukanPrTitle").textContent = AFFILIATE_SLOTS.zukan_item.title(su.name);
+            document.getElementById("zukanPrBtn").textContent = AFFILIATE_SLOTS.zukan_item.cta;
+          });
+          grid.appendChild(btn);
+        });
+        document.getElementById("zukanOverlay").classList.add("show");
+      }
+      document.getElementById("openZukanFromStartBtn").addEventListener("click", openZukan);
+      document.getElementById("zukanMenuBtn").addEventListener("click", () => { menuOverlay.classList.remove("show"); openZukan(); });
+      document.getElementById("zukanCloseBtn").addEventListener("click", () => document.getElementById("zukanOverlay").classList.remove("show"));
+
+      function openMission() {
+        dailyMission = getTodayMission();
+        const su = SUSHIS.find(u => u.id === dailyMission.targetId) || SUSHIS[0];
+        document.getElementById("missionDesc").textContent = `今日の任務：${su.name}を${dailyMission.targetCount}貫提供しよう！（報酬 +${dailyMission.reward}ジェム）`;
+        document.getElementById("missionProgressBox").textContent = `${dailyMission.progress} / ${dailyMission.targetCount} 貫`;
+        const cBtn = document.getElementById("missionClaimBtn");
+        const canClaim = dailyMission.progress >= dailyMission.targetCount && !dailyMission.claimed;
+        cBtn.disabled = !canClaim;
+        cBtn.style.opacity = canClaim ? "1" : "0.45";
+        cBtn.textContent = dailyMission.claimed ? "受取済み ✓" : "報酬を受け取る";
+        document.getElementById("missionOverlay").classList.add("show");
+      }
+      document.getElementById("openMissionFromStartBtn").addEventListener("click", openMission);
+      document.getElementById("missionMenuBtn").addEventListener("click", () => { menuOverlay.classList.remove("show"); openMission(); });
+      document.getElementById("missionCloseBtn").addEventListener("click", () => document.getElementById("missionOverlay").classList.remove("show"));
+      document.getElementById("missionClaimBtn").addEventListener("click", () => {
+        if (dailyMission.progress < dailyMission.targetCount || dailyMission.claimed) return;
+        dailyMission.claimed = true;
+        localStorage.setItem(MISSION_KEY, JSON.stringify(dailyMission));
+        coins += dailyMission.reward;
+        localStorage.setItem(COINS_KEY, String(coins));
+        updateRewardHUD();
+        showToast(`🎯 日替わり任務達成！+${dailyMission.reward}ジェム獲得！`);
+        openMission();
+      });
+
+      document.getElementById("resultPrBtn").addEventListener("click", () => trackAffiliateClick("result_daily"));
+      document.getElementById("resultPrCloseBtn").addEventListener("click", () => {
+        document.getElementById("resultPrCard").style.display = "none";
+      });
+      document.getElementById("zukanPrBtn").addEventListener("click", () => trackAffiliateClick("zukan_item"));
+      document.getElementById("stampPrBtn").addEventListener("click", () => trackAffiliateClick("stamp_day7"));
+
+      document.querySelectorAll(".bgm-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ensureBgm();
+          showToast(`🎵 試聴中: ${btn.textContent}`);
+        });
+      });
+
+      generateLevel(currentLevel);
+      });
+
+      resBtn.addEventListener("click", () => {
+        if (status === "win") {
+          currentLevel++;
+          localStorage.setItem(LEVEL_KEY, String(currentLevel));
+        }
+        generateLevel(currentLevel);
+      });
+
+      function step() {
+        const modalIds = ["gachaOverlay","menuOverlay","levelSelectOverlay","customSushiOverlay","gachaPopOverlay","confirmOverlay","zukanOverlay","missionOverlay","shareResultOverlay","legalOverlay"];
+        const anyModalOpen = modalIds.some(id => {
+          const el = document.getElementById(id);
+          return el && el.classList.contains("show");
+        });
+        const isPaused = countdownBusy || anyModalOpen ||
+                         stampOverlay.classList.contains("show") ||
+                         startOverlay.classList.contains("show") ||
+                         helpOverlay.classList.contains("show") ||
+                         overlay.classList.contains("show");
+        if (isPaused) {
+          lastTickTs = performance.now();
+          return;
+        }
+        beltOffset = (beltOffset + 0.85) % 28;
+
+        for (const r of raindrops) {
+          r.y += r.spd;
+          r.x -= r.spd * 0.18;
+          if (r.y > H) { r.y = -20; r.x = Math.random() * (W + 80); }
+        }
+        for (const p of sakuraPetals) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          if (p.y > H + 12 || p.x < -16) {
+            p.x = Math.random() * (W + 80);
+            p.y = -12;
+          }
+        }
+
+        for (let i = flyingPlates.length - 1; i >= 0; i--) {
+          const fp = flyingPlates[i];
+          fp.progress += 0.15;
+          if (fp.progress >= 1) {
+            fp.onArrive();
+            flyingPlates.splice(i, 1);
+          }
+        }
+
+        if (status === "playing") stageElapsedSec += 0.016;
+        for (let fi = serveFlashes.length - 1; fi >= 0; fi--) {
+          serveFlashes[fi].life -= 0.05;
+          if (serveFlashes[fi].life <= 0) serveFlashes.splice(fi, 1);
+        }
+        const speed = 0.0016 + Math.min(0.0014, (currentLevel - 1) * 0.00014);
+        for (let i = beltPlates.length - 1; i >= 0; i--) {
+          const p = beltPlates[i];
+          p.prevT = p.t;
+          p.t = (p.t + speed) % 1;
+
+          for (const seat of seats) {
+            const cust = seat.current;
+            if (!cust || cust.need <= 0 || seat.leavingAnim > 0) continue;
+
+            const crossed = (p.prevT <= seat.dockT && p.t >= seat.dockT) ||
+                            (p.prevT > p.t && (seat.dockT >= p.prevT || seat.dockT <= p.t));
+            if (crossed && cust.sushiId === p.sushiId) {
+              cust.need--;
+              servedPlatesInStage++;
+              if (!discoveredSushis.includes(p.sushiId)) {
+                discoveredSushis.push(p.sushiId);
+                localStorage.setItem(ZUKAN_KEY, JSON.stringify(discoveredSushis));
+              }
+              if (dailyMission.targetId === p.sushiId && !dailyMission.claimed && dailyMission.progress < dailyMission.targetCount) {
+                dailyMission.progress++;
+                localStorage.setItem(MISSION_KEY, JSON.stringify(dailyMission));
+              }
+              const pt = getPointAt(p.t);
+              serveFlashes.push({ x: pt.x, y: pt.y, life: 1.0 });
+              serveFlashes.push({ x: seat.x, y: seat.y, life: 1.0 });
+              beltPlates.splice(i, 1);
+              playSound(560 + (cust.total - cust.need) * 70, 0.08, "sine", 0.12);
+
+              flyingPlates.push({
+                toBelt: false,
+                sushiId: p.sushiId,
+                x: pt.x,
+                y: pt.y,
+                tx: seat.x,
+                ty: seat.y + 16,
+                progress: 0,
+                onArrive: () => {
+                  seat.eatingAnim = 1;
+                  cust.waitTimer = 0;
+                  cust.moodState = "ok";
+                  playEatSound();
+
+                  if (cust.need <= 0) {
+                    setTimeout(() => {
+                      if (seat.current === cust) {
+                        seat.leavingAnim = 1;
+                        coins += 5;
+                        localStorage.setItem(COINS_KEY, String(coins));
+                        updateRewardHUD();
+                        popups.push({ x: seat.x, y: seat.y - 36, text: "+5💎", life: 1.0 });
+                        showChefCallout(t().thanks);
+                        playSound(784, 0.14, "triangle", 0.14);
+                      }
+                    }, 340);
+                  }
+                  updateHud();
+                }
+              });
+              updateHud();
+              break;
+            }
+          }
+        }
+
+        const { sadAt, angryAt } = getPatienceThresholds(currentLevel);
+        for (const seat of seats) {
+          if (status === "playing" && seat.current && seat.current.need > 0 && seat.eatingAnim <= 0 && seat.leavingAnim <= 0 && !stampOverlay.classList.contains("show") && !startOverlay.classList.contains("show")) {
+            seat.current.waitTimer = (seat.current.waitTimer || 0) + 0.016;
+            const wt = seat.current.waitTimer;
+            if (wt >= angryAt && seat.current.moodState !== "angry") {
+              seat.current.moodState = "angry";
+              hadAngryCustomer = true;
+              playAngrySound();
+            } else if (wt >= sadAt && wt < angryAt && seat.current.moodState === "ok") {
+              seat.current.moodState = "sad";
+              playSadSound();
+            }
+          }
+          if (seat.eatingAnim > 0) {
+            seat.eatingAnim = Math.max(0, seat.eatingAnim - 0.04);
+          }
+          if (seat.leavingAnim > 0) {
+            seat.leavingAnim -= 0.05;
+            if (seat.leavingAnim <= 0) {
+              seat.leavingAnim = 0;
+              seat.eatingAnim = 0;
+              seat.current = seat.queue.shift() || null;
+              if (seat.current) showChefCallout(t().welcome);
+              updateHud();
+              checkWin();
+            }
+          }
+        }
+        if (chefCalloutTimer > 0) chefCalloutTimer--;
+
+        for (let i = popups.length - 1; i >= 0; i--) {
+          popups[i].life -= 0.03;
+          if (popups[i].life <= 0) popups.splice(i, 1);
+        }
+
+        if (status === "playing") {
+          const now = performance.now();
+          const dt = Math.min(0.1, (now - lastTickTs) / 1000);
+          lastTickTs = now;
+          if (stageHasTimer && !stampOverlay.classList.contains("show") && !startOverlay.classList.contains("show")) {
+            stageTimeLeft = Math.max(0, stageTimeLeft - dt);
+            if (stageTimeLeft <= 0) {
+              status = "lose";
+              resEmoji.textContent = "⏰";
+              resTitle.textContent = t().timeTitle;
+              resDesc.textContent = t().timeDesc;
+              document.getElementById("resStats").textContent = t().statsServed(servedPlatesInStage, totalPlatesInStage);
+              document.getElementById("resultCard").classList.remove("win-card");
+              document.getElementById("continueBtn").style.display = "block";
+                const prCard = document.getElementById("resultPrCard"); if (prCard) prCard.style.display = "none";
+              resBtn.textContent = t().retryTime;
+              resBtn.className = "primary-btn";
+              overlay.classList.add("show");
+              playSound(190, 0.25, "sawtooth", 0.09);
+              return;
+            }
+          }
+
+          if (beltPlates.length >= beltCap && flyingPlates.length === 0) {
+            const anyWanted = beltPlates.some(p =>
+              seats.some(s => s.current && s.current.need > 0 && s.current.sushiId === p.sushiId)
+            );
+            if (!anyWanted) {
+              jamTimer++;
+              if (jamTimer > 55) {
+                status = "lose";
+                resEmoji.textContent = "😵";
+                resTitle.textContent = t().jamTitle;
+                resDesc.textContent = t().jamDesc;
+                document.getElementById("resStats").textContent = t().statsServed(servedPlatesInStage, totalPlatesInStage);
+                document.getElementById("resultCard").classList.remove("win-card");
+                document.getElementById("continueBtn").style.display = "block";
+                const prCard = document.getElementById("resultPrCard"); if (prCard) prCard.style.display = "none";
+                resBtn.textContent = t().retry;
+                resBtn.className = "primary-btn";
+                overlay.classList.add("show");
+                playSound(190, 0.25, "sawtooth", 0.09);
+              }
+            } else {
+              jamTimer = 0;
+            }
+          } else {
+            jamTimer = 0;
+          }
+          checkWin();
+        }
+      }
+
+      function checkWin() {
+        if (status !== "playing") return;
+        const allDone = seats.every(s => !s.current && s.queue.length === 0);
+        if (allDone && beltPlates.length === 0 && flyingPlates.length === 0) {
+          status = "win";
+          const isFirstClear = currentLevel >= maxUnlockedLevel;
+          if (currentLevel + 1 > maxUnlockedLevel) {
+            maxUnlockedLevel = currentLevel + 1;
+            localStorage.setItem(MAX_LEVEL_KEY, String(maxUnlockedLevel));
+          }
+          let reward = isFirstClear
+            ? (currentLevel >= 5 ? 200 : currentLevel >= 3 ? 150 : 100)
+            : 30;
+          const extras = [];
+          if (!hadAngryCustomer) {
+            const nm = isFirstClear ? 50 : 15;
+            reward += nm;
+            extras.push(t().noMissBonus);
+          }
+          if (isFirstClear && currentLevel % 3 === 0) {
+            reward += 200;
+            capTickets += 1;
+            localStorage.setItem(TICKETS_CAP_KEY, String(capTickets));
+            extras.push(t().milestoneBonus(currentLevel));
+          }
+          coins += reward;
+          localStorage.setItem(COINS_KEY, String(coins));
+          updateRewardHUD();
+          resEmoji.textContent = "🎉";
+          resTitle.textContent = t().clearTitle(currentLevel);
+          resDesc.textContent = `${t().clearDesc} (+${reward}💎)` + (extras.length ? `\n${extras.join(" / ")}` : "");
+          document.getElementById("resStats").textContent = t().statsServed(servedPlatesInStage, totalPlatesInStage);
+          document.getElementById("resultCard").classList.add("win-card");
+          document.getElementById("continueBtn").style.display = "none";
+          resBtn.textContent = t().nextStage;
+          resBtn.className = "primary-btn win";
+          const prCard = document.getElementById("resultPrCard");
+          if (prCard) {
+            document.getElementById("resultPrTitle").textContent = AFFILIATE_SLOTS.result_daily.title;
+            document.getElementById("resultPrDesc").textContent = AFFILIATE_SLOTS.result_daily.desc;
+            document.getElementById("resultPrBtn").textContent = AFFILIATE_SLOTS.result_daily.cta;
+            prCard.style.display = "block";
+          }
+          overlay.classList.add("show");
+          playSound(880, 0.22, "triangle", 0.14);
+        }
+      }
+
+      function drawNeonSign(x, y, w, h, borderCol, bgCol, textLines, textCol, fontSize = 16) {
+        ctx.save();
+        ctx.shadowColor = borderCol;
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2.5;
+        ctx.fillStyle = bgCol;
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 6;
+        ctx.font = `900 ${fontSize}px 'Pretendard', sans-serif`;
+        ctx.fillStyle = textCol;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const stepY = h / (textLines.length + 1);
+        textLines.forEach((ch, idx) => {
+          ctx.fillText(ch, x + w / 2, y + stepY * (idx + 1));
+        });
+        ctx.restore();
+      }
+
+      const REAL_SEOUL_WEATHER = "cloudy"; // 2026-12-18 22:21 KST Seoul: Cloudy (-3°C)
+      const getEffectiveWeather = () => REAL_SEOUL_WEATHER;
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Lo-Fi Time-of-Day + Real Weather Sky
+        const hr = new Date().getHours();
+        const effW = getEffectiveWeather();
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 210);
+        if (hr >= 5 && hr < 10) {
+          skyGrad.addColorStop(0, "#4e347a"); skyGrad.addColorStop(0.55, "#b35898"); skyGrad.addColorStop(1, "#ff9ebc");
+        } else if (hr >= 10 && hr < 16) {
+          skyGrad.addColorStop(0, "#3b4ca8"); skyGrad.addColorStop(0.55, "#7462c9"); skyGrad.addColorStop(1, "#d87ec7");
+        } else if (hr >= 16 && hr < 19) {
+          skyGrad.addColorStop(0, "#4a1c6b"); skyGrad.addColorStop(0.55, "#b53682"); skyGrad.addColorStop(1, "#ff7b72");
+        } else {
+          skyGrad.addColorStop(0, "#1d0c3d"); skyGrad.addColorStop(0.55, "#4c1b73"); skyGrad.addColorStop(1, "#9c308c");
+        }
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, 210);
+
+        // Stars / Moon for Clear Night, or Soft Lo-Fi Drifting Clouds for Cloudy
+        const nowT = performance.now() * 0.001;
+        if (effW === "clear") {
+          ctx.fillStyle = "rgba(255, 245, 210, 0.85)";
+          for (let i = 0; i < 18; i++) {
+            const sx = (i * 97 + 23) % W;
+            const sy = (i * 43 + 12) % 140;
+            const tw = 1.2 + Math.sin(nowT * 2 + i) * 0.8;
+            ctx.fillRect(sx, sy, tw * 2, tw * 2);
+          }
+          if (hr >= 19 || hr < 5) {
+            ctx.fillStyle = "#ffe89e";
+            ctx.beginPath();
+            ctx.arc(W - 95, 52, 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#2b1152";
+            ctx.beginPath();
+            ctx.arc(W - 88, 48, 16, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (effW === "cloudy") {
+          ctx.fillStyle = "rgba(255, 210, 245, 0.16)";
+          for (let i = 0; i < 4; i++) {
+            const cx = ((nowT * (8 + i * 3) + i * 210) % (W + 180)) - 90;
+            const cy = 34 + (i % 2) * 32;
+            ctx.beginPath();
+            ctx.roundRect(cx, cy, 110, 24, 12);
+            ctx.roundRect(cx + 22, cy - 12, 62, 22, 11);
+            ctx.fill();
+          }
+        }
+
+        // Glowing Neo-Tokyo Tower in the Skyline!
+        ctx.save();
+        const tx = W / 2 + 128;
+        ctx.strokeStyle = "#ff4d6d";
+        ctx.shadowColor = "#ff47a3";
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(tx - 32, 210);
+        ctx.lineTo(tx - 6, 44);
+        ctx.lineTo(tx, 16);
+        ctx.lineTo(tx + 6, 44);
+        ctx.lineTo(tx + 32, 210);
+        ctx.stroke();
+        ctx.fillStyle = "#ffe066";
+        ctx.fillRect(tx - 16, 126, 32, 8);
+        ctx.fillRect(tx - 10, 68, 20, 6);
+        ctx.strokeStyle = "rgba(255, 160, 210, 0.7)";
+        ctx.lineWidth = 1.5;
+        for (let ty = 84; ty < 200; ty += 24) {
+          const hw = 8 + (ty - 44) * 0.14;
+          ctx.beginPath();
+          ctx.moveTo(tx - hw, ty);
+          ctx.lineTo(tx + hw, ty);
+          ctx.stroke();
+        }
+        if (Math.floor(nowT * 2.5) % 2 === 0) {
+          ctx.fillStyle = "#ff47a3";
+          ctx.beginPath();
+          ctx.arc(tx, 14, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Elevated Cyberpunk Skybridges & Floating Monorail (Inspired by YouTube Short Ref!)
+        ctx.save();
+        // Upper Skybridge connecting left & right towers
+        ctx.fillStyle = "#141030";
+        ctx.fillRect(72, 118, W - 144, 14);
+        ctx.strokeStyle = "#47e8ff";
+        ctx.shadowColor = "#47e8ff";
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(72, 118, W - 144, 14);
+
+        // Lower Pink-Lit Skybridge
+        ctx.fillStyle = "#190e38";
+        ctx.fillRect(105, 160, W - 210, 10);
+        ctx.strokeStyle = "#ff47a3";
+        ctx.shadowColor = "#ff47a3";
+        ctx.strokeRect(105, 160, W - 210, 10);
+
+        // Authentic Retro-Cyberpunk Sushi Shop Signboard on Skybridge (No Emoji!)
+        ctx.fillStyle = "#26120b";
+        ctx.strokeStyle = "#ffe066";
+        ctx.shadowColor = "#ff47a3";
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 96, 84, 192, 34, 6);
+        ctx.fill();
+        ctx.stroke();
+        // Subtle traditional noren vertical stripes at left/right ends
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#b81d48";
+        ctx.fillRect(W / 2 - 92, 87, 16, 28);
+        ctx.fillRect(W / 2 + 76, 87, 16, 28);
+        ctx.fillStyle = "#fff5dc";
+        ctx.font = "900 17px 'Pretendard', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const shopSign = lang === "ko" ? "회 전 초 밥" : lang === "en" ? "KAITEN SUSHI" : "回 転 寿 司";
+        ctx.fillText(shopSign, W / 2, 101);
+
+        // Tiny Flying Hovercar gliding across the skybridge!
+        const hx = ((nowT * 46) % (W + 80)) - 40;
+        ctx.fillStyle = "#47e8ff";
+        ctx.shadowColor = "#47e8ff";
+        ctx.shadowBlur = 10;
+        ctx.fillRect(hx, 142, 16, 4);
+        ctx.fillStyle = "#ff47a3";
+        ctx.fillRect(hx - 6, 143, 6, 2);
+        ctx.restore();
+
+        // Layered Cyberpunk Buildings Silhouette
+        const bldgs = [
+          [0, 30, 82, 180], [74, 15, 64, 195], [130, 55, 76, 155],
+          [540, 25, 70, 185], [602, 10, 74, 200], [670, 45, 80, 165]
+        ];
+        bldgs.forEach(([bx, by, bw, bh]) => {
+          ctx.fillStyle = "#1b0b33";
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.fillStyle = "rgba(255, 130, 220, 0.35)";
+          for (let wy = by + 12; wy < 185; wy += 16) {
+            for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) {
+              if ((wx + wy) % 3 !== 0) ctx.fillRect(wx, wy, 5, 7);
+            }
+          }
+        });
+
+        // Overhead Criss-Crossing Powerlines
+        ctx.strokeStyle = "rgba(24, 8, 42, 0.72)";
+        ctx.lineWidth = 2;
+        [[0, 46, W, 82], [0, 62, W, 38], [0, 110, W, 94]].forEach(([x1, y1, x2, y2]) => {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo(W / 2, (y1 + y2) / 2 + 16, x2, y2);
+          ctx.stroke();
+        });
+
+        // Crowded Japanese Pink/Purple/Cyan Neon Street Signs (Left & Right)
+        drawNeonSign(10, 68, 34, 96, "#ff47a3", "rgba(40, 8, 52, 0.9)", t().sign1, "#ffd6ef", 15);
+        drawNeonSign(48, 86, 28, 78, "#b84dff", "rgba(30, 10, 56, 0.9)", t().sign2, "#f0ccff", 13);
+        drawNeonSign(W - 44, 68, 34, 96, "#ff47a3", "rgba(40, 8, 52, 0.9)", t().sign3, "#ffd6ef", 14);
+        drawNeonSign(W - 76, 92, 28, 72, "#47e8ff", "rgba(14, 24, 52, 0.9)", t().sign4, "#b8f7ff", 12);
+
+        // Girly Pink/Purple Floor
+        const floorGrad = ctx.createLinearGradient(0, 195, 0, H);
+        floorGrad.addColorStop(0, "#240d40");
+        floorGrad.addColorStop(1, "#120624");
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, 195, W, H - 195);
+
+        // Pink/Lavender Neon Grid
+        ctx.strokeStyle = "rgba(255, 102, 196, 0.2)";
+        ctx.lineWidth = 1.5;
+        for (let gy = 210; gy < H; gy += 36) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(W, gy);
+          ctx.stroke();
+        }
+        for (let gx = 0; gx <= W; gx += 60) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 195);
+          ctx.lineTo(gx, H);
+          ctx.stroke();
+        }
+
+        // Neon Divider Line
+        ctx.save();
+        ctx.shadowColor = "#ff47a3";
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = "#ff47a3";
+        ctx.fillRect(0, 192, W, 4);
+        ctx.restore();
+
+        // Top Progress Badge: ✓ 10/52 & あと○個
+        const remainCount = Math.max(0, totalPlatesInStage - servedPlatesInStage);
+        ctx.save();
+        ctx.fillStyle = "rgba(29, 12, 54, 0.94)";
+        ctx.strokeStyle = "#ff47a3";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = "rgba(255, 71, 163, 0.5)";
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 148, 12, 296, 50, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#00e676";
+        ctx.beginPath();
+        ctx.arc(W / 2 - 116, 37, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#06180c";
+        ctx.lineWidth = 4;
+        c_check(ctx, W / 2 - 116, 37);
+
+        ctx.font = "900 20px 'Pretendard', sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${servedPlatesInStage}/${totalPlatesInStage}`, W / 2 - 92, 38);
+
+        ctx.fillStyle = "#ff47a3";
+        ctx.beginPath();
+        ctx.roundRect(W / 2 + 12, 20, 124, 34, 8);
+        ctx.fill();
+        ctx.font = "900 17px 'JikiTourai', 'Galmuri11', 'Pretendard', sans-serif";
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.fillText(t().left(remainCount), W / 2 + 74, 38);
+        ctx.restore();
+
+        // Top Level Pill
+        ctx.save();
+        ctx.fillStyle = "rgba(29, 12, 54, 0.94)";
+        ctx.strokeStyle = "#b84dff";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(14, 16, 86, 40, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = "900 18px 'Pretendard', sans-serif";
+        ctx.fillStyle = "#f0ccff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`Lv.${currentLevel}`, 57, 37);
+
+        if (stageHasTimer) {
+          const secs = Math.ceil(stageTimeLeft);
+          const urgent = secs <= 15;
+          ctx.fillStyle = urgent ? "rgba(80, 10, 30, 0.96)" : "rgba(29, 12, 54, 0.94)";
+          ctx.strokeStyle = urgent ? "#ff2a55" : "#47e8ff";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(108, 16, 94, 40, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = "900 17px 'Pretendard', sans-serif";
+          ctx.fillStyle = urgent ? "#ff85a1" : "#b8f7ff";
+          ctx.fillText(`⏱${secs}s`, 155, 37);
+        }
+        ctx.restore();
+
+        // Top 2 Detailed Pixel-Art Customers
+        for (let idx = 0; idx < 2; idx++) {
+          const seat = seats[idx];
+          if (seat.current) {
+            ctx.save();
+            ctx.globalAlpha = seat.leavingAnim > 0 ? seat.leavingAnim : 1;
+            drawPixelYandereCustomer(ctx, seat.x, seat.y, seat.current.char, seat.eatingAnim, seat.current.waitTimer || 0);
+            ctx.restore();
+          }
+        }
+
+        // Pink/Purple Neon Counter Base under the belt
+        ctx.save();
+        ctx.shadowColor = "#ff47a3";
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(BELT_X - 28, BELT_Y - 12, BELT_W + 56, BELT_H + 42, BELT_R + 18);
+        ctx.fillStyle = "#36114d";
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#ff47a3";
+        ctx.stroke();
+        ctx.restore();
+
+        // Cyber Kitchen Floor & Pixel Chef
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(BELT_X + 34, BELT_Y + 34, BELT_W - 68, BELT_H - 68, 36);
+        ctx.fillStyle = "#190c33";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#b84dff";
+        ctx.stroke();
+
+        drawPixelChef(ctx, W / 2, BELT_Y + BELT_H / 2 + 2);
+
+        if (chefCalloutTimer > 0 && chefCalloutText) {
+          const alpha = Math.min(1, chefCalloutTimer / 14);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const cx = W / 2 + 96;
+          const cy = BELT_Y + BELT_H / 2 - 64;
+          const bw = 152, bh = 38, br = 14;
+          ctx.fillStyle = "#fff9fd";
+          ctx.strokeStyle = "#ff47a3";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, br);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx - 28, cy + bh / 2 - 2);
+          ctx.lineTo(cx - 42, cy + bh / 2 + 12);
+          ctx.lineTo(cx - 12, cy + bh / 2 - 2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.font = "900 17px 'JikiTourai', 'Galmuri11', 'Pretendard', sans-serif";
+          ctx.fillStyle = "#2b0d47";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(chefCalloutText, cx, cy + 1);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Neon-Lit Chrome Conveyor Belt Loop
+        // Delicate Forked Sakura Tree Branches with Tiny 5-Petal Blossoms (no big pink circles!)
+        ctx.save();
+        const drawTinyFlower = (fx, fy, r) => {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.fillStyle = "#ffb8df";
+          for (let i = 0; i < 5; i++) {
+            const a = (i * Math.PI * 2) / 5;
+            ctx.beginPath();
+            ctx.ellipse(Math.cos(a) * r, Math.sin(a) * r, r * 0.72, r * 0.45, a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = "#ff47a3";
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+        const drawSakuraBranch = (bx, by, flip) => {
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.scale(flip ? -2 : 2, 2);
+          ctx.strokeStyle = "#2b122c";
+          ctx.lineCap = "round";
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(-6, 16);
+          ctx.quadraticCurveTo(22, 4, 52, -10);
+          ctx.stroke();
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(18, 6);
+          ctx.quadraticCurveTo(34, 14, 46, 10);
+          ctx.moveTo(32, -2);
+          ctx.quadraticCurveTo(40, -16, 56, -20);
+          ctx.stroke();
+          [[24, 2, 3.6], [38, -5, 4], [52, -10, 3.8], [45, 10, 3.3], [55, -19, 3.5]].forEach(([fx, fy, fr]) => {
+            drawTinyFlower(fx, fy, fr);
+          });
+          ctx.restore();
+        };
+        drawSakuraBranch(0, 250, false);
+        drawSakuraBranch(W, 250, true);
+        drawSakuraBranch(0, 560, false);
+        drawSakuraBranch(W, 560, true);
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(BELT_X, BELT_Y, BELT_W, BELT_H, BELT_R);
+        ctx.lineWidth = 62;
+        ctx.strokeStyle = "#22143d";
+        ctx.stroke();
+
+        ctx.lineWidth = 50;
+        ctx.strokeStyle = "#341e5c";
+        ctx.stroke();
+
+        ctx.setLineDash([12, 16]);
+        ctx.lineDashOffset = -beltOffset;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(255, 133, 200, 0.72)";
+        ctx.stroke();
+        ctx.restore();
+
+        // Plates on belt (rotated along conveyor direction, dark backdrop margin)
+        for (const p of beltPlates) {
+          const pt = getPointAt(p.t);
+          const ang = getBeltAngle(p.t);
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate(ang * 0.15);
+          ctx.beginPath();
+          ctx.arc(0, 2, 26, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(10, 4, 20, 0.72)";
+          ctx.fill();
+          drawSushiIcon(ctx, 0, -2, 22, p.sushiId);
+          ctx.restore();
+        }
+        // Serve glow flashes
+        for (const fl of serveFlashes) {
+          ctx.save();
+          ctx.globalAlpha = fl.life;
+          ctx.strokeStyle = "#ffe066";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, 26 + (1 - fl.life) * 24, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Bottom 2 Detailed Pixel-Art Customers
+        for (let idx = 2; idx < 4; idx++) {
+          const seat = seats[idx];
+          if (seat.current) {
+            ctx.save();
+            ctx.globalAlpha = seat.leavingAnim > 0 ? seat.leavingAnim : 1;
+            drawPixelYandereCustomer(ctx, seat.x, seat.y, seat.current.char, seat.eatingAnim, seat.current.waitTimer || 0);
+            ctx.restore();
+          }
+        }
+
+        // Comic-Style Speech Bubbles with Pointed Tail toward each Customer
+        for (const seat of seats) {
+          if (!seat.current || seat.current.need <= 0) continue;
+          const cust = seat.current;
+          const s = SUSHIS.find(u => u.id === cust.sushiId) || SUSHIS[0];
+          const bx = seat.bubbleX;
+          const by = seat.bubbleY;
+          const pointRight = seat.x > bx;
+
+          ctx.save();
+          ctx.globalAlpha = seat.leavingAnim > 0 ? seat.leavingAnim : 1;
+
+          // Speech bubble path with pointed tail!
+          const bw = 132, bh = 74, br = 22;
+          const x0 = bx - bw / 2, y0 = by - bh / 2;
+          const x1 = bx + bw / 2, y1 = by + bh / 2;
+
+          ctx.fillStyle = "#fff9fd";
+          ctx.strokeStyle = s.rim;
+          ctx.lineWidth = 4;
+          ctx.shadowColor = s.rim;
+          ctx.shadowBlur = 10;
+
+          ctx.beginPath();
+          ctx.moveTo(x0 + br, y0);
+          ctx.lineTo(x1 - br, y0);
+          ctx.quadraticCurveTo(x1, y0, x1, y0 + br);
+          if (pointRight) {
+            ctx.lineTo(x1, by - 8);
+            ctx.lineTo(x1 + 18, by + 2);
+            ctx.lineTo(x1, by + 11);
+          }
+          ctx.lineTo(x1, y1 - br);
+          ctx.quadraticCurveTo(x1, y1, x1 - br, y1);
+          ctx.lineTo(x0 + br, y1);
+          ctx.quadraticCurveTo(x0, y1, x0, y1 - br);
+          if (!pointRight) {
+            ctx.lineTo(x0, by + 11);
+            ctx.lineTo(x0 - 18, by + 2);
+            ctx.lineTo(x0, by - 8);
+          }
+          ctx.lineTo(x0, y0 + br);
+          ctx.quadraticCurveTo(x0, y0, x0 + br, y0);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          drawSushiIcon(ctx, bx - 28, by - 7, 21, cust.sushiId);
+
+          ctx.font = "900 11px 'Pretendard', sans-serif";
+          ctx.fillStyle = "#1a0b2e";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(s.name, bx - 26, by + 23);
+
+          ctx.beginPath();
+          ctx.arc(bx + 32, by, 20, 0, Math.PI * 2);
+          ctx.fillStyle = "#1a0b2e";
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = s.rim;
+          ctx.stroke();
+
+          ctx.font = "900 22px 'Pretendard', sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(String(cust.need), bx + 32, by + 1);
+
+          ctx.restore();
+        }
+
+        // Flying plates
+        for (const fp of flyingPlates) {
+          const x = fp.x + (fp.tx - fp.x) * fp.progress;
+          const y = fp.y + (fp.ty - fp.y) * fp.progress - Math.sin(fp.progress * Math.PI) * 52;
+          const sc = 1 + Math.sin(fp.progress * Math.PI) * 0.25;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(sc, sc);
+          drawSushiIcon(ctx, 0, 0, 20, fp.sushiId);
+          ctx.restore();
+        }
+
+        // Drifting Sakura Petals across Neo Tokyo
+        ctx.save();
+        for (const p of sakuraPetals) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = "rgba(255, 165, 215, 0.82)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.sz, p.sz * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Weather Particles (Rain / Snow only when raining or snowing)
+        if (effW === "rain") {
+          ctx.save();
+          ctx.strokeStyle = "rgba(255, 160, 230, 0.24)";
+          ctx.lineWidth = 1.6;
+          for (const r of raindrops) {
+            ctx.beginPath();
+            ctx.moveTo(r.x, r.y);
+            ctx.lineTo(r.x - r.len * 0.18, r.y + r.len);
+            ctx.stroke();
+          }
+          ctx.restore();
+        } else if (effW === "snow") {
+          ctx.save();
+          ctx.fillStyle = "rgba(255, 245, 255, 0.78)";
+          for (const r of raindrops) {
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Popups ("もぐもぐ♡")
+        for (const pop of popups) {
+          ctx.save();
+          ctx.globalAlpha = pop.life;
+          ctx.font = "900 18px 'JikiTourai', 'Galmuri11', 'Pretendard', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#ff85c8";
+          ctx.fillText(pop.text, pop.x, pop.y - (1 - pop.life) * 24);
+          ctx.restore();
+        }
+      }
+
+      function c_check(c, cx, cy) {
+        c.beginPath();
+        c.moveTo(cx - 7, cy);
+        c.lineTo(cx - 1, cy + 6);
+        c.lineTo(cx + 8, cy - 6);
+        c.stroke();
+      }
+
+      function loop() {
+        step();
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      // 7-Day Neon Stamp Card (Daily Login Bonus)
+      const COINS_KEY = "sushi_loop_coins";
+      const TICKETS_CAP_KEY = "sushi_loop_tickets_cap";
+      const STAMP_DAYS_KEY = "sushi_loop_stamp_days";
+      const STAMP_DATE_KEY = "sushi_loop_stamp_date";
+
+      const coinPill = document.getElementById("coinPill");
+      const stampBtn = document.getElementById("stampBtn");
+      const stampOverlay = document.getElementById("stampOverlay");
+      const stampGrid = document.getElementById("stampGrid");
+      const stampSub = document.getElementById("stampSub");
+      const stampCloseBtn = document.getElementById("stampCloseBtn");
+      const stampClaimBtn = document.getElementById("stampClaimBtn");
+
+      const STAMP_REWARDS = [
+        { day: 1, icon: "💎", label: "+150💎", coins: 150, tickets: 0 },
+        { day: 2, icon: "🎫", label: "+2枠券×1",  coins: 0,   tickets: 1 },
+        { day: 3, icon: "💎", label: "+250💎", coins: 250, tickets: 0 },
+        { day: 4, icon: "🎫", label: "+2枠券×2",  coins: 0,   tickets: 2 },
+        { day: 5, icon: "💎", label: "+300💎", coins: 300, tickets: 0 },
+        { day: 6, icon: "🎫", label: "+2枠券×2",  coins: 0,   tickets: 2 },
+        { day: 7, icon: "🌟", label: "大当たり！+800💎＆券×3", coins: 800, tickets: 3 }
+      ];
+
+      let coins = parseInt(localStorage.getItem(COINS_KEY) || "0", 10) || 0;
+      const ZUKAN_KEY = "sushi_loop_zukan";
+      let discoveredSushis = JSON.parse(localStorage.getItem(ZUKAN_KEY) || "[]");
+      if (!Array.isArray(discoveredSushis)) discoveredSushis = [];
+
+      const MISSION_KEY = "sushi_loop_daily_mission";
+      function getTodayMission() {
+        const today = new Date().toISOString().slice(0, 10);
+        let m = null;
+        try { m = JSON.parse(localStorage.getItem(MISSION_KEY) || "null"); } catch (_) {}
+        if (!m || m.date !== today) {
+          const pool = ["maguro", "salmon", "tamago", "ebi"];
+          const targetId = pool[new Date().getDate() % pool.length];
+          m = { date: today, targetId, targetCount: 10, progress: 0, claimed: false, reward: 30 };
+          localStorage.setItem(MISSION_KEY, JSON.stringify(m));
+        }
+        return m;
+      }
+      let dailyMission = getTodayMission();
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      let countdownBusy = false;
+      function resumeWithCountdown() {
+        if (status !== "playing" || countdownBusy) {
+          lastTickTs = performance.now();
+          return;
+        }
+        const ov = document.getElementById("countdownOverlay");
+        const num = document.getElementById("countdownNum");
+        if (!ov || !num) { lastTickTs = performance.now(); return; }
+        countdownBusy = true;
+        let c = 3;
+        num.textContent = String(c);
+        ov.classList.add("show");
+        playSound(660, 0.07, "triangle", 0.1);
+        const iv = setInterval(() => {
+          c--;
+          if (c > 0) {
+            num.textContent = String(c);
+            playSound(660, 0.07, "triangle", 0.1);
+          } else {
+            clearInterval(iv);
+            ov.classList.remove("show");
+            countdownBusy = false;
+            lastTickTs = performance.now();
+            playSound(880, 0.12, "triangle", 0.13);
+          }
+        }, 620);
+      }
+
+      let pendingConfirmAction = null;
+      function confirmSpend(cost, actionLabel, onConfirm) {
+        if (coins < cost) {
+          playSound(210, 0.12);
+          showToast(lang === "en" ? `Need ${cost} Gems!` : lang === "ko" ? `${cost} 젬이 부족해요!` : `${cost}ジェム足りません！`);
+          return;
+        }
+        const ov = document.getElementById("confirmOverlay");
+        const msg = document.getElementById("confirmMsg");
+        msg.textContent = lang === "en"
+          ? `Use 💎${cost} Gems to ${actionLabel}?`
+          : lang === "ko"
+          ? `💎${cost} 젬을 사용해 ${actionLabel}할까요?`
+          : `💎${cost}ジェムを使って「${actionLabel}」しますか？`;
+        pendingConfirmAction = onConfirm;
+        ov.classList.add("show");
+      }
+
+      function copyShareText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (_) {}
+        showToast(lang === "en" ? "Link copied!" : lang === "ko" ? "링크를 복사했습니다!" : "リンクをコピーしました！");
+      }
+
+      document.querySelectorAll(".start-chef").forEach(img => {
+        if (img.complete && img.naturalWidth > 0) img.classList.add("loaded");
+        else img.addEventListener("load", () => img.classList.add("loaded"));
+      });
+      let capTickets = parseInt(localStorage.getItem(TICKETS_CAP_KEY) || "0", 10) || 0;
+      let stampDays = parseInt(localStorage.getItem(STAMP_DAYS_KEY) || "0", 10) || 0;
+      let lastStampDate = localStorage.getItem(STAMP_DATE_KEY) || "";
+
+      function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+      }
+
+      function updateRewardHUD() {
+        coinPill.textContent = `💎 ${coins}`;
+        expandBtn.textContent = t().expand(capTickets);
+      }
+
+      function renderStampCard() {
+        const today = getTodayStr();
+        const canClaim = lastStampDate !== today;
+        const nextDayIdx = stampDays % 7;
+        stampGrid.innerHTML = "";
+        STAMP_REWARDS.forEach((r, idx) => {
+          const cell = document.createElement("div");
+          const isDone = idx < nextDayIdx || (!canClaim && idx === (stampDays - 1) % 7 && stampDays > 0);
+          const isToday = canClaim && idx === nextDayIdx;
+          cell.className = "stamp-cell" + (r.day === 7 ? " day7" : "") + (isDone ? " done" : "") + (isToday ? " today" : "");
+          const rLabel = r.day === 7 ? t().rewardJackpot : (r.coins > 0 ? t().rewardCoins(r.coins) : t().rewardTickets(r.tickets));
+          cell.innerHTML = `<div class="stamp-day">${t().dayLabel(r.day)}</div><div class="stamp-icon">${r.icon}</div><div class="stamp-reward">${rLabel}</div>` + (isDone ? `<div class="stamp-mark">💮</div>` : "");
+          stampGrid.appendChild(cell);
+        });
+        document.querySelector(".stamp-title").textContent = t().stampTitle;
+        stampCloseBtn.textContent = t().close;
+        stampClaimBtn.disabled = !canClaim;
+        stampClaimBtn.style.opacity = canClaim ? "1" : "0.45";
+        stampClaimBtn.textContent = canClaim ? t().stampClaim : t().stampDone;
+        stampSub.textContent = canClaim
+          ? t().stampSubCan(nextDayIdx + 1)
+          : t().stampSubDone(stampDays);
+      }
+
+      function openStampCard() {
+        renderStampCard();
+        stampOverlay.classList.add("show");
+      }
+
+      stampBtn.addEventListener("click", () => {
+        playSound(620, 0.06);
+        openStampCard();
+      });
+
+      stampCloseBtn.addEventListener("click", () => {
+        stampOverlay.classList.remove("show");
+      });
+
+      stampClaimBtn.addEventListener("click", () => {
+        const today = getTodayStr();
+        if (lastStampDate === today) return;
+        const reward = STAMP_REWARDS[stampDays % 7];
+        stampDays += 1;
+        lastStampDate = today;
+        coins += reward.coins;
+        capTickets += reward.tickets;
+        localStorage.setItem(STAMP_DAYS_KEY, String(stampDays));
+        localStorage.setItem(STAMP_DATE_KEY, lastStampDate);
+        localStorage.setItem(COINS_KEY, String(coins));
+        localStorage.setItem(TICKETS_CAP_KEY, String(capTickets));
+        updateRewardHUD();
+        renderStampCard();
+        playSound(784, 0.10);
+        setTimeout(() => playSound(1046, 0.14), 100);
+      });
+
+      // Use free ticket on +2枠 if available
+      expandBtn.addEventListener("click", () => {
+        if (expandUsed || status !== "playing") return;
+        if (capTickets > 0) {
+          capTickets -= 1;
+          localStorage.setItem(TICKETS_CAP_KEY, String(capTickets));
+          updateRewardHUD();
+          beltCap += 2;
+          expandUsed = true;
+          expandBtn.disabled = true;
+          updateHud();
+          playSound(880, 0.14, "triangle", 0.14);
+          showToast(lang === "en" ? "+2 Belt Slots expanded!" : lang === "ko" ? "+2칸 확장 완료!" : "➕ レーン上限を +2枠 増やしました！");
+        } else {
+          confirmSpend(80, lang === "en" ? "expand belt +2 slots" : lang === "ko" ? "레인 +2칸 확장" : "レーン上限を+2枠増やす", () => {
+            coins -= 80;
+            localStorage.setItem(COINS_KEY, String(coins));
+            updateRewardHUD();
+            beltCap += 2;
+            expandUsed = true;
+            expandBtn.disabled = true;
+            updateHud();
+            playSound(880, 0.14, "triangle", 0.14);
+            showToast(lang === "en" ? "+2 Belt Slots expanded!" : lang === "ko" ? "+2칸 확장 완료!" : "➕ レーン上限を +2枠 増やしました！");
+          });
+        }
+      });
+
+      const langBtn = document.getElementById("langBtn");
+      const helpBtn = document.getElementById("helpBtn");
+      const helpOverlay = document.getElementById("helpOverlay");
+      const helpCloseBtn = document.getElementById("helpCloseBtn");
+      const howtoBox = document.getElementById("howtoBox");
+      const helpBoxModal = document.getElementById("helpBoxModal");
+      const langOpts = document.querySelectorAll(".lang-opt");
+
+      function applyLanguage(newLang) {
+        lang = newLang;
+        localStorage.setItem(LANG_KEY, lang);
+        const tr = t();
+        document.getElementById("startLogo").textContent = tr.title;
+        document.getElementById("bgmLabel").textContent = tr.bgmLabel;
+        startGameBtn.textContent = tr.startBtn;
+        if (typeof updateStartBtnLabel === "function") updateStartBtnLabel();
+        document.getElementById("helpTitle").textContent = tr.helpTitle;
+        helpCloseBtn.textContent = tr.close;
+        langBtn.textContent = tr.langCode;
+
+        const bNames = [tr.bgm1, tr.bgm2, tr.bgm3];
+        bgmOpts.forEach((b, idx) => { b.textContent = bNames[idx]; });
+        langOpts.forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+        const html = tr.howto.map(line => `<div>${line}</div>`).join("");
+        howtoBox.innerHTML = html;
+        helpBoxModal.innerHTML = html;
+
+        updateRewardHUD();
+        updateHud();
+        renderStampCard();
+        document.getElementById("boostCleanBtn").textContent = tr.boostClean;
+        document.getElementById("boostShuffleBtn").textContent = tr.boostShuffle;
+        document.getElementById("boostTimeBtn").textContent = tr.boostTime;
+        document.getElementById("continueBtn").textContent = tr.continueBtn;
+        document.getElementById("gachaTitle").textContent = tr.gachaTitle;
+        document.getElementById("gachaSub").textContent = tr.gachaSub;
+        document.getElementById("pull1Btn").textContent = tr.pull1;
+        document.getElementById("pull5Btn").textContent = tr.pull5;
+                document.getElementById("gachaCloseBtn").textContent = tr.close;
+        document.getElementById("menuBtn").textContent = tr.btnMenu;
+        document.getElementById("menuTitle").textContent = tr.menuTitle;
+        document.getElementById("levelSelectTitle").textContent = tr.levelSelectTitle;
+        document.getElementById("levelSelectBtn").textContent = tr.levelSelectBtn;
+        document.getElementById("openLevelFromStartBtn").textContent = `🎯 ${tr.levelSelectBtn}`;
+        document.getElementById("levelSelectCloseBtn").textContent = tr.close;
+        document.getElementById("customSushiTitle").textContent = tr.customSushiTitle;
+        document.getElementById("customSushiSub").textContent = tr.customSushiSub;
+        document.getElementById("customSushiCloseBtn").textContent = tr.close;
+        updateBoosterLabels();
+        document.getElementById("menuCloseBtn").textContent = tr.close;
+        document.getElementById("gachaBtn").textContent = tr.btnGacha;
+        document.getElementById("helpBtn").textContent = tr.btnHelp;
+        document.getElementById("stampBtn").textContent = tr.btnStamp;
+        document.getElementById("bgmTrackBtn").textContent = tr.btnBgm(bgmTrackIdx + 1);
+        soundBtn.textContent = soundOn ? tr.btnSoundOn : tr.btnSoundOff;
+        document.getElementById("restartBtn").textContent = tr.btnRestart;
+        if (typeof updateWeatherBtnText === "function") updateWeatherBtnText();
+        document.getElementById("openTutFromStartBtn").textContent = tr.openTutBtn;
+        renderTutorial();
+        renderSkinList();
+      }
+
+      let tutStep = 0;
+      const TUT_DONE_KEY = "sushi_loop_tut_done";
+      function renderTutorial() {
+        const steps = t().tutSteps;
+        if (tutStep < 0) tutStep = 0;
+        if (tutStep >= steps.length) tutStep = steps.length - 1;
+        const s = steps[tutStep];
+        document.getElementById("tutIcon").textContent = s.icon;
+        document.getElementById("helpTitle").textContent = s.title;
+        document.getElementById("helpBoxModal").textContent = s.body;
+        document.getElementById("tutPrevBtn").disabled = tutStep === 0;
+        document.getElementById("tutPrevBtn").style.opacity = tutStep === 0 ? "0.35" : "1";
+        document.getElementById("tutNextBtn").textContent = tutStep === steps.length - 1 ? t().tutDone : t().tutNext;
+        const dots = document.getElementById("tutDots");
+        dots.innerHTML = "";
+        steps.forEach((_, idx) => {
+          const d = document.createElement("div");
+          d.className = "tut-dot" + (idx === tutStep ? " active" : "");
+          dots.appendChild(d);
+        });
+      }
+
+      document.getElementById("openTutFromStartBtn").addEventListener("click", () => {
+        playSound(620, 0.05);
+        tutStep = 0;
+        renderTutorial();
+        helpOverlay.classList.add("show");
+      });
+      document.getElementById("tutPrevBtn").addEventListener("click", () => {
+        if (tutStep > 0) { tutStep--; playSound(580, 0.05); renderTutorial(); }
+      });
+      document.getElementById("tutNextBtn").addEventListener("click", () => {
+        playSound(680, 0.06);
+        if (tutStep < t().tutSteps.length - 1) {
+          tutStep++;
+          renderTutorial();
+        } else {
+          localStorage.setItem(TUT_DONE_KEY, "1");
+          helpOverlay.classList.remove("show");
+          lastTickTs = performance.now();
+        }
+      });
+
+      function updateBoosterLabels() {
+        const tr = t();
+        document.getElementById("boostCleanBtn").textContent = ticketClean > 0 ? (lang === "en" ? `Clean 🎫x${ticketClean}` : lang === "ko" ? `비우기 🎫x${ticketClean}` : `お掃除 🎫x${ticketClean}`) : tr.boostClean;
+        document.getElementById("boostShuffleBtn").textContent = ticketShuffle > 0 ? (lang === "en" ? `Shuffle 🎫x${ticketShuffle}` : lang === "ko" ? `섞기 🎫x${ticketShuffle}` : `入替 🎫x${ticketShuffle}`) : tr.boostShuffle;
+        document.getElementById("boostTimeBtn").textContent = ticketTime > 0 ? `+20s 🎫x${ticketTime}` : tr.boostTime;
+        document.getElementById("boostCustomBtn").textContent = ticketCustom > 0 ? (lang === "en" ? `🍣 Summon 🎫x${ticketCustom}` : lang === "ko" ? `🍣 소환 🎫x${ticketCustom}` : `🍣 召喚 🎫x${ticketCustom}`) : tr.boostCustom;
+      }
+
+      function renderSkinList() {
+        const list = document.getElementById("skinList");
+        if (!list) return;
+        list.innerHTML = "";
+        const items = [
+          { label: lang === "en" ? "🍣 Any Sushi" : lang === "ko" ? "🍣 스시 소환권" : "🍣 好きな寿司券", count: ticketCustom },
+          { label: lang === "en" ? "🧹 Clean" : lang === "ko" ? "🧹 비우기권" : "🧹 お掃除券", count: ticketClean },
+          { label: lang === "en" ? "🔀 Shuffle" : lang === "ko" ? "🔀 섞기권" : "🔀 入替券", count: ticketShuffle },
+          { label: lang === "en" ? "⏱️ +20s" : lang === "ko" ? "⏱️ +20초권" : "⏱️ +20秒券", count: ticketTime },
+          { label: lang === "en" ? "➕ +2 Slots" : lang === "ko" ? "➕ +2칸권" : "➕ +2枠券", count: capTickets }
+        ];
+        items.forEach(it => {
+          const d = document.createElement("div");
+          d.className = "skin-item" + (it.count > 0 ? " owned" : "");
+          d.innerHTML = `<div style="font-weight:900;">${it.label}</div><div style="font-size:11px;opacity:0.9;">x${it.count}</div>`;
+          list.appendChild(d);
+        });
+        updateBoosterLabels();
+      }
+
+      const gachaPopOverlay = document.getElementById("gachaPopOverlay");
+      const gachaPopList = document.getElementById("gachaPopList");
+      const gachaPopCapsule = document.getElementById("gachaPopCapsule");
+      document.getElementById("gachaPopCloseBtn").addEventListener("click", () => {
+        gachaPopOverlay.classList.remove("show");
+        lastTickTs = performance.now();
+      });
+
+      let gachaBusy = false;
+      function doGachaPull(count, cost) {
+        if (gachaBusy) return;
+        const box = document.getElementById("gachaResultBox");
+        if (coins < cost) {
+          playSound(210, 0.12);
+          box.textContent = t().needCoins;
+          return;
+        }
+        gachaBusy = true;
+        coins -= cost;
+        localStorage.setItem(COINS_KEY, String(coins));
+        updateRewardHUD();
+
+        const machine = document.getElementById("gachaMachine");
+        const dial = document.getElementById("gachaDial");
+        const chute = document.getElementById("gachaChute");
+        machine.classList.remove("is-shaking");
+        dial.classList.remove("is-spinning");
+        void machine.offsetWidth;
+        machine.classList.add("is-shaking");
+        dial.classList.add("is-spinning");
+        chute.innerHTML = "";
+        box.textContent = lang === "en" ? "Spinning..." : lang === "ko" ? "돌리는 중..." : "ガチャ回転中…";
+        playGachaSpinSound();
+
+        const capColors = ["#ff47a3", "#00e5ff", "#ffe066", "#3bff9c", "#a855f7"];
+        const capCol = capColors[Math.floor(Math.random() * capColors.length)];
+
+        setTimeout(() => {
+          function pickWeightedGacha() {
+            const rnd = Math.random() * 100;
+            if (rnd < 25) return "custom_sushi";
+            if (rnd < 43) return "clean";
+            if (rnd < 61) return "shuffle";
+            if (rnd < 76) return "time";
+            if (rnd < 88) return "cap";
+            return "jackpot";
+          }
+          const results = [];
+          const prizeCards = [];
+          for (let i = 0; i < count; i++) {
+            const r = pickWeightedGacha();
+            if (r === "custom_sushi") {
+              ticketCustom += 1;
+              const name = lang === "en" ? "Any-Sushi Ticket" : lang === "ko" ? "원하는 스시 소환권" : "好きな寿司召喚券";
+              const desc = lang === "en" ? "Drop any sushi straight onto the belt!" : lang === "ko" ? "원하는 스시를 바로 레인에 내보내요!" : "好きなお寿司を1皿すぐレーンに出せる！";
+              results.push(`🍣 ${name}`);
+              prizeCards.push({ icon: "🍣", name, desc });
+            } else if (r === "clean") {
+              ticketClean += 1;
+              const name = lang === "en" ? "Clean Ticket" : lang === "ko" ? "비우기 티켓" : "お掃除チケット";
+              const desc = lang === "en" ? "Free use of Belt Clean (3 plates)" : lang === "ko" ? "레인 비우기 1회 무료 사용!" : "お掃除を無料で1回使える！";
+              results.push(`🧹 ${name}`);
+              prizeCards.push({ icon: "🧹", name, desc });
+            } else if (r === "shuffle") {
+              ticketShuffle += 1;
+              const name = lang === "en" ? "Shuffle Ticket" : lang === "ko" ? "섞기 티켓" : "入替チケット";
+              const desc = lang === "en" ? "Free use of Queue Shuffle" : lang === "ko" ? "대기열 섞기 1회 무료 사용!" : "入替を無料で1回使える！";
+              results.push(`🔀 ${name}`);
+              prizeCards.push({ icon: "🔀", name, desc });
+            } else if (r === "time") {
+              ticketTime += 1;
+              const name = lang === "en" ? "+20s Time Ticket" : lang === "ko" ? "+20초 티켓" : "+20秒延長チケット";
+              const desc = lang === "en" ? "Free +20s timer extension" : lang === "ko" ? "제한시간 +20초 1회 무료!" : "+20秒延長を無料で1回使える！";
+              results.push(`⏱️ ${name}`);
+              prizeCards.push({ icon: "⏱️", name, desc });
+            } else if (r === "cap") {
+              capTickets += 1;
+              const name = lang === "en" ? "+2 Belt Slots Ticket" : lang === "ko" ? "+2칸 확장권" : "レーン+2枠チケット";
+              const desc = lang === "en" ? "Expand conveyor capacity by +2!" : lang === "ko" ? "레인 최대 접시 수를 +2칸 늘려요!" : "レーン上限を+2皿増やせる！";
+              results.push(`➕ ${name}`);
+              prizeCards.push({ icon: "➕", name, desc });
+            } else {
+              coins += 150;
+              const name = lang === "en" ? "150 Gems Jackpot!" : lang === "ko" ? "150 젬 대박!" : "150ジェム 大当たり！";
+              const desc = lang === "en" ? "Added 150 gems to your wallet!" : lang === "ko" ? "150💎를 획득했어요!" : "今すぐ使える150ジェムをゲット！";
+              results.push(`💎 ${name}`);
+              prizeCards.push({ icon: "💎", name, desc });
+            }
+          }
+          localStorage.setItem(COINS_KEY, String(coins));
+          localStorage.setItem(TICKET_CUSTOM_KEY, String(ticketCustom));
+          localStorage.setItem(TICKET_CLEAN_KEY, String(ticketClean));
+          localStorage.setItem(TICKET_SHUFFLE_KEY, String(ticketShuffle));
+          localStorage.setItem(TICKET_TIME_KEY, String(ticketTime));
+          localStorage.setItem(TICKETS_CAP_KEY, String(capTickets));
+          updateRewardHUD();
+          renderSkinList();
+
+          chute.innerHTML = `<span class="capsule-illus" style="--cap-col:${capCol}"></span>`;
+          gachaPopCapsule.style.setProperty("--cap-col", capCol);
+          document.getElementById("gachaPopTitle").textContent = lang === "en" ? "🎉 YOU GOT!" : lang === "ko" ? "🎉 당첨!" : "🎉 カプセルから出たよ！";
+          document.getElementById("gachaPopCloseBtn").textContent = lang === "en" ? "AWESOME!" : lang === "ko" ? "좋아요!" : "やったー！";
+          gachaPopList.innerHTML = "";
+          prizeCards.forEach(pc => {
+            const row = document.createElement("div");
+            row.className = "gacha-pop-item";
+            row.innerHTML = `<div class="gacha-pop-item-icon">${pc.icon}</div><div><div class="gacha-pop-item-name">${pc.name}</div><div class="gacha-pop-item-desc">${pc.desc}</div></div>`;
+            gachaPopList.appendChild(row);
+          });
+          box.textContent = results.join(" / ");
+          gachaPopOverlay.classList.add("show");
+          playGachaOpenSound();
+          gachaBusy = false;
+        }, 560);
+      }
+
+      document.getElementById("gachaBtn").addEventListener("click", () => {
+        playSound(620, 0.05);
+        document.getElementById("gachaResultBox").textContent = t().gachaPrompt;
+        document.getElementById("gachaChute").innerHTML = "";
+        renderSkinList();
+        document.getElementById("gachaOverlay").classList.add("show");
+      });
+      document.getElementById("gachaCloseBtn").addEventListener("click", () => {
+        document.getElementById("gachaOverlay").classList.remove("show");
+        lastTickTs = performance.now();
+      });
+      document.getElementById("pull1Btn").addEventListener("click", () => doGachaPull(1, 100));
+      document.getElementById("pull5Btn").addEventListener("click", () => doGachaPull(5, 450));
+
+
+      document.getElementById("boostCleanBtn").addEventListener("click", () => {
+        if (status !== "playing" || beltPlates.length === 0) return;
+        if (ticketClean > 0) {
+          ticketClean--;
+          localStorage.setItem(TICKET_CLEAN_KEY, String(ticketClean));
+        } else {
+          if (coins < 60) { playSound(210, 0.1); return; }
+          coins -= 60;
+          localStorage.setItem(COINS_KEY, String(coins));
+        }
+        updateRewardHUD();
+        updateBoosterLabels();
+        let removed = 0;
+        for (let i = beltPlates.length - 1; i >= 0 && removed < 3; i--) {
+          const wanted = seats.some(s => s.current && s.current.need > 0 && s.current.sushiId === beltPlates[i].sushiId);
+          if (!wanted) { beltPlates.splice(i, 1); removed++; }
+        }
+        while (removed < 3 && beltPlates.length > 0) { beltPlates.pop(); removed++; }
+        jamTimer = 0;
+        updateHud();
+        playSound(660, 0.1, "triangle", 0.13);
+      });
+
+      document.getElementById("boostShuffleBtn").addEventListener("click", () => {
+        if (status !== "playing") return;
+        if (ticketShuffle > 0) {
+          ticketShuffle--;
+          localStorage.setItem(TICKET_SHUFFLE_KEY, String(ticketShuffle));
+        } else {
+          if (coins < 50) { playSound(210, 0.1); return; }
+          coins -= 50;
+          localStorage.setItem(COINS_KEY, String(coins));
+        }
+        updateRewardHUD();
+        updateBoosterLabels();
+        const fronts = queues.filter(q => q.length > 0).map(q => q[0]);
+        for (let i = fronts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fronts[i].sushiId, fronts[j].sushiId] = [fronts[j].sushiId, fronts[i].sushiId];
+        }
+        renderQueues();
+        playSound(720, 0.1, "triangle", 0.13);
+      });
+
+      document.getElementById("boostTimeBtn").addEventListener("click", () => {
+        if (status !== "playing" || !stageHasTimer) { showToast("このステージには制限時間がありません"); return; }
+        const runTimeBoost = () => {
+          updateRewardHUD();
+          updateBoosterLabels();
+          stageTimeLeft += 20;
+          playSound(820, 0.12, "triangle", 0.14);
+          showToast("⏱️ 制限時間を +20秒 延長しました！");
+        };
+        if (ticketTime > 0) {
+          ticketTime--;
+          localStorage.setItem(TICKET_TIME_KEY, String(ticketTime));
+          runTimeBoost();
+        } else {
+          confirmSpend(70, "+20秒延長", () => {
+            coins -= 70;
+            localStorage.setItem(COINS_KEY, String(coins));
+            runTimeBoost();
+          });
+        }
+      });
+
+      const customSushiOverlay = document.getElementById("customSushiOverlay");
+      const customSushiGrid = document.getElementById("customSushiGrid");
+      document.getElementById("boostCustomBtn").addEventListener("click", () => {
+        if (status !== "playing") return;
+        if (ticketCustom <= 0 && coins < 80) { playSound(210, 0.1); return; }
+        customSushiGrid.innerHTML = "";
+        SUSHIS.forEach(su => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sushi-pick-btn";
+          const cv = document.createElement("canvas");
+          cv.width = 72; cv.height = 72;
+          cv.style.width = "40px"; cv.style.height = "40px";
+          drawSushiIcon(cv.getContext("2d"), 36, 36, 26, su.id);
+          const lbl = document.createElement("span");
+          lbl.textContent = su.name;
+          btn.appendChild(cv);
+          btn.appendChild(lbl);
+          btn.addEventListener("click", () => {
+            if (beltPlates.length >= beltCap) { playSound(210, 0.1); return; }
+            if (ticketCustom > 0) {
+              ticketCustom--;
+              localStorage.setItem(TICKET_CUSTOM_KEY, String(ticketCustom));
+            } else {
+              if (coins < 80) { playSound(210, 0.1); return; }
+              coins -= 80;
+              localStorage.setItem(COINS_KEY, String(coins));
+            }
+            updateRewardHUD();
+            updateBoosterLabels();
+            beltPlates.push({ sushiId: su.id, t: 0.0, prevT: 0.0 });
+            updateHud();
+            customSushiOverlay.classList.remove("show");
+            lastTickTs = performance.now();
+            playPlateSound();
+          });
+          customSushiGrid.appendChild(btn);
+        });
+        customSushiOverlay.classList.add("show");
+      });
+      document.getElementById("customSushiCloseBtn").addEventListener("click", () => {
+        customSushiOverlay.classList.remove("show");
+        lastTickTs = performance.now();
+      });
+
+      document.getElementById("continueBtn").addEventListener("click", () => {
+        confirmSpend(100, lang === "en" ? "Continue" : lang === "ko" ? "이어하기" : "コンティニュー", () => {
+          coins -= 100;
+          localStorage.setItem(COINS_KEY, String(coins));
+          updateRewardHUD();
+          const dropCount = Math.ceil(beltPlates.length / 2);
+          beltPlates.splice(0, dropCount);
+          if (stageHasTimer) stageTimeLeft = Math.max(stageTimeLeft, 25);
+          jamTimer = 0;
+          status = "playing";
+          overlay.classList.remove("show");
+          updateHud();
+          showToast("💫 コンティニューしました！");
+          resumeWithCountdown();
+        });
+      });
+
+      langOpts.forEach(btn => {
+        btn.addEventListener("click", () => {
+          playSound(620, 0.05);
+          applyLanguage(btn.dataset.lang);
+        });
+      });
+
+      langBtn.addEventListener("click", () => {
+        playSound(620, 0.05);
+        const order = ["ja", "ko", "en"];
+        applyLanguage(order[(order.indexOf(lang) + 1) % order.length]);
+      });
+
+      const levelSelectOverlay = document.getElementById("levelSelectOverlay");
+      const levelGrid = document.getElementById("levelGrid");
+      function openLevelSelect() {
+        const tr = t();
+        levelGrid.innerHTML = "";
+        const maxShow = Math.max(12, maxUnlockedLevel + 2);
+        for (let lv = 1; lv <= maxShow; lv++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const unlocked = lv <= maxUnlockedLevel;
+          btn.className = "level-tile " + (lv === currentLevel ? "current" : unlocked ? "unlocked" : "locked");
+          if (unlocked) {
+            const sub = lv === currentLevel ? tr.levelPlaying : lv < maxUnlockedLevel ? tr.levelCleared : tr.levelOpen;
+            btn.innerHTML = `<span>Lv.${lv}</span><small>${sub}</small>`;
+            btn.addEventListener("click", () => {
+              playSound(784, 0.08);
+              currentLevel = lv;
+              localStorage.setItem(LEVEL_KEY, String(currentLevel));
+              levelSelectOverlay.classList.remove("show");
+              startOverlay.classList.remove("show");
+              menuOverlay.classList.remove("show");
+              ensureBgm();
+              generateLevel(currentLevel);
+              lastTickTs = performance.now();
+            });
+          } else {
+            btn.disabled = true;
+            btn.innerHTML = `<span>🔒 Lv.${lv}</span><small>Locked</small>`;
+          }
+          levelGrid.appendChild(btn);
+        }
+        levelSelectOverlay.classList.add("show");
+      }
+      document.getElementById("levelSelectBtn").addEventListener("click", () => {
+        playSound(620, 0.05);
+        menuOverlay.classList.remove("show");
+        openLevelSelect();
+      });
+      document.getElementById("openLevelFromStartBtn").addEventListener("click", () => {
+        playSound(620, 0.05);
+        openLevelSelect();
+      });
+      document.getElementById("levelSelectCloseBtn").addEventListener("click", () => {
+        levelSelectOverlay.classList.remove("show");
+        lastTickTs = performance.now();
+      });
+
+      const menuOverlay = document.getElementById("menuOverlay");
+      document.getElementById("menuBtn").addEventListener("click", () => {
+        playSound(620, 0.05);
+        menuOverlay.classList.add("show");
+      });
+      document.getElementById("menuCloseBtn").addEventListener("click", () => {
+        menuOverlay.classList.remove("show");
+        lastTickTs = performance.now();
+      });
+
+      helpBtn.addEventListener("click", () => {
+        playSound(620, 0.05);
+        menuOverlay.classList.remove("show");
+        tutStep = 0;
+        renderTutorial();
+        helpOverlay.classList.add("show");
+      });
+      helpCloseBtn.addEventListener("click", () => {
+        helpOverlay.classList.remove("show");
+        lastTickTs = performance.now();
+      });
+
+      applyLanguage(lang);
+
+      startGameBtn.addEventListener("click", () => {
+        startOverlay.classList.remove("show");
+        playSound(784, 0.08);
+        ensureBgm();
+        lastTickTs = performance.now();
+        if (!localStorage.getItem(TUT_DONE_KEY)) {
+          tutStep = 0;
+          renderTutorial();
+          helpOverlay.classList.add("show");
+        } else if (lastStampDate !== getTodayStr()) {
+          setTimeout(openStampCard, 250);
+        }
+      });
+
+      let chefCalloutText = "いらっしゃーい！";
+      let chefCalloutTimer = 90;
+      function showChefCallout(text) {
+        chefCalloutText = text;
+        chefCalloutTimer = 75;
+      }
+
+      generateLevel(currentLevel);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
