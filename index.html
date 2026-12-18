@@ -1139,6 +1139,53 @@
       cursor: pointer;
       padding: 4px;
     }
+
+    #startOverlay .start-card {
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ofuse-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 208, 102, 0.72);
+      background: linear-gradient(135deg, rgba(255, 208, 102, 0.16) 0%, rgba(255, 71, 163, 0.14) 55%, rgba(71, 232, 255, 0.14) 100%);
+      color: #ffe9a8;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(255, 208, 102, 0.22), inset 0 0 12px rgba(255, 208, 102, 0.08);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .ofuse-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 0 20px rgba(255, 208, 102, 0.38), inset 0 0 12px rgba(255, 208, 102, 0.12);
+    }
+
+    .ofuse-ico { font-size: 14px; line-height: 1; }
+
+    .ofuse-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #ffd566;
+      color: #2a1200;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
   </style>
 </head>
 <body>
@@ -1200,6 +1247,11 @@
         <button class="stamp-close" id="openZukanFromStartBtn" type="button" style="flex:1;padding:7px 6px;font-size:11.5px;white-space:nowrap;">📘 寿司図鑑</button>
         <button class="stamp-close" id="openMissionFromStartBtn" type="button" style="flex:1;padding:7px 6px;font-size:11.5px;white-space:nowrap;">🎯 日替わり任務</button>
       </div>
+      <a class="ofuse-btn" id="ofuseStartBtn" href="https://ofuse.me/1fb5df0a" target="_blank" rel="noopener noreferrer" style="margin-top:10px;">
+        <span class="ofuse-ico" aria-hidden="true">☕</span>
+        <span class="ofuse-label">制作者を応援する</span>
+        <span class="ofuse-badge">OFUSE</span>
+      </a>
       <div class="legal-links-row">
         <button class="legal-link-btn" id="openLegalFromStartBtn" type="button">運営者情報・お問い合わせ・プライバシー</button>
       </div>
@@ -1223,6 +1275,11 @@
       <div class="legal-links-row" style="margin-bottom:8px;">
         <button class="legal-link-btn" id="openLegalFromMenuBtn" type="button">運営者情報・お問い合わせ・プライバシー</button>
       </div>
+      <a class="ofuse-btn" id="ofuseMenuBtn" href="https://ofuse.me/1fb5df0a" target="_blank" rel="noopener noreferrer" style="margin-bottom:8px;">
+        <span class="ofuse-ico" aria-hidden="true">☕</span>
+        <span class="ofuse-label">制作者を応援する</span>
+        <span class="ofuse-badge">OFUSE</span>
+      </a>
       <button class="stamp-close" id="menuCloseBtn" type="button" style="width:100%;">とじる</button>
     </div>
   </div>
@@ -1278,6 +1335,11 @@
         <button class="stamp-close" id="resTitleBtn" type="button" style="flex:1;padding:8px;font-size:12px;">🏠 タイトルへ</button>
       </div>
       <button class="stamp-close" id="resShareBtn" type="button" style="width:100%;padding:8px;font-size:12px;border-color:#00e5ff;color:#b8f7ff;">📤 結果をシェア</button>
+      <a class="ofuse-btn" id="ofuseResultBtn" href="https://ofuse.me/1fb5df0a" target="_blank" rel="noopener noreferrer" style="margin-top:8px;">
+        <span class="ofuse-ico" aria-hidden="true">☕</span>
+        <span class="ofuse-label">制作者を応援する</span>
+        <span class="ofuse-badge">OFUSE</span>
+      </a>
       <div class="pr-card" id="resultPrCard" style="display:none;">
         <div class="pr-header">
           <span class="pr-badge">PR</span>
@@ -1507,6 +1569,7 @@
           bgmLabel: "🎵 BGMセレクト",
           bgm1: "1. CityPop", bgm2: "2. 深夜ジャズ", bgm3: "3. アーケード",
           startBtn: "はじめる！",
+          supportCta: "制作者を応援する",
           helpTitle: "📖 あそびかた",
           close: "とじる",
           howto: [
@@ -1596,6 +1659,7 @@
           bgmLabel: "🎵 BGM 선택",
           bgm1: "1. 시티팝", bgm2: "2. 심야재즈", bgm3: "3. 아케이드",
           startBtn: "시작하기!",
+          supportCta: "개발자 응원하기",
           helpTitle: "📖 게임 방법",
           close: "닫기",
           howto: [
@@ -1685,6 +1749,7 @@
           bgmLabel: "🎵 SELECT BGM",
           bgm1: "1. CityPop", bgm2: "2. NightJazz", bgm3: "3. Arcade",
           startBtn: "START!",
+          supportCta: "Support Creator",
           helpTitle: "📖 HOW TO PLAY",
           close: "CLOSE",
           howto: [
@@ -4190,6 +4255,7 @@
         document.getElementById("startLogo").textContent = tr.title;
         document.getElementById("bgmLabel").textContent = tr.bgmLabel;
         startGameBtn.textContent = tr.startBtn;
+        document.querySelectorAll(".ofuse-label").forEach(el => { el.textContent = tr.supportCta; });
         if (typeof updateStartBtnLabel === "function") updateStartBtnLabel();
         document.getElementById("helpTitle").textContent = tr.helpTitle;
         helpCloseBtn.textContent = tr.close;
