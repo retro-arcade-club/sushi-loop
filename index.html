@@ -953,7 +953,7 @@
       min-height: 84px;
     }
 
-    .coin-pill, .capacity-text, .queue-count, .res-stats, .level-tile, .stamp-reward, .boost-btn, .primary-btn, .continue-btn, .pr-badge {
+    .coin-pill, .capacity-text, .queue-count, .res-stats, .level-tile, .stamp-reward, .boost-btn, .primary-btn, .continue-btn, .admax-label {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif !important;
       font-variant-numeric: tabular-nums;
     }
@@ -1045,57 +1045,38 @@
       text-align: left;
     }
 
-    .pr-card {
+    .admax-box {
       margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 14px;
+      width: 100%;
+      min-height: 54px;
+      padding: 6px 0;
+      border-radius: 12px;
       background: rgba(20, 8, 38, 0.9);
-      border: 1.5px solid rgba(255, 224, 102, 0.55);
-      text-align: left;
-      font-family: "Pretendard", sans-serif;
-    }
-    .pr-header {
+      border: 1px solid rgba(255, 224, 102, 0.35);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
+      justify-content: center;
+      gap: 4px;
+      overflow: hidden;
+      box-sizing: border-box;
+      text-align: center;
     }
-    .pr-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 900;
-      color: #140826;
-      background: #ffe066;
-      padding: 2px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.04em;
+    .admax-box > div[id^="admax-banner"] {
+      transform: scale(0.78);
+      transform-origin: center center;
     }
-    .pr-close-btn {
-      min-width: 68px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      font-size: 12px;
+    @media (max-width: 359px) {
+      .admax-box > div[id^="admax-banner"] { transform: scale(0.66); }
+    }
+    .admax-label {
+      font-size: 9px;
       font-weight: 800;
-      cursor: pointer;
+      letter-spacing: 0.14em;
+      color: #b8a8d8;
+      line-height: 1;
     }
-    .pr-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-    .pr-desc { font-size: 11.5px; color: #d8c8f0; margin-bottom: 6px; line-height: 1.45; }
-    .pr-note { font-size: 11px; color: #b8a8d8; margin-bottom: 6px; }
-    .pr-cta {
-      display: inline-block;
-      padding: 7px 14px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #00e5ff, #3bff9c);
-      color: #120624;
-      font-size: 12px;
-      font-weight: 900;
-      border: 0;
-      cursor: pointer;
-    }
+    .admax-box iframe, .admax-box ins, .admax-box a, .admax-box img { max-width: 100%; }
 
     .zukan-grid {
       display: grid;
@@ -1308,13 +1289,6 @@
       <h2 class="stamp-title">🗓️ 大将のスタンプカード</h2>
       <p class="stamp-sub" id="stampSub">毎日あそんでご褒美をゲットしよう！</p>
       <div class="stamp-grid" id="stampGrid"></div>
-      <div class="pr-card" id="stampDay7Bonus" style="margin-bottom:10px;">
-        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">7日目特典・夜ふかしのお供</span></div>
-        <div class="pr-title" id="stampPrTitle">モンスター 飲み比べセット（355ml×12本入・2,940円）</div>
-        <div class="pr-desc" id="stampPrDesc">人気のモンスターエナジーを飲み比べできる12本セット。夜ふかしのプレイのお供に</div>
-        <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
-        <a class="pr-cta" id="stampPrBtn" href="https://a.r10.to/hPRL0T" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
-      </div>
       <div class="stamp-actions">
         <button class="stamp-close" id="stampCloseBtn" type="button">とじる</button>
         <button class="primary-btn" id="stampClaimBtn" type="button">スタンプを押す！</button>
@@ -1340,15 +1314,11 @@
         <span class="ofuse-label">制作者を応援する</span>
         <span class="ofuse-badge">OFUSE</span>
       </a>
-      <div class="pr-card" id="resultPrCard" style="display:none;">
-        <div class="pr-header">
-          <span class="pr-badge">PR</span>
-          <button class="pr-close-btn" id="resultPrCloseBtn" type="button">閉じる ✕</button>
-        </div>
-        <div class="pr-title" id="resultPrTitle">マカロンポケット 携帯ゲーム機 500ゲーム内蔵（3,344円・送料無料）</div>
-        <div class="pr-desc" id="resultPrDesc">500種類のレトロゲームを内蔵した持ち運びやすいレトロハンドヘルド</div>
-        <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
-        <a class="pr-cta" id="resultPrBtn" href="https://a.r10.to/hYbCwz" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
+      <div class="admax-box" id="resultAdmaxBox" style="display:none;">
+        <div class="admax-label">広告</div>
+        <!-- admax -->
+        <script src="https://adm.shinobi.jp/s/4dee72d3e4611e4cc504c46a1842d814"></script>
+        <!-- admax -->
       </div>
     </div>
   </div>
@@ -1402,13 +1372,6 @@
       <p class="stamp-sub" id="zukanSub">提供したネタが図鑑に登録されます</p>
       <div class="zukan-grid" id="zukanGrid"></div>
       <div class="gacha-info-box" id="zukanDetailBox" style="display:none;"></div>
-      <div class="pr-card" id="zukanPrCard" style="display:none;margin-bottom:10px;">
-        <div class="pr-header"><span class="pr-badge">PR</span><span style="font-size:11px;color:#ffe066;font-weight:800;">ゲームのお供におすすめ</span></div>
-        <div class="pr-title" id="zukanPrTitle"></div>
-        <div class="pr-desc" id="zukanPrDesc"></div>
-        <div class="pr-note">※楽天市場のアフィリエイトリンクを含みます</div>
-        <a class="pr-cta" id="zukanPrBtn" href="https://a.r10.to/hg3f9s" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;text-align:center;">楽天市場で見る</a>
-      </div>
       <button class="stamp-close" id="zukanCloseBtn" type="button" style="width:100%;">とじる</button>
     </div>
   </div>
@@ -1440,7 +1403,7 @@
         <strong>【運営者情報】</strong><br>運営者名：（公開前にご記入ください）<br>サイト名：寿司ループ（SUSHI LOOP）<br><br>
         <strong>【お問い合わせ】</strong><br>連絡先：（メールアドレスまたはフォームURLを記入）<br><br>
         <strong>【プライバシーポリシー】</strong><br>本ゲームは登録不要でプレイでき、進行状況は端末のブラウザ（localStorage）にのみ保存されます。個人情報は収集しません。<br><br>
-        <strong>【広告・アフィリエイト（PR）について】</strong><br>本ページ内の一部おすすめ枠にはアフィリエイトリンクを含む場合があります。
+        <strong>【広告について】</strong><br>本ページには忍者AdMaxによる広告を掲載しています。
       </div>
       <button class="stamp-close" id="legalCloseBtn" type="button" style="width:100%;">とじる</button>
     </div>
@@ -1488,34 +1451,6 @@
         { id: "matcha",    name: "抹茶パフェ",   rim: "#66BB6A", top: "#9CCC65", bot: "#2E7D32", origin: "京都・宇治", season: "通年", eat: "ほろ苦抹茶と白玉の和スイーツ" },
         { id: "cake",      name: "ショート",     rim: "#FF4081", top: "#FFF5F8", bot: "#E91E63", origin: "東京・銀座", season: "冬", eat: "ふわふわスポンジと甘酸っぱい苺" }
       ];
-
-      // Rakuten Affiliate / PR Slot Configuration
-      const AFFILIATE_SLOTS = {
-        result_daily: {
-          title: "マカロンポケット 携帯ゲーム機 500ゲーム内蔵（3,344円・送料無料）",
-          desc: "500種類のレトロゲームを内蔵した持ち運びやすいレトロハンドヘルド",
-          cta: "楽天市場で見る",
-          url: "https://a.r10.to/hYbCwz"
-        },
-        zukan_item: {
-          title: (sushiName) => `「${sushiName}」が好きな方に！8BitDo zero2 レトロ風ワイヤレスコントローラー（2,690円・送料無料）`,
-          desc: "スマホ・タブレット・Switch・PCに対応した小型Bluetoothゲームパッド",
-          cta: "楽天市場で見る",
-          url: "https://a.r10.to/hg3f9s"
-        },
-        stamp_day7: {
-          title: "モンスター 飲み比べセット（355ml×12本入・2,940円）",
-          desc: "人気のモンスターエナジーを飲み比べできる12本セット。夜ふかしのプレイのお供に",
-          cta: "楽天市場で見る",
-          url: "https://a.r10.to/hPRL0T"
-        }
-      };
-      const AFF_CLICKS_KEY = "sushi_loop_aff_clicks";
-      let affClicks = JSON.parse(localStorage.getItem(AFF_CLICKS_KEY) || "{}");
-      function trackAffiliateClick(slotId) {
-        affClicks[slotId] = (affClicks[slotId] || 0) + 1;
-        localStorage.setItem(AFF_CLICKS_KEY, JSON.stringify(affClicks));
-      }
 
       // Load Authentic Pixel Art Character Sprites (Transparent PNGs, Uniformly Sized!)
       const CHAR_IMGS = {};
@@ -3080,9 +3015,7 @@
       function openZukan() {
         const grid = document.getElementById("zukanGrid");
         const detail = document.getElementById("zukanDetailBox");
-        const pr = document.getElementById("zukanPrCard");
         detail.style.display = "none";
-        pr.style.display = "none";
         grid.innerHTML = "";
         SUSHIS.filter(s => !["pudding","melonsoda","matcha","cake"].includes(s.id)).forEach(su => {
           const unlocked = discoveredSushis.includes(su.id);
@@ -3100,10 +3033,6 @@
             if (!unlocked) { showToast("まだ提供していないネタです！"); return; }
             detail.style.display = "block";
             detail.innerHTML = `<strong>🍣 ${su.name}</strong><br>産地：${su.origin} ／ 旬：${su.season}<br>食べ方：${su.eat}`;
-            pr.style.display = "block";
-            document.getElementById("zukanPrTitle").textContent = AFFILIATE_SLOTS.zukan_item.title(su.name);
-            document.getElementById("zukanPrDesc").textContent = AFFILIATE_SLOTS.zukan_item.desc;
-            document.getElementById("zukanPrBtn").textContent = AFFILIATE_SLOTS.zukan_item.cta;
           });
           grid.appendChild(btn);
         });
@@ -3138,13 +3067,6 @@
         showToast(`🎯 日替わり任務達成！+${dailyMission.reward}ジェム獲得！`);
         openMission();
       });
-
-      document.getElementById("resultPrBtn").addEventListener("click", () => trackAffiliateClick("result_daily"));
-      document.getElementById("resultPrCloseBtn").addEventListener("click", () => {
-        document.getElementById("resultPrCard").style.display = "none";
-      });
-      document.getElementById("zukanPrBtn").addEventListener("click", () => trackAffiliateClick("zukan_item"));
-      document.getElementById("stampPrBtn").addEventListener("click", () => trackAffiliateClick("stamp_day7"));
 
       document.querySelectorAll(".bgm-opt").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -3325,7 +3247,6 @@
               document.getElementById("resStats").textContent = t().statsServed(servedPlatesInStage, totalPlatesInStage);
               document.getElementById("resultCard").classList.remove("win-card");
               document.getElementById("continueBtn").style.display = "block";
-                const prCard = document.getElementById("resultPrCard"); if (prCard) prCard.style.display = "none";
               resBtn.textContent = t().retryTime;
               resBtn.className = "primary-btn";
               overlay.classList.add("show");
@@ -3348,7 +3269,6 @@
                 document.getElementById("resStats").textContent = t().statsServed(servedPlatesInStage, totalPlatesInStage);
                 document.getElementById("resultCard").classList.remove("win-card");
                 document.getElementById("continueBtn").style.display = "block";
-                const prCard = document.getElementById("resultPrCard"); if (prCard) prCard.style.display = "none";
                 resBtn.textContent = t().retry;
                 resBtn.className = "primary-btn";
                 overlay.classList.add("show");
@@ -3400,13 +3320,8 @@
           document.getElementById("continueBtn").style.display = "none";
           resBtn.textContent = t().nextStage;
           resBtn.className = "primary-btn win";
-          const prCard = document.getElementById("resultPrCard");
-          if (prCard) {
-            document.getElementById("resultPrTitle").textContent = AFFILIATE_SLOTS.result_daily.title;
-            document.getElementById("resultPrDesc").textContent = AFFILIATE_SLOTS.result_daily.desc;
-            document.getElementById("resultPrBtn").textContent = AFFILIATE_SLOTS.result_daily.cta;
-            prCard.style.display = "block";
-          }
+          const adBox = document.getElementById("resultAdmaxBox");
+          if (adBox) adBox.style.display = "flex";
           overlay.classList.add("show");
           playSound(880, 0.22, "triangle", 0.14);
         }
