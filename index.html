@@ -1046,10 +1046,11 @@
     }
 
     .admax-box {
+      position: relative;
       margin-top: 12px;
       width: 100%;
       min-height: 54px;
-      padding: 6px 0;
+      padding: 10px 0 6px;
       border-radius: 12px;
       background: rgba(20, 8, 38, 0.9);
       border: 1px solid rgba(255, 224, 102, 0.35);
@@ -1062,6 +1063,30 @@
       box-sizing: border-box;
       text-align: center;
     }
+    .admax-close {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(10, 4, 24, 0.82);
+      color: #fff;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .admax-close:active { transform: scale(0.92); background: rgba(255, 71, 163, 0.45); }
     .admax-box > div[id^="admax-banner"] {
       transform: scale(0.78);
       transform-origin: center center;
@@ -1315,7 +1340,8 @@
         <span class="ofuse-badge">OFUSE</span>
       </a>
       <div class="admax-box" id="resultAdmaxBox" style="display:none;">
-        <div class="admax-label">広告</div>
+        <button class="admax-close" id="resultAdmaxClose" type="button" aria-label="広告を閉じる" title="広告を閉じる">×</button>
+        <div class="admax-label" id="resultAdmaxLabel">広告</div>
         <!-- admax -->
         <script src="https://adm.shinobi.jp/s/4dee72d3e4611e4cc504c46a1842d814"></script>
         <!-- admax -->
@@ -1487,6 +1513,21 @@
       const resTitle = document.getElementById("resTitle");
       const resDesc = document.getElementById("resDesc");
       const resBtn = document.getElementById("resBtn");
+      const resultAdBox = document.getElementById("resultAdmaxBox");
+      const resultAdClose = document.getElementById("resultAdmaxClose");
+      let resultAdDismissed = false;
+      function showResultAd() {
+        if (!resultAdBox) return;
+        resultAdBox.style.display = resultAdDismissed ? "none" : "flex";
+      }
+      if (resultAdClose) {
+        resultAdClose.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          resultAdDismissed = true;
+          if (resultAdBox) resultAdBox.style.display = "none";
+        });
+      }
 
       let currentLevel = parseInt(localStorage.getItem(LEVEL_KEY) || "1", 10) || 1;
       let maxUnlockedLevel = Math.max(currentLevel, parseInt(localStorage.getItem(MAX_LEVEL_KEY) || "1", 10) || 1);
@@ -1505,6 +1546,8 @@
           bgm1: "1. CityPop", bgm2: "2. 深夜ジャズ", bgm3: "3. アーケード",
           startBtn: "はじめる！",
           supportCta: "制作者を応援する",
+          adLabel: "広告",
+          adClose: "広告を閉じる",
           helpTitle: "📖 あそびかた",
           close: "とじる",
           howto: [
@@ -1595,6 +1638,8 @@
           bgm1: "1. 시티팝", bgm2: "2. 심야재즈", bgm3: "3. 아케이드",
           startBtn: "시작하기!",
           supportCta: "개발자 응원하기",
+          adLabel: "광고",
+          adClose: "광고 닫기",
           helpTitle: "📖 게임 방법",
           close: "닫기",
           howto: [
@@ -1685,6 +1730,8 @@
           bgm1: "1. CityPop", bgm2: "2. NightJazz", bgm3: "3. Arcade",
           startBtn: "START!",
           supportCta: "Support Creator",
+          adLabel: "AD",
+          adClose: "Close ad",
           helpTitle: "📖 HOW TO PLAY",
           close: "CLOSE",
           howto: [
@@ -3249,6 +3296,7 @@
               document.getElementById("continueBtn").style.display = "block";
               resBtn.textContent = t().retryTime;
               resBtn.className = "primary-btn";
+              showResultAd();
               overlay.classList.add("show");
               playSound(190, 0.25, "sawtooth", 0.09);
               return;
@@ -3271,6 +3319,7 @@
                 document.getElementById("continueBtn").style.display = "block";
                 resBtn.textContent = t().retry;
                 resBtn.className = "primary-btn";
+                showResultAd();
                 overlay.classList.add("show");
                 playSound(190, 0.25, "sawtooth", 0.09);
               }
@@ -3320,8 +3369,7 @@
           document.getElementById("continueBtn").style.display = "none";
           resBtn.textContent = t().nextStage;
           resBtn.className = "primary-btn win";
-          const adBox = document.getElementById("resultAdmaxBox");
-          if (adBox) adBox.style.display = "flex";
+          showResultAd();
           overlay.classList.add("show");
           playSound(880, 0.22, "triangle", 0.14);
         }
@@ -4171,6 +4219,13 @@
         document.getElementById("bgmLabel").textContent = tr.bgmLabel;
         startGameBtn.textContent = tr.startBtn;
         document.querySelectorAll(".ofuse-label").forEach(el => { el.textContent = tr.supportCta; });
+        const adLabelEl = document.getElementById("resultAdmaxLabel");
+        if (adLabelEl) adLabelEl.textContent = tr.adLabel;
+        const adCloseEl = document.getElementById("resultAdmaxClose");
+        if (adCloseEl) {
+          adCloseEl.setAttribute("aria-label", tr.adClose);
+          adCloseEl.setAttribute("title", tr.adClose);
+        }
         if (typeof updateStartBtnLabel === "function") updateStartBtnLabel();
         document.getElementById("helpTitle").textContent = tr.helpTitle;
         helpCloseBtn.textContent = tr.close;
