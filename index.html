@@ -74,42 +74,60 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       color: var(--text);
     }
 
+    body {
+      position: fixed;
+      inset: 0;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* --app-h is set from JS to the real visible height (visualViewport),
+       so the whole game fits even in X / SFSafariViewController in-app browsers. */
     .app {
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
+      height: 100vh;
       height: 100dvh;
+      height: var(--app-h, 100dvh);
       max-width: 480px;
       margin: 0 auto;
       padding: max(4px, env(safe-area-inset-top)) 0 max(6px, env(safe-area-inset-bottom));
       background: linear-gradient(180deg, #2d114d 0%, #16092b 60%, #0d051a 100%);
+      overflow: hidden;
     }
 
     .arena-wrap {
       position: relative;
       width: 100%;
-      flex: 0 0 auto;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     canvas#stageCanvas {
-      width: 100%;
+      display: block;
+      flex: 0 0 auto;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
       aspect-ratio: 750 / 680;
-      display: block;
     }
 
     .top-controls {
       width: 100%;
       max-width: 460px;
-      padding: 6px 8px 5px;
+      padding: 3px 8px 3px;
       display: flex;
       flex-wrap: nowrap;
       justify-content: space-between;
@@ -387,14 +405,14 @@
     .capacity-bar-wrap {
       width: 92%;
       max-width: 400px;
-      height: 26px;
+      height: 24px;
       background: #140826;
       border: 2px solid var(--neon-pink);
       border-radius: 8px;
       padding: 2px;
       position: relative;
       flex-shrink: 0;
-      margin: 3px 0 5px;
+      margin: 2px 0 3px;
       box-shadow: 0 0 12px rgba(255, 71, 163, 0.4), inset 0 0 8px rgba(184, 77, 255, 0.25);
     }
 
@@ -426,15 +444,21 @@
       letter-spacing: 0.06em;
     }
 
-    /* Bottom Half: 5 Longer Neon Pink/Purple Lanes */
+    /* Bottom Sushi Tap Tray: 5 Neon Pink/Purple Lanes, always pinned & fully visible */
     .lanes-wrap {
-      flex: 1 1 0;
+      flex: 0 0 auto;
       width: 95%;
+      height: 26%;
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 5px;
-      padding: 0 3px 4px;
+      padding: 0 3px 0;
+    }
+
+    /* On tall phones give the sushi tray a bit more room so the canvas stays balanced */
+    @media (max-width: 520px) and (min-height: 740px) {
+      .lanes-wrap { height: 31%; }
     }
 
     .lane-col {
@@ -839,13 +863,14 @@
       display: flex;
       justify-content: center;
       gap: 6px;
-      padding: 0 8px 6px;
+      padding: 0 8px 4px;
+      flex: 0 0 auto;
       z-index: 5;
     }
 
     .boost-btn {
       flex: 1;
-      height: 34px;
+      height: 32px;
       padding: 0 4px;
       border-radius: 10px;
       border: 2px solid rgba(71, 232, 255, 0.55);
@@ -1153,7 +1178,7 @@
     }
 
     #startOverlay .start-card {
-      max-height: calc(100dvh - 48px);
+      max-height: calc(var(--app-h, 100dvh) - 48px);
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
@@ -1459,6 +1484,19 @@
 
   <script>
     (() => {
+      // Fit the whole game into the visible viewport, including X (Twitter) iOS in-app browser
+      // where the browser chrome makes the visible height smaller than 100dvh.
+      const rootEl = document.documentElement;
+      const fitViewport = () => {
+        const vv = window.visualViewport;
+        const h = Math.round((vv && vv.height) || window.innerHeight || rootEl.clientHeight || 0);
+        if (h > 0) rootEl.style.setProperty("--app-h", h + "px");
+      };
+      fitViewport();
+      window.addEventListener("resize", fitViewport, { passive: true });
+      window.addEventListener("orientationchange", () => setTimeout(fitViewport, 150));
+      if (window.visualViewport) window.visualViewport.addEventListener("resize", fitViewport, { passive: true });
+
       const LEVEL_KEY = "sushi_loop_order_level";
       const MAX_LEVEL_KEY = "sushi_loop_max_level";
       const SOUND_KEY = "sushi_loop_sound";
