@@ -2283,22 +2283,69 @@
 
         } else if (sushiId === "salmon") {
           drawNigiriShari(c, r);
-          const g = c.createLinearGradient(0, -r * 0.56, 0, r * 0.16);
-          g.addColorStop(0, "#FFA347");
-          g.addColorStop(0.55, "#FF661A");
-          g.addColorStop(1, "#C43B00");
-          drawNigiriNeta(c, r, g);
-          // Thin uneven natural fat marbling
-          c.strokeStyle = "rgba(255, 246, 235, 0.85)";
-          c.lineWidth = Math.max(1.1, r * 0.055);
+
+          // Tiny green shiso garnish peeking out from behind the slice (salmon-only accent)
+          c.save();
+          c.fillStyle = "#22C55E";
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.2, r * 0.055);
+          c.lineJoin = "round";
+          c.beginPath();
+          c.moveTo(-r * 0.58, -r * 0.04);
+          c.quadraticCurveTo(-r * 1.00, -r * 0.26, -r * 0.78, -r * 0.58);
+          c.quadraticCurveTo(-r * 0.50, -r * 0.42, -r * 0.58, -r * 0.04);
+          c.closePath();
+          c.fill();
+          c.stroke();
+          c.strokeStyle = "#BBF7D0";
+          c.lineWidth = Math.max(0.8, r * 0.032);
+          c.beginPath();
+          c.moveTo(-r * 0.62, -r * 0.12);
+          c.quadraticCurveTo(-r * 0.78, -r * 0.32, -r * 0.77, -r * 0.50);
+          c.stroke();
+          c.restore();
+
+          // Clean thick rounded rectangular sashimi slice (NO tail fin), slightly tilted
+          c.save();
+          c.translate(0, -r * 0.14);
+          c.rotate(-0.05);
+          const sx = -r * 0.74, sy = -r * 0.36, sw = r * 1.48, sh = r * 0.62, sr = r * 0.17;
+          const sg = c.createLinearGradient(0, sy, 0, sy + sh);
+          sg.addColorStop(0, "#FFA050");
+          sg.addColorStop(0.4, "#FF8C42");
+          sg.addColorStop(0.75, "#FF7A2F");
+          sg.addColorStop(1, "#E95B12");
+          c.beginPath();
+          c.roundRect(sx, sy, sw, sh, sr);
+          c.fillStyle = sg;
+          c.fill();
+
+          // Bold diagonal white fat marbling stripes (sashi), clipped inside the slice
+          c.save();
+          c.beginPath();
+          c.roundRect(sx, sy, sw, sh, sr);
+          c.clip();
+          c.strokeStyle = "rgba(255, 250, 244, 0.96)";
           c.lineCap = "round";
-          [[-0.38, -0.34, -0.20, -0.02], [-0.06, -0.40, 0.08, -0.04], [0.24, -0.36, 0.38, -0.06]].forEach(([x0, y0, x1, y1]) => {
+          c.lineWidth = Math.max(2.0, r * 0.115);
+          [-0.86, -0.50, -0.14, 0.22, 0.58, 0.94].forEach(bx => {
             c.beginPath();
-            c.moveTo(x0 * r, y0 * r);
-            c.quadraticCurveTo((x0 + x1) * 0.5 * r + r * 0.05, (y0 + y1) * 0.5 * r, x1 * r, y1 * r);
+            c.moveTo(bx * r, sy + sh + r * 0.06);
+            c.lineTo((bx + 0.42) * r, sy - r * 0.06);
             c.stroke();
           });
-          drawTopLeftGloss(c, -r * 0.28, -r * 0.36, r * 0.25, r * 0.07);
+          c.restore();
+
+          // Strong ink outline drawn on top of the stripes
+          c.beginPath();
+          c.roundRect(sx, sy, sw, sh, sr);
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.3, r * 0.06);
+          c.lineJoin = "round";
+          c.stroke();
+
+          drawTopLeftGloss(c, -r * 0.46, -r * 0.26, r * 0.22, r * 0.05);
+          c.restore();
 
         } else if (sushiId === "shiromi") {
           drawNigiriShari(c, r);
@@ -2345,34 +2392,77 @@
 
         } else if (sushiId === "ebi") {
           drawNigiriShari(c, r);
-          // Fanned red tail
-          c.fillStyle = "#E62200";
+
+          // Prominent forked crimson shrimp tail fin sticking out on the right
+          c.save();
+          c.fillStyle = "#E2160B";
           c.strokeStyle = INK;
-          c.lineWidth = Math.max(1.1, r * 0.05);
+          c.lineWidth = Math.max(1.4, r * 0.065);
+          c.lineJoin = "round";
           c.beginPath();
-          c.moveTo(r * 0.54, -r * 0.16);
-          c.lineTo(r * 0.92, -r * 0.40);
-          c.lineTo(r * 0.84, -r * 0.14);
-          c.lineTo(r * 0.92, r * 0.08);
+          c.moveTo(r * 0.48, -r * 0.12);
+          c.quadraticCurveTo(r * 0.78, -r * 0.38, r * 1.02, -r * 0.46);
+          c.quadraticCurveTo(r * 0.92, -r * 0.18, r * 0.80, -r * 0.03);
+          c.quadraticCurveTo(r * 0.92, r * 0.12, r * 1.00, r * 0.32);
+          c.quadraticCurveTo(r * 0.72, r * 0.28, r * 0.48, r * 0.16);
           c.closePath();
           c.fill();
           c.stroke();
-          const g = c.createLinearGradient(0, -r * 0.54, 0, r * 0.14);
-          g.addColorStop(0, "#FF8A65");
-          g.addColorStop(0.55, "#FF3D24");
-          g.addColorStop(1, "#B71C00");
-          drawNigiriNeta(c, r, g);
-          // Boiled shrimp white bands
-          c.strokeStyle = "#FFF7F2";
-          c.lineWidth = Math.max(1.5, r * 0.08);
+          // Tail fan ridges
+          c.strokeStyle = "#FF8A6B";
+          c.lineWidth = Math.max(1, r * 0.045);
           c.lineCap = "round";
-          [-0.32, 0.0, 0.32].forEach(bx => {
+          c.beginPath();
+          c.moveTo(r * 0.58, -r * 0.02);
+          c.lineTo(r * 0.93, -r * 0.37);
+          c.moveTo(r * 0.58, r * 0.04);
+          c.lineTo(r * 0.94, r * 0.24);
+          c.stroke();
+          c.restore();
+
+          // Arched boiled-shrimp body: vivid coral-red with bold cream-white striped segments
+          const ebiBody = () => {
             c.beginPath();
-            c.moveTo(bx * r, -r * 0.42);
-            c.lineTo(bx * r, -r * 0.02);
+            c.moveTo(-r * 0.72, r * 0.10);
+            c.bezierCurveTo(-r * 0.80, -r * 0.28, -r * 0.52, -r * 0.56, -r * 0.12, -r * 0.56);
+            c.bezierCurveTo(r * 0.22, -r * 0.56, r * 0.54, -r * 0.36, r * 0.64, -r * 0.04);
+            c.quadraticCurveTo(r * 0.70, r * 0.16, r * 0.46, r * 0.18);
+            c.quadraticCurveTo(0, r * 0.10, -r * 0.36, r * 0.16);
+            c.quadraticCurveTo(-r * 0.70, r * 0.22, -r * 0.72, r * 0.10);
+            c.closePath();
+          };
+          const eg = c.createLinearGradient(0, -r * 0.56, 0, r * 0.18);
+          eg.addColorStop(0, "#FF5A45");
+          eg.addColorStop(0.45, "#FF3B30");
+          eg.addColorStop(1, "#C7150B");
+          ebiBody();
+          c.fillStyle = eg;
+          c.fill();
+
+          // Bold alternating cream-white shrimp segments (clipped to the body)
+          c.save();
+          ebiBody();
+          c.clip();
+          c.strokeStyle = "#FFF5EE";
+          c.lineCap = "butt";
+          c.lineWidth = Math.max(2.2, r * 0.155);
+          [-0.48, -0.18, 0.12, 0.42].forEach(bx => {
+            const lean = r * 0.10;
+            c.beginPath();
+            c.moveTo(bx * r - lean, -r * 0.62);
+            c.quadraticCurveTo(bx * r + lean * 1.2, -r * 0.22, bx * r + lean * 0.4, r * 0.24);
             c.stroke();
           });
-          drawTopLeftGloss(c, -r * 0.25, -r * 0.36, r * 0.24, r * 0.065);
+          c.restore();
+
+          // Strong ink outline drawn on top of the segments
+          ebiBody();
+          c.strokeStyle = INK;
+          c.lineWidth = Math.max(1.3, r * 0.06);
+          c.lineJoin = "round";
+          c.stroke();
+
+          drawTopLeftGloss(c, -r * 0.30, -r * 0.40, r * 0.20, r * 0.055);
 
         } else if (sushiId === "amaebi") {
           drawNigiriShari(c, r);
