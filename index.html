@@ -2305,38 +2305,37 @@
           c.stroke();
           c.restore();
 
-          // Clean thick rounded rectangular sashimi slice (NO tail fin), slightly tilted
+          // Clean thick rounded rectangular sashimi slice (NO tail fin, NO white stripes), slightly tilted
           c.save();
           c.translate(0, -r * 0.14);
           c.rotate(-0.05);
           const sx = -r * 0.74, sy = -r * 0.36, sw = r * 1.48, sh = r * 0.62, sr = r * 0.17;
           const sg = c.createLinearGradient(0, sy, 0, sy + sh);
-          sg.addColorStop(0, "#FFA050");
-          sg.addColorStop(0.4, "#FF8C42");
-          sg.addColorStop(0.75, "#FF7A2F");
-          sg.addColorStop(1, "#E95B12");
+          sg.addColorStop(0, "#FF9B58");
+          sg.addColorStop(0.35, "#FF8C42");
+          sg.addColorStop(0.78, "#FF7738");
+          sg.addColorStop(1, "#E9581E");
           c.beginPath();
           c.roundRect(sx, sy, sw, sh, sr);
           c.fillStyle = sg;
           c.fill();
 
-          // Bold diagonal white fat marbling stripes (sashi), clipped inside the slice
+          // Soft warm glossy sheen across the top (completely smooth — no stripes at all)
           c.save();
           c.beginPath();
           c.roundRect(sx, sy, sw, sh, sr);
           c.clip();
-          c.strokeStyle = "rgba(255, 250, 244, 0.96)";
-          c.lineCap = "round";
-          c.lineWidth = Math.max(2.0, r * 0.115);
-          [-0.86, -0.50, -0.14, 0.22, 0.58, 0.94].forEach(bx => {
-            c.beginPath();
-            c.moveTo(bx * r, sy + sh + r * 0.06);
-            c.lineTo((bx + 0.42) * r, sy - r * 0.06);
-            c.stroke();
-          });
+          const sheen = c.createLinearGradient(0, sy, 0, sy + sh * 0.62);
+          sheen.addColorStop(0, "rgba(255, 244, 226, 0.60)");
+          sheen.addColorStop(0.55, "rgba(255, 220, 190, 0.22)");
+          sheen.addColorStop(1, "rgba(255, 220, 190, 0)");
+          c.fillStyle = sheen;
+          c.beginPath();
+          c.ellipse(0, sy + sh * 0.14, sw * 0.46, sh * 0.42, 0, 0, Math.PI * 2);
+          c.fill();
           c.restore();
 
-          // Strong ink outline drawn on top of the stripes
+          // Strong ink outline drawn on top of the sheen
           c.beginPath();
           c.roundRect(sx, sy, sw, sh, sr);
           c.strokeStyle = INK;
