@@ -1263,6 +1263,7 @@
       <img class="start-chef" src="chef.png" alt="大将" />
       <h1 class="start-logo" id="startLogo">すしループ</h1>
       <p class="start-sub">NEO TOKYO KAITEN-ZUSHI</p>
+      <button class="primary-btn" id="startGameBtn" type="button" style="margin-bottom:14px;">はじめる！</button>
       <div class="lang-picker" id="langPicker">
         <button class="lang-opt active" data-lang="ja" type="button">日本語</button>
         <button class="lang-opt" data-lang="ko" type="button">한국어</button>
@@ -1275,7 +1276,6 @@
         <button class="bgm-opt" data-track="1" type="button">2. 深夜ジャズ</button>
         <button class="bgm-opt" data-track="2" type="button">3. アーケード</button>
       </div>
-      <button class="primary-btn" id="startGameBtn" type="button" style="margin-bottom:8px;">はじめる！</button>
       <div style="display:flex;gap:8px;width:100%;margin-bottom:8px;">
         <button class="stamp-close" id="openLevelFromStartBtn" type="button" style="flex:1;padding:8px 6px;font-size:12px;white-space:nowrap;">🎯 レベル選択</button>
         <button class="stamp-close" id="openTutFromStartBtn" type="button" style="flex:1;padding:8px 6px;font-size:12px;white-space:nowrap;">📖 遊び方</button>
@@ -3127,7 +3127,9 @@
       restartBtn.addEventListener("click", () => {
         const m = document.getElementById("menuOverlay");
         if (m) m.classList.remove("show");
-  
+        generateLevel(currentLevel);
+      });
+
       document.getElementById("confirmCancelBtn").addEventListener("click", () => {
         document.getElementById("confirmOverlay").classList.remove("show");
         pendingConfirmAction = null;
@@ -3254,9 +3256,6 @@
           ensureBgm();
           showToast(`🎵 試聴中: ${btn.textContent}`);
         });
-      });
-
-      generateLevel(currentLevel);
       });
 
       resBtn.addEventListener("click", () => {
