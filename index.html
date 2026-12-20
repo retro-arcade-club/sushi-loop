@@ -1232,10 +1232,10 @@
     <div class="top-controls">
       <div class="coin-pill" id="coinPill">💎 0</div>
       <div class="top-group">
-        <button class="mini-btn btn-gold" id="gachaBtn" type="button"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3 12h18" stroke="currentColor" stroke-width="2.4"/></svg><span>ガチャ</span></button>
-        <button class="mini-btn" id="stampBtn" type="button"><svg class="svg-ico" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2.2"/></svg><span>スタンプ</span></button>
+        <button class="mini-btn btn-gold" id="gachaBtn" type="button"><span>ガチャ</span></button>
+        <button class="mini-btn" id="stampBtn" type="button"><span>スタンプ</span></button>
         <button class="mini-btn btn-cyan" id="expandBtn" type="button">+2枠</button>
-        <button class="mini-btn btn-purple" id="menuBtn" type="button"><svg class="svg-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2.2"/></svg><span>設定</span></button>
+        <button class="mini-btn btn-purple" id="menuBtn" type="button"><span>設定</span></button>
       </div>
     </div>
     <div class="arena-wrap">
@@ -1342,7 +1342,7 @@
   </div>
   <div class="overlay" id="stampOverlay">
     <div class="stamp-card">
-      <h2 class="stamp-title">🗓️ 大将のスタンプカード</h2>
+      <h2 class="stamp-title" id="stampTitle">🗓️ 大将のスタンプカード</h2>
       <p class="stamp-sub" id="stampSub">毎日あそんでご褒美をゲットしよう！</p>
       <div class="stamp-grid" id="stampGrid"></div>
       <div class="stamp-actions">
@@ -1413,16 +1413,6 @@
       <button class="stamp-close" id="gachaCloseBtn" type="button" style="width:100%;">とじる</button>
     </div>
   </div>
-  <div class="overlay" id="confirmOverlay">
-    <div class="start-card">
-      <h2 class="stamp-title" id="confirmTitle">💎 ジェム使用の確認</h2>
-      <p class="stamp-sub" id="confirmMsg" style="font-size:14px;color:#fff;margin:12px 0 18px;"></p>
-      <div class="stamp-actions">
-        <button class="stamp-close" id="confirmCancelBtn" type="button" style="flex:1;">キャンセル</button>
-        <button class="primary-btn win" id="confirmOkBtn" type="button" style="flex:1;">使う</button>
-      </div>
-    </div>
-  </div>
   <div class="overlay" id="zukanOverlay">
     <div class="start-card" style="max-height:92vh;overflow-y:auto;">
       <h2 class="stamp-title" id="zukanTitle">📘 寿司図鑑</h2>
@@ -1445,7 +1435,7 @@
   </div>
   <div class="overlay" id="shareResultOverlay">
     <div class="start-card">
-      <h2 class="stamp-title">📤 プレイ結果カード</h2>
+      <h2 class="stamp-title" id="shareResultTitle">📤 プレイ結果カード</h2>
       <div class="gacha-info-box" id="shareCardPreview" style="font-size:13px;line-height:1.7;user-select:text;-webkit-user-select:text;"></div>
       <div class="stamp-actions">
         <button class="stamp-close" id="shareCloseBtn" type="button">とじる</button>
@@ -1479,6 +1469,16 @@
       <h2 class="stamp-title" id="gachaPopTitle">🎉 あたり！</h2>
       <div class="gacha-pop-list" id="gachaPopList"></div>
       <button class="primary-btn win" id="gachaPopCloseBtn" type="button" style="width:100%;">やったー！</button>
+    </div>
+  </div>
+  <div class="overlay" id="confirmOverlay">
+    <div class="start-card">
+      <h2 class="stamp-title" id="confirmTitle">💎 ジェム使用の確認</h2>
+      <p class="stamp-sub" id="confirmMsg" style="font-size:14px;color:#fff;margin:12px 0 18px;"></p>
+      <div class="stamp-actions">
+        <button class="stamp-close" id="confirmCancelBtn" type="button" style="flex:1;">キャンセル</button>
+        <button class="primary-btn win" id="confirmOkBtn" type="button" style="flex:1;">使う</button>
+      </div>
     </div>
   </div>
 
@@ -1621,7 +1621,7 @@
           dayLabel: (d) => `${d}日目`,
           rewardCoins: (c) => `+${c}ジェム`,
           rewardTickets: (tk) => `+2枠券×${tk}`,
-          rewardJackpot: "大当たり！+500＆券×3",
+          rewardJackpot: "大当たり！+800💎＆券×3",
           statsServed: (s, tot) => `提供したお皿: ${s} / ${tot} 皿`,
           sign1: ["寿", "司", "処"], sign2: ["か", "わ", "い"], sign3: ["ネ", "オ", "東", "京"], sign4: ["営", "業", "中"],
           boostClean: "お掃除 💎x60",
@@ -1659,7 +1659,7 @@
           btnSoundOff: "音OFF",
           btnRestart: "やり直し",
           weatherLabels: { auto: "天気: 実天気", clear: "天気: 晴れ", cloudy: "天気: 曇り", rain: "天気: 雨", snow: "天気: 雪" },
-          noMissBonus: "✨ノーミス +50💎",
+          noMissBonus: (n) => `✨ノーミス +${n}💎`,
           milestoneBonus: (lv) => `🏆 Lv.${lv} マイルストーン達成！(+200💎＆+2枠券×1)`,
           tutSteps: [
             { icon: "🍣", title: "1/4 基本ルール", body: "下の列の先頭（ピンク枠）をタップしてレーンにお寿司を流そう！お客さんの吹き出しと同じお寿司が目の前を通ると自動で食べてくれるよ。" },
@@ -1673,7 +1673,37 @@
             maid: "🎀 純喫茶メイド [SR]",
             cyber_visor: "🕶️ サイバーバイザー [SR]",
             angel_halo: "👼 天使の輪＆羽 [SSR]"
-          }
+          },
+          zukanTitle: "📘 寿司図鑑",
+          zukanSub: "提供したネタが図鑑に登録されます",
+          zukanLocked: "まだ提供していないネタです！",
+          zukanOrigin: "産地", zukanSeason: "旬", zukanEat: "食べ方",
+          missionTitle: "🎯 日替わりミッション",
+          missionDesc: (name, count, reward) => `今日の任務：${name}を${count}貫提供しよう！（報酬 +${reward}ジェム）`,
+          missionProgress: (p, tot) => `${p} / ${tot} 貫`,
+          missionClaim: "報酬を受け取る",
+          missionClaimed: "受取済み ✓",
+          missionToast: (r) => `🎯 日替わり任務達成！+${r}ジェム獲得！`,
+          menuZukan: "寿司図鑑",
+          menuMission: "日替わり任務",
+          btnToTitle: "タイトルへ",
+          btnShareMenu: "🔗 共有",
+          startZukanBtn: "📘 寿司図鑑",
+          startMissionBtn: "🎯 日替わり任務",
+          shareTitle: "📤 プレイ結果カード",
+          shareCopyBtn: "📋 コピーしてシェア",
+          shareCard: (o) => `<strong>🍣 寿司ループ 結果</strong><br>レベル：<strong>Lv.${o.lv}</strong><br>提供数：<strong>${o.served} / ${o.total} 皿</strong><br>タイム：<strong>${o.sec}秒</strong><br>ステータス：<strong>${o.win ? "🎉 クリア！" : "😢 もう一回！"}</strong>`,
+          shareText: (o) => `🍣 寿司ループ Lv.${o.lv} ${o.win ? "クリア！" : "挑戦中！"}（提供 ${o.served}/${o.total}皿・${o.sec}秒）\nあなたも遊んでみて👇\n${o.url}`,
+          timeNoLimit: "このステージには制限時間がありません",
+          timeExtended: "⏱️ 制限時間を +20秒 延長しました！",
+          continueToast: "💫 コンティニューしました！",
+          shuffleEmpty: "入れ替えられるお寿司がありません",
+          actClean: "お掃除", actShuffle: "入替", actTime: "+20秒延長", actCustom: "好きな寿司を召喚", actExpand: "レーン上限を+2枠増やす", actContinue: "コンティニュー",
+          confirmTitle: "💎 ジェム使用の確認",
+          confirmCancel: "キャンセル",
+          confirmOk: "使う",
+          gachaRates: `<strong>【排出率】</strong> 🍣好きな寿司召喚券 25% / 🧹お掃除券 18% / 🔀入替券 18% / ⏱️+20秒券 15% / ➕+2枠券 12% / 💎150ジェム大当たり 12%`,
+          gachaGemInfo: `<strong>【ジェム(💎)の集め方】</strong> ステージクリア報酬・お客さん満足(+5)・スタンプ・日替わり任務<br><strong>【課金について】</strong> アプリ内課金はありません（完全無料）`
         },
         ko: {
           title: "스시 루프",
@@ -1713,7 +1743,7 @@
           dayLabel: (d) => `${d}일차`,
           rewardCoins: (c) => `+${c}코인`,
           rewardTickets: (tk) => `+2칸 티켓×${tk}`,
-          rewardJackpot: "대박! +500 & 티켓×3",
+          rewardJackpot: "대박! +800 & 티켓×3",
           statsServed: (s, tot) => `서빙한 접시: ${s} / ${tot} 접시`,
           sign1: ["스", "시", "집"], sign2: ["네", "오", "픽"], sign3: ["네", "오", "도", "쿄"], sign4: ["영", "업", "중"],
           boostClean: "비우기 💎x60",
@@ -1751,7 +1781,7 @@
           btnSoundOff: "음OFF",
           btnRestart: "다시",
           weatherLabels: { auto: "날씨: 실제", clear: "날씨: 맑음", cloudy: "날씨: 흐림", rain: "날씨: 비", snow: "날씨: 눈" },
-          noMissBonus: "✨노미스 +50💎",
+          noMissBonus: (n) => `✨노미스 +${n}💎`,
           milestoneBonus: (lv) => `🏆 Lv.${lv} 마일스톤 달성! (+200💎 & +2칸 티켓×1)`,
           tutSteps: [
             { icon: "🍣", title: "1/4 기본 규칙", body: "아래 줄 맨 앞(핑크 테두리)을 탭해 레인에 초밥을 보내세요! 손님 말풍선과 같은 초밥이 앞을 지나가면 자동으로 먹어요." },
@@ -1765,7 +1795,37 @@
             maid: "🎀 레트로 메이드 [SR]",
             cyber_visor: "🕶️ 사이버 바이저 [SR]",
             angel_halo: "👼 천사 링 & 날개 [SSR]"
-          }
+          },
+          zukanTitle: "📘 스시 도감",
+          zukanSub: "서빙한 네타가 도감에 등록됩니다",
+          zukanLocked: "아직 서빙하지 않은 네타예요!",
+          zukanOrigin: "산지", zukanSeason: "제철", zukanEat: "맛있게 먹는 법",
+          missionTitle: "🎯 일일 미션",
+          missionDesc: (name, count, reward) => `오늘의 미션: ${name} ${count}개 서빙하기! (보상 +${reward} 젬)`,
+          missionProgress: (p, tot) => `${p} / ${tot} 개`,
+          missionClaim: "보상 받기",
+          missionClaimed: "수령 완료 ✓",
+          missionToast: (r) => `🎯 일일 미션 달성! +${r} 젬 획득!`,
+          menuZukan: "스시 도감",
+          menuMission: "일일 미션",
+          btnToTitle: "타이틀로",
+          btnShareMenu: "🔗 공유",
+          startZukanBtn: "📘 스시 도감",
+          startMissionBtn: "🎯 일일 미션",
+          shareTitle: "📤 플레이 결과 카드",
+          shareCopyBtn: "📋 복사해서 공유",
+          shareCard: (o) => `<strong>🍣 스시 루프 결과</strong><br>레벨: <strong>Lv.${o.lv}</strong><br>서빙 수: <strong>${o.served} / ${o.total} 접시</strong><br>시간: <strong>${o.sec}초</strong><br>상태: <strong>${o.win ? "🎉 클리어!" : "😢 한 번 더!"}</strong>`,
+          shareText: (o) => `🍣 스시 루프 Lv.${o.lv} ${o.win ? "클리어!" : "도전 중!"} (서빙 ${o.served}/${o.total}접시 · ${o.sec}초)\n너도 해봐👇\n${o.url}`,
+          timeNoLimit: "이 스테이지에는 제한 시간이 없어요",
+          timeExtended: "⏱️ 제한 시간을 +20초 연장했어요!",
+          continueToast: "💫 이어하기 완료!",
+          shuffleEmpty: "섞을 수 있는 초밥이 없어요",
+          actClean: "비우기", actShuffle: "섞기", actTime: "+20초 연장", actCustom: "원하는 스시 소환", actExpand: "레인 +2칸 확장", actContinue: "이어하기",
+          confirmTitle: "💎 젬 사용 확인",
+          confirmCancel: "취소",
+          confirmOk: "사용",
+          gachaRates: `<strong>【확률】</strong> 🍣원하는 스시 소환권 25% / 🧹비우기권 18% / 🔀섞기권 18% / ⏱️+20초권 15% / ➕+2칸권 12% / 💎150젬 대박 12%`,
+          gachaGemInfo: `<strong>【젬(💎) 모으는 법】</strong> 스테이지 클리어 보상 · 손님 만족(+5) · 스탬프 · 일일 미션<br><strong>【과금 안내】</strong> 앱 내 과금은 없습니다 (완전 무료)`
         },
         en: {
           title: "SUSHI LOOP",
@@ -1805,7 +1865,7 @@
           dayLabel: (d) => `Day ${d}`,
           rewardCoins: (c) => `+${c} Coins`,
           rewardTickets: (tk) => `+2 Slot ×${tk}`,
-          rewardJackpot: "JACKPOT! +500 & ×3",
+          rewardJackpot: "JACKPOT! +800 & ×3",
           statsServed: (s, tot) => `Served Plates: ${s} / ${tot}`,
           sign1: ["S", "U", "S", "H", "I"], sign2: ["C", "U", "T", "E"], sign3: ["N", "E", "O", "T", "K"], sign4: ["O", "P", "E", "N"],
           boostClean: "Clean 💎x60",
@@ -1843,7 +1903,7 @@
           btnSoundOff: "MUTE",
           btnRestart: "Reset",
           weatherLabels: { auto: "Sky: Live", clear: "Sky: Clear", cloudy: "Sky: Cloudy", rain: "Sky: Rain", snow: "Sky: Snow" },
-          noMissBonus: "✨No-Miss +50💎",
+          noMissBonus: (n) => `✨No-Miss +${n}💎`,
           milestoneBonus: (lv) => `🏆 Lv.${lv} Milestone! (+200💎 & +2 Ticket×1)`,
           tutSteps: [
             { icon: "🍣", title: "1/4 HOW TO PLAY", body: "Tap the front plate (pink frame) in any column to send sushi onto the belt! Customers automatically eat matching plates passing by." },
@@ -1857,7 +1917,37 @@
             maid: "🎀 Retro Maid [SR]",
             cyber_visor: "🕶️ Cyber Visor [SR]",
             angel_halo: "👼 Angel Halo [SSR]"
-          }
+          },
+          zukanTitle: "📘 SUSHI ENCYCLOPEDIA",
+          zukanSub: "Sushi you serve gets added to your encyclopedia",
+          zukanLocked: "You haven't served this topping yet!",
+          zukanOrigin: "Origin", zukanSeason: "Season", zukanEat: "Best way",
+          missionTitle: "🎯 DAILY MISSION",
+          missionDesc: (name, count, reward) => `Today's mission: Serve ${count} ${name}! (Reward +${reward} Gems)`,
+          missionProgress: (p, tot) => `${p} / ${tot} plates`,
+          missionClaim: "Claim Reward",
+          missionClaimed: "Claimed ✓",
+          missionToast: (r) => `🎯 Daily mission complete! +${r} Gems!`,
+          menuZukan: "Sushi Zukan",
+          menuMission: "Daily Mission",
+          btnToTitle: "To Title",
+          btnShareMenu: "🔗 Share",
+          startZukanBtn: "📘 Sushi Zukan",
+          startMissionBtn: "🎯 Daily Mission",
+          shareTitle: "📤 RESULT CARD",
+          shareCopyBtn: "📋 Copy & Share",
+          shareCard: (o) => `<strong>🍣 SUSHI LOOP RESULT</strong><br>Level: <strong>Lv.${o.lv}</strong><br>Served: <strong>${o.served} / ${o.total} plates</strong><br>Time: <strong>${o.sec}s</strong><br>Status: <strong>${o.win ? "🎉 CLEAR!" : "😢 TRY AGAIN!"}</strong>`,
+          shareText: (o) => `🍣 SUSHI LOOP Lv.${o.lv} ${o.win ? "CLEAR!" : "CHALLENGING!"} (Served ${o.served}/${o.total} plates · ${o.sec}s)\nPlay it too👇\n${o.url}`,
+          timeNoLimit: "This stage has no time limit",
+          timeExtended: "⏱️ Time limit +20 seconds!",
+          continueToast: "💫 Continued!",
+          shuffleEmpty: "Nothing to shuffle",
+          actClean: "clean the belt", actShuffle: "shuffle queues", actTime: "add +20 seconds", actCustom: "summon a sushi", actExpand: "expand belt +2 slots", actContinue: "Continue",
+          confirmTitle: "💎 SPEND GEMS?",
+          confirmCancel: "Cancel",
+          confirmOk: "Use",
+          gachaRates: `<strong>[DROP RATES]</strong> 🍣 Any-Sushi Ticket 25% / 🧹 Clean 18% / 🔀 Shuffle 18% / ⏱️ +20s 15% / ➕ +2 Slots 12% / 💎 150 Gems Jackpot 12%`,
+          gachaGemInfo: `<strong>[HOW TO EARN GEMS (💎)]</strong> Stage clear rewards · Customer satisfaction (+5) · Stamps · Daily missions<br><strong>[NO IAP]</strong> No in-app purchases (100% free)`
         }
       };
       const t = () => I18N[lang];
@@ -2034,12 +2124,6 @@
         } catch (_) {}
       }
 
-      function getPatienceThresholds(lv) {
-        if (lv === 1) return { sadAt: 15, angryAt: 30 };
-        if (lv === 2) return { sadAt: 10, angryAt: 25 };
-        return { sadAt: Math.max(7, 15 - lv * 2), angryAt: Math.max(16, 30 - lv * 3) };
-      }
-
       function ensureBgm() {
         if (!soundOn) return;
         if (bgmAudio.paused) {
@@ -2049,7 +2133,7 @@
 
       document.addEventListener("pointerdown", ensureBgm, { passive: true });
 
-      function updateSoundBtn() { soundBtn.textContent = soundOn ? "🔊" : "🔇"; }
+      function updateSoundBtn() { soundBtn.textContent = soundOn ? t().btnSoundOn : t().btnSoundOff; }
       updateSoundBtn();
       soundBtn.addEventListener("click", () => {
         soundOn = !soundOn;
@@ -3071,6 +3155,27 @@
         });
       }
 
+      // Place a new plate on the belt at a spot that doesn't overlap an existing plate.
+      function spawnBeltPlate(sushiId, preferredT) {
+        const MIN_GAP = 0.032;
+        let spawnT = ((preferredT % 1) + 1) % 1;
+        for (let tries = 0; tries < 12; tries++) {
+          const clash = beltPlates.some(bp => {
+            const d = Math.abs(bp.t - spawnT);
+            return Math.min(d, 1 - d) < MIN_GAP;
+          });
+          if (!clash) break;
+          spawnT = (spawnT + MIN_GAP) % 1;
+        }
+        beltPlates.push({
+          id: plateSeq++,
+          sushiId,
+          t: spawnT,
+          prevT: spawnT
+        });
+        updateHud();
+      }
+
       function launchFromQueue(qIdx) {
         if (status !== "playing") return;
         const q = queues[qIdx];
@@ -3099,23 +3204,7 @@
           ty: entryPt.y,
           progress: 0,
           onArrive: () => {
-            let spawnT = entryT;
-            const MIN_GAP = 0.032;
-            for (let tries = 0; tries < 10; tries++) {
-              const clash = beltPlates.some(bp => {
-                const d = Math.abs(bp.t - spawnT);
-                return Math.min(d, 1 - d) < MIN_GAP;
-              });
-              if (!clash) break;
-              spawnT = (spawnT + MIN_GAP) % 1;
-            }
-            beltPlates.push({
-              id: plateSeq++,
-              sushiId: plate.sushiId,
-              t: spawnT,
-              prevT: spawnT
-            });
-            updateHud();
+            spawnBeltPlate(plate.sushiId, entryT);
           }
         });
         updateHud();
@@ -3172,13 +3261,13 @@
 
       function buildShareText() {
         const sec = Math.max(1, Math.round(stageElapsedSec));
-        return `🍣 寿司ループ Lv.${currentLevel} ${status === "win" ? "クリア！" : "挑戦中！"}（提供 ${servedPlatesInStage}/${totalPlatesInStage}皿・${sec}秒）\nあなたも遊んでみて👇\n${location.href}`;
+        return t().shareText({ lv: currentLevel, win: status === "win", served: servedPlatesInStage, total: totalPlatesInStage, sec, url: location.href });
       }
       document.getElementById("shareMenuBtn").addEventListener("click", () => copyShareText(buildShareText()));
       document.getElementById("resShareBtn").addEventListener("click", () => {
         const sec = Math.max(1, Math.round(stageElapsedSec));
         document.getElementById("shareCardPreview").innerHTML =
-          `<strong>🍣 寿司ループ 結果</strong><br>レベル：<strong>Lv.${currentLevel}</strong><br>提供数：<strong>${servedPlatesInStage} / ${totalPlatesInStage} 皿</strong><br>タイム：<strong>${sec}秒</strong><br>ステータス：<strong>${status === "win" ? "🎉 クリア！" : "😢 もう一回！"}</strong>`;
+          t().shareCard({ lv: currentLevel, win: status === "win", served: servedPlatesInStage, total: totalPlatesInStage, sec });
         document.getElementById("shareResultOverlay").classList.add("show");
       });
       document.getElementById("shareCloseBtn").addEventListener("click", () => document.getElementById("shareResultOverlay").classList.remove("show"));
@@ -3212,9 +3301,9 @@
           btn.appendChild(cv);
           btn.appendChild(lbl);
           btn.addEventListener("click", () => {
-            if (!unlocked) { showToast("まだ提供していないネタです！"); return; }
+            if (!unlocked) { showToast(t().zukanLocked); return; }
             detail.style.display = "block";
-            detail.innerHTML = `<strong>🍣 ${su.name}</strong><br>産地：${su.origin} ／ 旬：${su.season}<br>食べ方：${su.eat}`;
+            detail.innerHTML = `<strong>🍣 ${su.name}</strong><br>${t().zukanOrigin}：${su.origin} ／ ${t().zukanSeason}：${su.season}<br>${t().zukanEat}：${su.eat}`;
           });
           grid.appendChild(btn);
         });
@@ -3227,13 +3316,13 @@
       function openMission() {
         dailyMission = getTodayMission();
         const su = SUSHIS.find(u => u.id === dailyMission.targetId) || SUSHIS[0];
-        document.getElementById("missionDesc").textContent = `今日の任務：${su.name}を${dailyMission.targetCount}貫提供しよう！（報酬 +${dailyMission.reward}ジェム）`;
-        document.getElementById("missionProgressBox").textContent = `${dailyMission.progress} / ${dailyMission.targetCount} 貫`;
+        document.getElementById("missionDesc").textContent = t().missionDesc(su.name, dailyMission.targetCount, dailyMission.reward);
+        document.getElementById("missionProgressBox").textContent = t().missionProgress(dailyMission.progress, dailyMission.targetCount);
         const cBtn = document.getElementById("missionClaimBtn");
         const canClaim = dailyMission.progress >= dailyMission.targetCount && !dailyMission.claimed;
         cBtn.disabled = !canClaim;
         cBtn.style.opacity = canClaim ? "1" : "0.45";
-        cBtn.textContent = dailyMission.claimed ? "受取済み ✓" : "報酬を受け取る";
+        cBtn.textContent = dailyMission.claimed ? t().missionClaimed : t().missionClaim;
         document.getElementById("missionOverlay").classList.add("show");
       }
       document.getElementById("openMissionFromStartBtn").addEventListener("click", openMission);
@@ -3246,14 +3335,14 @@
         coins += dailyMission.reward;
         localStorage.setItem(COINS_KEY, String(coins));
         updateRewardHUD();
-        showToast(`🎯 日替わり任務達成！+${dailyMission.reward}ジェム獲得！`);
+        showToast(t().missionToast(dailyMission.reward));
         openMission();
       });
 
       document.querySelectorAll(".bgm-opt").forEach(btn => {
         btn.addEventListener("click", () => {
           ensureBgm();
-          showToast(`🎵 試聴中: ${btn.textContent}`);
+          showToast((lang === "en" ? "🎵 Preview: " : lang === "ko" ? "🎵 미리듣기: " : "🎵 試聴中: ") + btn.textContent);
         });
       });
 
@@ -3354,7 +3443,8 @@
                   cust.moodState = "ok";
                   playEatSound();
 
-                  if (cust.need <= 0) {
+                  if (cust.need <= 0 && !cust.leavingQueued) {
+                    cust.leavingQueued = true;
                     setTimeout(() => {
                       if (seat.current === cust) {
                         seat.leavingAnim = 1;
@@ -3440,7 +3530,7 @@
               seats.some(s => s.current && s.current.need > 0 && s.current.sushiId === p.sushiId)
             );
             if (!anyWanted) {
-              jamTimer++;
+              jamTimer += dt * 60;
               if (jamTimer > 55) {
                 status = "lose";
                 resEmoji.textContent = "😵";
@@ -3482,7 +3572,7 @@
           if (!hadAngryCustomer) {
             const nm = isFirstClear ? 50 : 15;
             reward += nm;
-            extras.push(t().noMissBonus);
+            extras.push(t().noMissBonus(nm));
           }
           if (isFirstClear && currentLevel % 3 === 0) {
             reward += 200;
@@ -4145,12 +4235,13 @@
 
       let coins = parseInt(localStorage.getItem(COINS_KEY) || "0", 10) || 0;
       const ZUKAN_KEY = "sushi_loop_zukan";
-      let discoveredSushis = JSON.parse(localStorage.getItem(ZUKAN_KEY) || "[]");
+      let discoveredSushis = [];
+      try { discoveredSushis = JSON.parse(localStorage.getItem(ZUKAN_KEY) || "[]"); } catch (_) {}
       if (!Array.isArray(discoveredSushis)) discoveredSushis = [];
 
       const MISSION_KEY = "sushi_loop_daily_mission";
       function getTodayMission() {
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getTodayStr();
         let m = null;
         try { m = JSON.parse(localStorage.getItem(MISSION_KEY) || "null"); } catch (_) {}
         if (!m || m.date !== today) {
@@ -4257,16 +4348,17 @@
         const canClaim = lastStampDate !== today;
         const nextDayIdx = stampDays % 7;
         stampGrid.innerHTML = "";
+        const completedInCycle = canClaim ? nextDayIdx : (((stampDays - 1) % 7) + 7) % 7 + 1;
         STAMP_REWARDS.forEach((r, idx) => {
           const cell = document.createElement("div");
-          const isDone = idx < nextDayIdx || (!canClaim && idx === (stampDays - 1) % 7 && stampDays > 0);
+          const isDone = idx < completedInCycle;
           const isToday = canClaim && idx === nextDayIdx;
           cell.className = "stamp-cell" + (r.day === 7 ? " day7" : "") + (isDone ? " done" : "") + (isToday ? " today" : "");
           const rLabel = r.day === 7 ? t().rewardJackpot : (r.coins > 0 ? t().rewardCoins(r.coins) : t().rewardTickets(r.tickets));
           cell.innerHTML = `<div class="stamp-day">${t().dayLabel(r.day)}</div><div class="stamp-icon">${r.icon}</div><div class="stamp-reward">${rLabel}</div>` + (isDone ? `<div class="stamp-mark">💮</div>` : "");
           stampGrid.appendChild(cell);
         });
-        document.querySelector(".stamp-title").textContent = t().stampTitle;
+        document.getElementById("stampTitle").textContent = t().stampTitle;
         stampCloseBtn.textContent = t().close;
         stampClaimBtn.disabled = !canClaim;
         stampClaimBtn.style.opacity = canClaim ? "1" : "0.45";
@@ -4322,7 +4414,7 @@
           playSound(880, 0.14, "triangle", 0.14);
           showToast(lang === "en" ? "+2 Belt Slots expanded!" : lang === "ko" ? "+2칸 확장 완료!" : "➕ レーン上限を +2枠 増やしました！");
         } else {
-          confirmSpend(80, lang === "en" ? "expand belt +2 slots" : lang === "ko" ? "레인 +2칸 확장" : "レーン上限を+2枠増やす", () => {
+          confirmSpend(80, t().actExpand, () => {
             coins -= 80;
             localStorage.setItem(COINS_KEY, String(coins));
             updateRewardHUD();
@@ -4399,10 +4491,30 @@
         document.getElementById("helpBtn").textContent = tr.btnHelp;
         document.getElementById("stampBtn").textContent = tr.btnStamp;
         document.getElementById("bgmTrackBtn").textContent = tr.btnBgm(bgmTrackIdx + 1);
-        soundBtn.textContent = soundOn ? tr.btnSoundOn : tr.btnSoundOff;
+        updateSoundBtn();
         document.getElementById("restartBtn").textContent = tr.btnRestart;
         if (typeof updateWeatherBtnText === "function") updateWeatherBtnText();
         document.getElementById("openTutFromStartBtn").textContent = tr.openTutBtn;
+        document.getElementById("openZukanFromStartBtn").textContent = tr.startZukanBtn;
+        document.getElementById("openMissionFromStartBtn").textContent = tr.startMissionBtn;
+        document.getElementById("zukanTitle").textContent = tr.zukanTitle;
+        document.getElementById("zukanSub").textContent = tr.zukanSub;
+        document.getElementById("zukanCloseBtn").textContent = tr.close;
+        document.getElementById("zukanMenuBtn").textContent = tr.menuZukan;
+        document.getElementById("missionTitle").textContent = tr.missionTitle;
+        document.getElementById("missionCloseBtn").textContent = tr.close;
+        document.getElementById("missionMenuBtn").textContent = tr.menuMission;
+        document.getElementById("toTitleBtn").textContent = tr.btnToTitle;
+        document.getElementById("shareMenuBtn").textContent = tr.btnShareMenu;
+        document.getElementById("shareResultTitle").textContent = tr.shareTitle;
+        document.getElementById("shareCloseBtn").textContent = tr.close;
+        document.getElementById("shareCopyBtn").textContent = tr.shareCopyBtn;
+        document.getElementById("confirmTitle").textContent = tr.confirmTitle;
+        document.getElementById("confirmCancelBtn").textContent = tr.confirmCancel;
+        document.getElementById("confirmOkBtn").textContent = tr.confirmOk;
+        document.getElementById("gachaRatesBox").innerHTML = tr.gachaRates;
+        document.getElementById("gachaGemInfoBox").innerHTML = tr.gachaGemInfo;
+        renderQueues();
         renderTutorial();
         renderSkinList();
       }
@@ -4611,63 +4723,78 @@
 
       document.getElementById("boostCleanBtn").addEventListener("click", () => {
         if (status !== "playing" || beltPlates.length === 0) return;
+        const doClean = () => {
+          let removed = 0;
+          for (let i = beltPlates.length - 1; i >= 0 && removed < 3; i--) {
+            const wanted = seats.some(s => s.current && s.current.need > 0 && s.current.sushiId === beltPlates[i].sushiId);
+            if (!wanted) { beltPlates.splice(i, 1); removed++; }
+          }
+          while (removed < 3 && beltPlates.length > 0) { beltPlates.pop(); removed++; }
+          jamTimer = 0;
+          updateHud();
+          playSound(660, 0.1, "triangle", 0.13);
+        };
         if (ticketClean > 0) {
           ticketClean--;
           localStorage.setItem(TICKET_CLEAN_KEY, String(ticketClean));
+          updateRewardHUD();
+          updateBoosterLabels();
+          doClean();
         } else {
-          if (coins < 60) { playSound(210, 0.1); return; }
-          coins -= 60;
-          localStorage.setItem(COINS_KEY, String(coins));
+          confirmSpend(60, t().actClean, () => {
+            coins -= 60;
+            localStorage.setItem(COINS_KEY, String(coins));
+            updateRewardHUD();
+            updateBoosterLabels();
+            doClean();
+          });
         }
-        updateRewardHUD();
-        updateBoosterLabels();
-        let removed = 0;
-        for (let i = beltPlates.length - 1; i >= 0 && removed < 3; i--) {
-          const wanted = seats.some(s => s.current && s.current.need > 0 && s.current.sushiId === beltPlates[i].sushiId);
-          if (!wanted) { beltPlates.splice(i, 1); removed++; }
-        }
-        while (removed < 3 && beltPlates.length > 0) { beltPlates.pop(); removed++; }
-        jamTimer = 0;
-        updateHud();
-        playSound(660, 0.1, "triangle", 0.13);
       });
 
       document.getElementById("boostShuffleBtn").addEventListener("click", () => {
         if (status !== "playing") return;
+        if (!queues.some(q => q.length > 0)) { showToast(t().shuffleEmpty); return; }
+        const doShuffle = () => {
+          const fronts = queues.filter(q => q.length > 0).map(q => q[0]);
+          for (let i = fronts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fronts[i].sushiId, fronts[j].sushiId] = [fronts[j].sushiId, fronts[i].sushiId];
+          }
+          renderQueues();
+          playSound(720, 0.1, "triangle", 0.13);
+        };
         if (ticketShuffle > 0) {
           ticketShuffle--;
           localStorage.setItem(TICKET_SHUFFLE_KEY, String(ticketShuffle));
+          updateRewardHUD();
+          updateBoosterLabels();
+          doShuffle();
         } else {
-          if (coins < 50) { playSound(210, 0.1); return; }
-          coins -= 50;
-          localStorage.setItem(COINS_KEY, String(coins));
+          confirmSpend(50, t().actShuffle, () => {
+            coins -= 50;
+            localStorage.setItem(COINS_KEY, String(coins));
+            updateRewardHUD();
+            updateBoosterLabels();
+            doShuffle();
+          });
         }
-        updateRewardHUD();
-        updateBoosterLabels();
-        const fronts = queues.filter(q => q.length > 0).map(q => q[0]);
-        for (let i = fronts.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [fronts[i].sushiId, fronts[j].sushiId] = [fronts[j].sushiId, fronts[i].sushiId];
-        }
-        renderQueues();
-        playSound(720, 0.1, "triangle", 0.13);
       });
 
       document.getElementById("boostTimeBtn").addEventListener("click", () => {
-        if (status !== "playing" || !stageHasTimer) { showToast("このステージには制限時間がありません"); return; }
+        if (status !== "playing" || !stageHasTimer) { showToast(t().timeNoLimit); return; }
         const runTimeBoost = () => {
           updateRewardHUD();
           updateBoosterLabels();
           stageTimeLeft += 20;
           playSound(820, 0.12, "triangle", 0.14);
-          showToast("⏱️ 制限時間を +20秒 延長しました！");
+          showToast(t().timeExtended);
         };
         if (ticketTime > 0) {
           ticketTime--;
           localStorage.setItem(TICKET_TIME_KEY, String(ticketTime));
           runTimeBoost();
         } else {
-          confirmSpend(70, "+20秒延長", () => {
+          confirmSpend(70, t().actTime, () => {
             coins -= 70;
             localStorage.setItem(COINS_KEY, String(coins));
             runTimeBoost();
@@ -4679,7 +4806,7 @@
       const customSushiGrid = document.getElementById("customSushiGrid");
       document.getElementById("boostCustomBtn").addEventListener("click", () => {
         if (status !== "playing") return;
-        if (ticketCustom <= 0 && coins < 80) { playSound(210, 0.1); return; }
+        if (ticketCustom <= 0 && coins < 80) { playSound(210, 0.1); showToast(t().needCoins); return; }
         customSushiGrid.innerHTML = "";
         SUSHIS.forEach(su => {
           const btn = document.createElement("button");
@@ -4694,22 +4821,28 @@
           btn.appendChild(cv);
           btn.appendChild(lbl);
           btn.addEventListener("click", () => {
-            if (beltPlates.length >= beltCap) { playSound(210, 0.1); return; }
+            if (beltPlates.length + flyingPlates.filter(f => f.toBelt).length >= beltCap) { playSound(210, 0.1); return; }
+            const addPlate = () => {
+              spawnBeltPlate(su.id, 0.0);
+              customSushiOverlay.classList.remove("show");
+              lastTickTs = performance.now();
+              playPlateClick();
+            };
             if (ticketCustom > 0) {
               ticketCustom--;
               localStorage.setItem(TICKET_CUSTOM_KEY, String(ticketCustom));
+              updateRewardHUD();
+              updateBoosterLabels();
+              addPlate();
             } else {
-              if (coins < 80) { playSound(210, 0.1); return; }
-              coins -= 80;
-              localStorage.setItem(COINS_KEY, String(coins));
+              confirmSpend(80, t().actCustom, () => {
+                coins -= 80;
+                localStorage.setItem(COINS_KEY, String(coins));
+                updateRewardHUD();
+                updateBoosterLabels();
+                addPlate();
+              });
             }
-            updateRewardHUD();
-            updateBoosterLabels();
-            beltPlates.push({ sushiId: su.id, t: 0.0, prevT: 0.0 });
-            updateHud();
-            customSushiOverlay.classList.remove("show");
-            lastTickTs = performance.now();
-            playPlateSound();
           });
           customSushiGrid.appendChild(btn);
         });
@@ -4721,7 +4854,7 @@
       });
 
       document.getElementById("continueBtn").addEventListener("click", () => {
-        confirmSpend(100, lang === "en" ? "Continue" : lang === "ko" ? "이어하기" : "コンティニュー", () => {
+        confirmSpend(100, t().actContinue, () => {
           coins -= 100;
           localStorage.setItem(COINS_KEY, String(coins));
           updateRewardHUD();
@@ -4732,7 +4865,7 @@
           status = "playing";
           overlay.classList.remove("show");
           updateHud();
-          showToast("💫 コンティニューしました！");
+          showToast(t().continueToast);
           resumeWithCountdown();
         });
       });
@@ -4794,6 +4927,10 @@
       });
       document.getElementById("levelSelectCloseBtn").addEventListener("click", () => {
         levelSelectOverlay.classList.remove("show");
+        // When level select was opened from the result screen, closing it returns to that result.
+        if (status !== "playing" && !startOverlay.classList.contains("show") && !menuOverlay.classList.contains("show")) {
+          overlay.classList.add("show");
+        }
         lastTickTs = performance.now();
       });
 
@@ -4823,6 +4960,7 @@
 
       startGameBtn.addEventListener("click", () => {
         startOverlay.classList.remove("show");
+        if (status !== "playing") generateLevel(currentLevel);
         playSound(784, 0.08);
         ensureBgm();
         lastTickTs = performance.now();
@@ -4835,7 +4973,7 @@
         }
       });
 
-      let chefCalloutText = "いらっしゃーい！";
+      let chefCalloutText = t().welcome;
       let chefCalloutTimer = 90;
       function showChefCallout(text) {
         chefCalloutText = text;
